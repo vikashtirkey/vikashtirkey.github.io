@@ -1,7 +1,7 @@
 {
- "version": 1,
+ "version": 2,
  "updated": "2026-12-26",
- "note": "Radio Vikash channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
+ "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
  "sections": [
   {
    "name": "Radio",
@@ -711,7 +711,7 @@
       {
        "name": "DD Kashir",
        "kind": "video",
-       "url": "https://fta.ektv.in/live/248/master.m3u8",
+       "url": "https://cdn.pishow.tv/ott/live/16/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1240,12 +1240,6 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "Goldmines",
-       "kind": "video",
-       "url": "https://tvsen6.aynaott.com/hKrngve2/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Goldmines 2",
        "kind": "video",
        "url": "https://samitaorigin.tangotv.in/GOLDMINES2/SAMITAORIGIN/index.m3u8",
@@ -1261,12 +1255,6 @@
        "name": "Goldmines Bollywood",
        "kind": "video",
        "url": "https://streams.tangotv.in/GOLDMINESBOLLYWOOD/ORIGIN/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Goldmines Movies",
-       "kind": "video",
-       "url": "https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -2052,6 +2040,42 @@
        "kind": "video",
        "url": "https://d2esfk1pb9cdob.cloudfront.net/master.m3u8",
        "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "YRF Music",
+       "kind": "video",
+       "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Songdew TV",
+       "kind": "video",
+       "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:songdewtv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Tarang Music",
+       "kind": "video",
+       "url": "https://livetv.tarangplus.in/tarangmusic-origin/live/playlist.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Sangeet Marathi",
+       "kind": "video",
+       "url": "https://cdn.pishow.tv/ott/live/1229/master.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Raj Musix Telugu",
+       "kind": "video",
+       "url": "https://cdn.pishow.tv/ott/live/1213/master.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Kappa TV",
+       "kind": "video",
+       "url": "https://d1msejlow1t3l4.cloudfront.net/fta/kappatv/playlist.m3u8",
+       "mime": "application/x-mpegURL"
       }
      ]
     },
@@ -2109,12 +2133,6 @@
        "name": "Mr Bean Animated",
        "kind": "video",
        "url": "https://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Peques TV",
-       "kind": "video",
-       "url": "https://live-evg7.tv360.bitel.com.pe/bitel/pequestv/playlist.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -2455,12 +2473,6 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "BVG",
-       "kind": "video",
-       "url": "https://mumt05.tangotv.in/87NeALx2BVG/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "CVR Health",
        "kind": "video",
        "url": "https://cdn.pishow.tv/ott/live/395/master.m3u8",
@@ -2512,6 +2524,12 @@
        "name": "TLC",
        "kind": "video",
        "url": "http://45.251.32.131:8096/TLC/index.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Vyas Channel",
+       "kind": "video",
+       "url": "https://playhls.media.nic.in/hls/live/vyas/vyas.m3u8",
        "mime": "application/x-mpegURL"
       }
      ]
