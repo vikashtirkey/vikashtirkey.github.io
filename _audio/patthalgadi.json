@@ -1,6 +1,6 @@
 {
  "series": "patthalgadi",
- "updated": "2026-12-27T23:48:15+05:30",
+ "updated": "2026-12-28T00:02:24+05:30",
  "episodes": {
   "1": {
    "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-patthalgadi-v1/001.mp3",
@@ -421,6 +421,21 @@
    "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-patthalgadi-v1/084.mp3",
    "bytes": 4304600,
    "duration_sec": 538.0
+  },
+  "85": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-patthalgadi-v1/085.mp3",
+   "bytes": 6232664,
+   "duration_sec": 779.0
+  },
+  "86": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-patthalgadi-v1/086.mp3",
+   "bytes": 4627160,
+   "duration_sec": 578.3
+  },
+  "87": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-patthalgadi-v1/087.mp3",
+   "bytes": 6695000,
+   "duration_sec": 836.8
   }
  }
 }
