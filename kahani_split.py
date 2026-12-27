@@ -7,7 +7,10 @@ _corpus/ folder on later runs) and writes:
   kahani/series.json           one index of every series and episode
   kahani/corpus-status.json    per-series count and the episode numbers still missing
 
-version is bumped on every run so the app never serves a stale cache.
+Audio: _audio/<id>.json is a manifest of published audio per episode. Every
+episode listed there gets its audio_url and duration_sec filled in; episodes not
+listed keep audio_url null. version is bumped on every run so the app never
+serves a stale cache.
 """
 import datetime
 import json
@@ -26,6 +29,19 @@ OUT = "kahani"
 TODAY = datetime.datetime.utcnow().strftime("%Y-%m-%d")
 
 os.makedirs(OUT, exist_ok=True)
+
+
+def load_audio(sid):
+    path = os.path.join("_audio", f"{sid}.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+        return data.get("episodes", {}) or {}
+    except Exception as exc:
+        print(f"audio manifest unreadable for {sid}: {exc}")
+        return {}
+
 
 old_version = 0
 if os.path.exists(os.path.join(OUT, "series.json")):
@@ -48,20 +64,29 @@ for sid, name in SERIES:
         print(f"skip {sid}: corpus file not found")
         continue
     data = json.load(open(path, encoding="utf-8"))
+    audio = load_audio(sid)
     os.makedirs(os.path.join(OUT, sid), exist_ok=True)
     episodes = []
+    audio_count = 0
     for ep in data["episodes"]:
         n = int(ep["number"])
         text = ep["text"].strip()
         fname = f"{n:03d}.txt"
         with open(os.path.join(OUT, sid, fname), "w", encoding="utf-8") as fh:
             fh.write(text + "\n")
+        a = audio.get(str(n))
+        audio_url = None
+        duration = 0
+        if a and a.get("url"):
+            audio_url = a["url"]
+            duration = a.get("duration_sec", 0) or 0
+            audio_count += 1
         episodes.append({
             "number": n,
             "title": f"{name} - Episode {n}",
             "text_url": f"{BASE}/{sid}/{fname}",
-            "audio_url": None,
-            "duration_sec": 0,
+            "audio_url": audio_url,
+            "duration_sec": duration,
             "date": TODAY,
         })
     episodes.sort(key=lambda e: e["number"])
@@ -72,10 +97,10 @@ for sid, name in SERIES:
         "id": sid,
         "count": len(episodes),
         "max": top,
+        "audio": audio_count,
         "missing": [n for n in range(1, top + 1) if n not in have],
     })
-    print(f"{sid}: {len(episodes)} episodes, max {top}")
-    # keep the source of truth next to the output for later runs
+    print(f"{sid}: {len(episodes)} episodes, max {top}, audio {audio_count}")
     if path.startswith("kahani-corpus-"):
         os.makedirs("_corpus", exist_ok=True)
         shutil.copyfile(path, os.path.join("_corpus", os.path.basename(path)))
