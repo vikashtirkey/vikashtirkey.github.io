@@ -83,7 +83,7 @@ for sid, name in SERIES:
             audio_count += 1
         episodes.append({
             "number": n,
-            "title": f"{name} - Episode {n}",
+            "title": (ep.get("title") or "").strip() or f"{name} - Episode {n}",
             "text_url": f"{BASE}/{sid}/{fname}",
             "audio_url": audio_url,
             "duration_sec": duration,
