@@ -1,6 +1,6 @@
 {
- "version": 3,
- "updated": "2026-12-26",
+ "version": 4,
+ "updated": "2026-12-27",
  "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
  "sections": [
   {
@@ -605,14 +605,14 @@
        "url": "https://stream.zeno.fm/zqyhigwwo5mvv"
       },
       {
-       "name": "Bhojpuriya FM",
+       "name": "Radio Badal Bhojpuri",
        "kind": "audio",
-       "url": "https://www.hamropatro.com/api/radio/stream/64"
+       "url": "https://radio.garden/api/ara/content/listen/15AtnWzT/channel.mp3"
       },
       {
-       "name": "Bhojpuriya FM 92.8",
+       "name": "Radio Vrishti Bhojpuri",
        "kind": "audio",
-       "url": "http://streaming.softnep.net:8143/;stream.nsv&type=mp3&volume=60"
+       "url": "https://radio.garden/api/ara/content/listen/zBVPsllm/channel.mp3"
       }
      ]
     }
@@ -706,12 +706,6 @@
        "name": "DD Jharkhand",
        "kind": "video",
        "url": "https://fta.ektv.in/live/573/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Kashir",
-       "kind": "video",
-       "url": "https://cdn.pishow.tv/ott/live/16/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -975,12 +969,6 @@
        "name": "Nattuvartha",
        "kind": "video",
        "url": "https://live.skystream.in/live/nattuvartha5945/tracks-v1a1/mono.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Network Payyanur",
-       "kind": "video",
-       "url": "https://live.skystream.in/live/networkpayyanur/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1811,7 +1799,7 @@
       {
        "name": "SVBC 4",
        "kind": "video",
-       "url": "https://fta.ektv.in/live/621/master.m3u8",
+       "url": "https://player.mslivestream.net/mslive/13a2927187b9700ae7ea82d7841d5b68.sdp/playlist.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -2112,12 +2100,6 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "Chithiram",
-       "kind": "video",
-       "url": "https://cdn.pishow.tv/ott/live/1243/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Epic Kids Digital",
        "kind": "video",
        "url": "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8",
@@ -2343,12 +2325,6 @@
        "name": "KTV Bangla",
        "kind": "video",
        "url": "https://stream.ottlive.co.in/ktvbangla/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Malabar Plus",
-       "kind": "video",
-       "url": "http://cloud.logichost.in:1935/live/mplus/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
