@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "updated": "2026-12-27",
  "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
  "sections": [
@@ -28,11 +28,6 @@
        "name": "Bhojpuri Hot Songs",
        "kind": "audio",
        "url": "https://stream.zeno.fm/yz0ncx9gha0uv"
-      },
-      {
-       "name": "Sneh Bhojpuri",
-       "kind": "audio",
-       "url": "https://stream.zeno.fm/zqyhigwwo5mvv"
       },
       {
        "name": "93.5 Jamshedpur",
@@ -840,18 +835,6 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "Big Magic",
-       "kind": "video",
-       "url": "http://103.175.73.12:8080/live/13/13_0.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Bollywood Masala",
-       "kind": "video",
-       "url": "https://lamhas.net/bollywoodmasala/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Cine Jomjomat",
        "kind": "video",
        "url": "https://amg13779-amg13779c1-amgplt0016.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg13779-amg13779c1-amgplt0016/playlist.m3u8",
@@ -861,12 +844,6 @@
        "name": "Colors",
        "kind": "video",
        "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/sg/YuppTV/ColorsAPAC.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Dangal 2",
-       "kind": "video",
-       "url": "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -939,12 +916,6 @@
        "name": "Makkal TV",
        "kind": "video",
        "url": "https://fta.ektv.in/live/683/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Manoranjan Prime",
-       "kind": "video",
-       "url": "https://mumt06.tangotv.in/qYyB8fXVMANORANJANPRIME/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1096,6 +1067,24 @@
        "kind": "video",
        "url": "https://viimedia.akamaized.net/viimedia/master.m3u8",
        "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Colors Rishtey",
+       "kind": "video",
+       "url": "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Zee TV",
+       "kind": "video",
+       "url": "http://edge02.cdn.omxx.net/live/in/in/zee/zee_tv/index.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Sony Entertainment",
+       "kind": "video",
+       "url": "http://38.96.178.205/SONYHD/index.m3u8",
+       "mime": "application/x-mpegURL"
       }
      ]
     },
@@ -1103,21 +1092,9 @@
      "name": "Bhojpuri",
      "items": [
       {
-       "name": "B4U Bhojpuri",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/174/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Bhojpuri Cinema",
        "kind": "video",
        "url": "https://fta.ektv.in/live/646/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Epic Bhojpuri",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/467/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1131,6 +1108,18 @@
        "kind": "video",
        "url": "https://fta.ektv.in/live/349/master.m3u8",
        "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "B4U Bhojpuri",
+       "kind": "video",
+       "url": "https://fta.ektv.in/live/174/master.m3u8",
+       "mime": "application/x-mpegURL"
+      },
+      {
+       "name": "Epic Bhojpuri",
+       "kind": "video",
+       "url": "https://fta.ektv.in/live/467/master.m3u8",
+       "mime": "application/x-mpegURL"
       }
      ]
     },
@@ -1141,30 +1130,6 @@
        "name": "&TV International",
        "kind": "video",
        "url": "https://3f56f997.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9BbmRUVl9ITFM/playlist.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Alankar TV",
-       "kind": "video",
-       "url": "https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "All Time Movies",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/54/54_0.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Anmol Cinema",
-       "kind": "video",
-       "url": "http://103.175.73.12:8080/live/271/271_0.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Anmol Cinema 2",
-       "kind": "video",
-       "url": "http://103.175.73.12:8080/live/257/257_0.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1180,21 +1145,9 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "B4U Kadak",
-       "kind": "video",
-       "url": "https://streams.tangotv.in/B4UKADAK/ORIGIN/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "B4U Movies",
        "kind": "video",
        "url": "https://fta.ektv.in/live/43/43_0.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Bollygold",
-       "kind": "video",
-       "url": "https://d3hhl0gm4nhbkv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ovyg974fme8fw/playlist.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=IN4000600Q&ads.ssai_vendor=SSSLIVE&pb_type=pb-ovyg974fme8fw_cloudfront_mediatailor",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1204,27 +1157,9 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "Colors Cineplex",
-       "kind": "video",
-       "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "ETV Cinema HD",
        "kind": "video",
        "url": "https://d1z9okhs5q5o80.cloudfront.net/e8903f8e970841deb594cc7c7f11bc8a/etv6N316.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Goldmines 2",
-       "kind": "video",
-       "url": "https://samitaorigin.tangotv.in/GOLDMINES2/SAMITAORIGIN/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Goldmines Action",
-       "kind": "video",
-       "url": "https://samitaorigin.tangotv.in/GOLDMINESACTION/SAMITAORIGIN/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1252,51 +1187,15 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "Maha Movie",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/48/48_0.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Mahua Play",
-       "kind": "video",
-       "url": "https://cdn.ottlive.co.in/mahuaplay/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Manoranjan Grand",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/19/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Manoranjan Movies",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/47/47_0.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "MBC Bollywood",
        "kind": "video",
        "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "MH One Movies",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/639/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Movie Punjab",
        "kind": "video",
        "url": "https://mumt01.tangotv.in/O5aw8Zn3MOVIEPUNJAB/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "NH BollyFlix",
-       "kind": "video",
-       "url": "https://d1bnb20pevkrom.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8xs28buuqfw19/BollyFlix_IN.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=IN46000140Q&ads.ssai_vendor=SSSLIVE&pb_type=pb-8xs28buuqfw19_cloudfront_mediatailor",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1309,12 +1208,6 @@
        "name": "Pitaara",
        "kind": "video",
        "url": "https://fta.ektv.in/live/352/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Public Movies",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/239/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1351,12 +1244,6 @@
        "name": "Soneri Cinema",
        "kind": "video",
        "url": "https://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Sony Max",
-       "kind": "video",
-       "url": "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -2698,21 +2585,9 @@
      "name": "Bhojpuri Movies",
      "items": [
       {
-       "name": "B4U Bhojpuri",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/174/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Bhojpuri Cinema",
        "kind": "video",
        "url": "https://amg01448-samsungin-enterr10bhojpuri-samsungin-ad-fv.amagi.tv/playlist/amg01448-samsungin-enterr10bhojpuri-samsungin/playlist.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Epic Bhojpuri",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/467/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
