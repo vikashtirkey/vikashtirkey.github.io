@@ -28,6 +28,22 @@ SERIES = [
     # series.json, so every new series must be listed before it is published.
     ("aadha-kilo", "Aadha Kilo"),
     ("guest-who-never-left", "The Guest Who Never Left"),
+    ("syahi", "स्याही"),
+    ("terahvin", "तेरहवीं"),
+    ("do-nambar", "दो नंबर"),
+    ("chauhddi", "चौहद्दी"),
+    ("dak-bungalow", "डाक बंगला"),
+    ("bargad", "बरगद"),
+    ("hajjam-ji", "हज्जाम जी"),
+    ("darzi", "दर्ज़ी"),
+    ("nine-days-of-rain", "Nine Days of Rain"),
+    ("the-bone-setter", "The Bone Setter"),
+    ("the-third-bell", "The Third Bell"),
+    ("the-house-on-stilts", "The House on Stilts"),
+    ("the-last-post", "The Last Post"),
+    ("the-boy-who-said-nothing", "The Boy Who Said Nothing"),
+    ("wedding-season", "Wedding Season"),
+    ("the-other-house", "The Other House"),
 ]
 BASE = "https://vikashtirkey.github.io/kahani"
 OUT = "kahani"
