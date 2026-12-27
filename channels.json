@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "updated": "2026-12-27",
  "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
  "sections": [
@@ -948,12 +948,6 @@
        "mime": "application/x-mpegURL"
       },
       {
-       "name": "Metro TV",
-       "kind": "video",
-       "url": "https://stream.ottlive.co.in/metrotv/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
        "name": "Mh 1 Prime",
        "kind": "video",
        "url": "https://streams.tangotv.in/MHONE/ORIGIN/index.m3u8",
@@ -963,12 +957,6 @@
        "name": "Nandighosha TV",
        "kind": "video",
        "url": "https://mumt05.tangotv.in/87NeALx2NANDIGHOSHATV/index.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Nattuvartha",
-       "kind": "video",
-       "url": "https://live.skystream.in/live/nattuvartha5945/tracks-v1a1/mono.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -1088,7 +1076,7 @@
       {
        "name": "Subin TV",
        "kind": "video",
-       "url": "https://stream.ottlive.co.in/subintvtamil/index.m3u8",
+       "url": "https://stream.galaxyott.live/live/subintv/index.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -2575,7 +2563,7 @@
       {
        "name": "Manoranjan Grand",
        "kind": "video",
-       "url": "https://cdn.pishow.tv/ott/live/1011/master.m3u8",
+       "url": "https://fta.ektv.in/live/19/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
@@ -2842,7 +2830,7 @@
       {
        "name": "DD Madhya Pradesh",
        "kind": "video",
-       "url": "https://mumbai-edge.smartplaytv.in/ddmadhyapradesh/index.m3u8",
+       "url": "https://fta.ektv.in/live/578/master.m3u8",
        "mime": "application/x-mpegURL"
       },
       {
