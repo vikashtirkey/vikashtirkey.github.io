@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'kahani-corpus-*.json'
+      - 'kahani/*/*.txt'
       - '_audio/*.json'
       - 'kahani_split.py'
       - '.github/workflows/kahani-split.yml'
