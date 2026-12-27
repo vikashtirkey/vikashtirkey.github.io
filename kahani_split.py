@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Split the kahani corpus JSON files into per-episode text files plus series.json.
+"""Split the kahani corpus JSON files into per-episode text files plus the index.
 
 Run from the repository root. Reads kahani-corpus-<id>.json (repo root, or the
 _corpus/ folder on later runs) and writes:
-  kahani/<id>/<NNN>.txt   plain UTF-8 episode text, 3-digit zero padded
-  kahani/series.json      one index of every series and episode
+  kahani/<id>/<NNN>.txt        plain UTF-8 episode text, 3-digit zero padded
+  kahani/series.json           one index of every series and episode
+  kahani/corpus-status.json    per-series count and the episode numbers still missing
+
+version is bumped on every run so the app never serves a stale cache.
 """
+import datetime
 import json
 import os
+import shutil
 
 SERIES = [
     ("patthalgadi", "Patthalgadi"),
@@ -16,12 +21,22 @@ SERIES = [
     ("visitor-book", "The Visitor Book"),
     ("brides-door", "Bride's Door"),
 ]
-DATE = "2026-12-27"
 BASE = "https://vikashtirkey.github.io/kahani"
 OUT = "kahani"
+TODAY = datetime.datetime.utcnow().strftime("%Y-%m-%d")
 
 os.makedirs(OUT, exist_ok=True)
-index = {"version": 1, "updated": DATE, "series": []}
+
+old_version = 0
+if os.path.exists(os.path.join(OUT, "series.json")):
+    try:
+        old_version = int(json.load(open(os.path.join(OUT, "series.json"), encoding="utf-8"))["version"])
+    except Exception:
+        old_version = 0
+version = old_version + 1
+
+index = {"version": version, "updated": TODAY, "series": []}
+status = {"updated": TODAY, "version": version, "series": []}
 
 for sid, name in SERIES:
     path = None
@@ -47,12 +62,28 @@ for sid, name in SERIES:
             "text_url": f"{BASE}/{sid}/{fname}",
             "audio_url": None,
             "duration_sec": 0,
-            "date": DATE,
+            "date": TODAY,
         })
     episodes.sort(key=lambda e: e["number"])
     index["series"].append({"id": sid, "name": name, "episodes": episodes})
-    print(f"{sid}: {len(episodes)} episodes")
+    have = {e["number"] for e in episodes}
+    top = max(have)
+    status["series"].append({
+        "id": sid,
+        "count": len(episodes),
+        "max": top,
+        "missing": [n for n in range(1, top + 1) if n not in have],
+    })
+    print(f"{sid}: {len(episodes)} episodes, max {top}")
+    # keep the source of truth next to the output for later runs
+    if path.startswith("kahani-corpus-"):
+        os.makedirs("_corpus", exist_ok=True)
+        shutil.copyfile(path, os.path.join("_corpus", os.path.basename(path)))
 
 with open(os.path.join(OUT, "series.json"), "w", encoding="utf-8") as fh:
     json.dump(index, fh, ensure_ascii=False, separators=(",", ":"))
+with open(os.path.join(OUT, "corpus-status.json"), "w", encoding="utf-8") as fh:
+    json.dump(status, fh, ensure_ascii=False, separators=(",", ":"))
+
+print("version:", version)
 print("total episodes:", sum(len(s["episodes"]) for s in index["series"]))
