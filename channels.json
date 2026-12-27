@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "updated": "2026-12-27",
  "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
  "sections": [
@@ -2682,12 +2682,6 @@
        "name": "Star Bharat",
        "kind": "video",
        "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/UtsavBharat.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "Epic Bharat",
-       "kind": "video",
-       "url": "https://d1mbzned5sqs2u.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-2umk3abbv7b2o/master.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=IN1700011V7&ads.ssai_vendor=SSSLIVE&pb_type=pb-2umk3abbv7b2o_cloudfront_mediatailor",
        "mime": "application/x-mpegURL"
       },
       {
