@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "updated": "2026-12-27",
  "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file.",
  "sections": [
@@ -2730,59 +2730,6 @@
        "name": "Pasand TV",
        "kind": "video",
        "url": "https://d1msejlow1t3l4.cloudfront.net/fta/pasand/playlist.m3u8",
-       "mime": "application/x-mpegURL"
-      }
-     ]
-    },
-    {
-     "name": "DD Channels",
-     "items": [
-      {
-       "name": "DD National",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/15/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Bharati",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/335/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Bihar",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/172/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Jharkhand",
-       "kind": "video",
-       "url": "https://cdn.pishow.tv/ott/live/1617/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Rajasthan",
-       "kind": "video",
-       "url": "https://cdn.pishow.tv/ott/live/34/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Chhattisgarh",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/577/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Uttarakhand",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/576/master.m3u8",
-       "mime": "application/x-mpegURL"
-      },
-      {
-       "name": "DD Haryana",
-       "kind": "video",
-       "url": "https://fta.ektv.in/live/580/master.m3u8",
        "mime": "application/x-mpegURL"
       }
      ]
