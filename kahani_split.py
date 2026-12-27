@@ -23,6 +23,11 @@ SERIES = [
     ("anpadh-malkin", "Anpadh Malkin"),
     ("visitor-book", "The Visitor Book"),
     ("brides-door", "Bride's Door"),
+    # Original series written in-house (not Pocket FM). Add new ones here as the
+    # writer announces them; a series missing from this list drops out of
+    # series.json, so every new series must be listed before it is published.
+    ("aadha-kilo", "Aadha Kilo"),
+    ("guest-who-never-left", "The Guest Who Never Left"),
 ]
 BASE = "https://vikashtirkey.github.io/kahani"
 OUT = "kahani"
@@ -51,6 +56,14 @@ if os.path.exists(os.path.join(OUT, "series.json")):
         old_version = 0
 version = old_version + 1
 
+prev_series = {}
+if os.path.exists(os.path.join(OUT, "series.json")):
+    try:
+        _prev = json.load(open(os.path.join(OUT, "series.json"), encoding="utf-8"))
+        prev_series = {s["id"]: s for s in _prev.get("series", [])}
+    except Exception as exc:
+        print(f"previous series.json unreadable: {exc}")
+
 index = {"version": version, "updated": TODAY, "series": []}
 status = {"updated": TODAY, "version": version, "series": []}
 
@@ -61,7 +74,65 @@ for sid, name in SERIES:
             path = cand
             break
     if path is None:
-        print(f"skip {sid}: corpus file not found")
+        # No corpus file yet: never drop a series from the index. Prefer the
+        # episodes the writer committed straight into kahani/<id>/, else keep
+        # the previous index entry untouched.
+        files = []
+        sdir = os.path.join(OUT, sid)
+        if os.path.isdir(sdir):
+            files = sorted(f for f in os.listdir(sdir) if f.endswith(".txt") and f[:-4].isdigit())
+        if files:
+            audio = load_audio(sid)
+            prev_titles = {e["number"]: e.get("title") for e in prev_series.get(sid, {}).get("episodes", [])}
+            episodes = []
+            audio_count = 0
+            for f in files:
+                n = int(f[:-4])
+                a = audio.get(str(n))
+                audio_url = None
+                duration = 0
+                if a and a.get("url"):
+                    audio_url = a["url"]
+                    duration = a.get("duration_sec", 0) or 0
+                    audio_count += 1
+                title = prev_titles.get(n)
+                if not title:
+                    # Writer's files start with the episode title on line 1 and a
+                    # blank line 2; use it so TalkBack announces the real name.
+                    try:
+                        head = open(os.path.join(sdir, f), encoding="utf-8").read().split("\n")[:2]
+                    except Exception:
+                        head = []
+                    if len(head) == 2 and head[0].strip() and head[1].strip() == "" and len(head[0].split()) <= 12:
+                        title = head[0].strip()
+                episodes.append({
+                    "number": n,
+                    "title": title or f"{name} - Episode {n}",
+                    "text_url": f"{BASE}/{sid}/{f}",
+                    "audio_url": audio_url,
+                    "duration_sec": duration,
+                    "date": TODAY,
+                })
+            episodes.sort(key=lambda e: e["number"])
+            index["series"].append({"id": sid, "name": name, "episodes": episodes})
+            have = {e["number"] for e in episodes}
+            top = max(have)
+            status["series"].append({
+                "id": sid,
+                "count": len(episodes),
+                "max": top,
+                "audio": audio_count,
+                "missing": [n for n in range(1, top + 1) if n not in have],
+            })
+            print(f"{sid}: {len(episodes)} episodes from text files, max {top}, audio {audio_count}")
+        elif sid in prev_series:
+            index["series"].append(prev_series[sid])
+            status["series"].append({"id": sid, "count": len(prev_series[sid].get("episodes", [])),
+                                     "max": max([e["number"] for e in prev_series[sid].get("episodes", [])] or [0]),
+                                     "audio": 0, "missing": []})
+            print(f"{sid}: corpus missing, kept previous index entry ({len(prev_series[sid].get('episodes', []))} episodes)")
+        else:
+            print(f"skip {sid}: corpus file not found and nothing to carry over")
         continue
     data = json.load(open(path, encoding="utf-8"))
     audio = load_audio(sid)
