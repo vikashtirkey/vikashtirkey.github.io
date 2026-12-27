@@ -1,0 +1,103 @@
+111. The Second Signature
+
+The letter to the bank went on the twelfth of January 2038 and it was four pages and it took two days, and it is the first letter I have ever written in the name of a body rather than in my own name, which is a thing I did not expect to feel.
+
+It is signed by me as secretary under the resolution of the eleventh of January and it is countersigned by Denny Crowe as chairman, which is an office we invented in the November because Ellwood said a body with nine trustees and no chairman is a body that will argue for two hours about who signs the post.
+
+The letter asks for four things and it asks for them in the order Ellwood told me to ask, which is cheapest first.
+
+It asks for a full statement of the deposit account from the eleventh of January 1996 to the present date.
+
+It asks for copies of any paying-in slips relating to that account.
+
+It asks for a copy of the account opening documentation and of any mandate given in respect of the account.
+
+And it asks, in the last paragraph, whether the bank is able to confirm the date on which the account was last operated by anybody other than by the crediting of the annual payment.
+
+The reply came on the second of February and it is from the same customer support centre in Birmingham and it is three pages and it is, on the whole, good news and bad news in the way that banks give it.
+
+The statements are enclosed. They are not enclosed, they are promised, and they arrived separately on the ninth in a cardboard wallet and there are fifty-one of them and they are in date order and the earliest is the eleventh of January 1996.
+
+The account opening documentation is enclosed and it is one sheet of the bank's own form and I will come to it.
+
+The paying-in slips are not available. The bank's letter says that paying-in slips are retained for seven years from the date of the transaction and are then destroyed in accordance with the bank's retention policy, and that the slips for the years 1996 to 2031 are therefore no longer held.
+
+And the last paragraph says that the account has not been operated by any means other than the annual credit since the eleventh of January 1996, and that no withdrawal, transfer, standing order, direct debit or card has ever been made from it.
+
+So nobody has ever taken a penny out of that account in forty-two years, which I already knew, and now the bank has said it, and the slips that would have told me who paid the money in are gone because a bank destroys its paper after seven years and nobody in 1996 thought a paying-in slip was a document.
+
+I sat at the kitchen table with that letter and thought about how much of this book would not exist if a bank kept its paper.
+
+Then I opened the account opening documentation.
+
+It is one sheet. It is the bank's form headed Application to Open an Account and it is filled in by hand in 1996 and it has the company's name and the company's number and the company's registered office, which was Ellwood's office then as it is now.
+
+It has a box for the account type and the box says Deposit.
+
+It has a box for the account name and the account name is Carrow Marine Company Limited.
+
+And it has a box headed Signatories, and in that box there are two lines, and each line has a name, an address, an occupation and a signature.
+
+The first line is my mother. Maura Elizabeth Renn, Harbour House, Carrow, Company Director, and her signature.
+
+And the second line is not my mother.
+
+The second line says: Edith Alice Bewick, 4 Chapel Row, Carrow, Retired, and there is a signature in a hand I have never seen, in blue-black ink, and it is a good firm hand and it is the hand of somebody who wrote a great deal and wrote it well.
+
+I sat and looked at that for a long time.
+
+Edith Alice Bewick. Chapel Row. Retired. 1996.
+
+I do not know an Edith Bewick. I have lived in that parish, on and off, for thirty-two years and I have been through the register and the burial register and the minute books and the parish council minutes and the electoral roll for the parish meeting, and I have never seen the name Edith Bewick in any of them.
+
+Bewick is not a Carrow name. Bewick is a Northumberland name and there are Bewicks in Carlisle and there are Bewicks in Hexham and there is a Dorothy Bewick who has been clerk of the parish council since 2004, and Dorothy Bewick's husband was called Alan and he died in 2016 and they came to Carrow in 1999 from Brampton.
+
+I rang her that evening.
+
+"Go on."
+
+The fifty-one statements came on the ninth in a cardboard wallet and they are on the bank's own paper and the paper changes four times over forty-two years, which is the sort of thing that only a person who has spent nine years reading documents would notice.
+
+The earliest ones are single sheets with a typewriter face and a heading in a serif that the bank stopped using in about 1998. The middle ones are printed by machine on a continuous form with the perforations still on the left edge. The recent ones are laser printed and have a barcode.
+
+And every one of them, from the first to the last, has the same two lines on it.
+
+The first is the credit, on the sixth of April, eighty-four thousand pounds.
+
+The second is nothing. There is no second line. There has never been a second line on that account in forty-two years and there is a page in front of me that says so fifty-one times.
+
+I read all fifty-one that evening and it took two hours and it was the dullest and most useful two hours of the year.
+
+And there is one thing in them that I had not expected and that I have thought about since.
+
+I looked anyway, that night, because I am a woman who looks.
+
+I got the burial register out and went through it from 1996 to 2005 and there is no Bewick in it. I got the Institute minute book back from Nesta Corry on the Monday and went through the membership lists for the nineties and there is no Bewick. I went through the parish council minutes for 1996 to 2001 and there is no Bewick, and there would be, because the council minutes name everybody who writes to them.
+
+So Edith Alice Bewick lived in Chapel Row in January 1996, signed a bank form in the company's name, and appears in no book in that parish at any point in her life.
+I rang Rachel Satterthwaite from the lane outside Dorothy Bewick's house.'''
+assert a in s
+add='''Before I rang anybody I stood in the lane outside Dorothy Bewick's house for a while.
+
+Chapel Row is nine houses on the north side of the lane and number four is the fourth from the end and it has a green door and a satellite dish and a wheelie bin with the number painted on it, and there is a woman in it now who was not born when the form was signed.
+I asked her what Edith was like.
+
+"Quiet," Nesta Corry said. "That is the first thing and it is the thing that made her dangerous and nobody ever understood it. She was a quiet woman in a room full of typists and she did not talk at the tea break and she did not go to the dances and she did not have a young man until she was thirty-one.
+
+"And she listened. That was the whole of it. She sat at a desk with her back to the room and she took everything in and she never repeated a word of it and everybody in that firm told her everything because she was quiet and because she never used it."
+
+She turned her cup round.
+
+"And she did use it," she said. "That is what I worked out about Edith Bewick when I was twenty and it took me forty years to be sure. She never repeated a word of it to a person. She wrote it down."
+
+I asked her about 1979, because that is the year that is in every book in this parish.
+
+"Did she do the roof fund letters?"
+
+"She did."
+
+"Did you see them?"
+
+"I saw one," Nesta Corry said. "It came to the Institute because the Institute had given five pounds and the letter thanking us went to the secretary, which was me, and it was the best letter of that kind I have ever received in nineteen years of receiving them.
+
+"It was four lines. It said what the fund was for, what had been raised, what the work would cost and when it would start, and it said thank you, and it said it without one unnecessary word, and there was not a single thing in it that a person could take exception to."

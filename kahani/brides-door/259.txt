@@ -1,0 +1,93 @@
+259. The Eighteenth of November
+
+Carlisle magistrates' court is in a building on Rickergate with a ramp and a glass door and a security arch, and on the eighteenth of November there were eleven people in the public seats for a case that the list called "Deakin" and that everybody in the room called something else.
+
+Anthony Deakin is sixty-four and he came up the steps in a good coat with his solicitor beside him and his daughter four paces behind, and he did not look at anybody.
+
+Rachel Deakin sat in the second row with me and Kate and Fothergill, and she had a folder on her knee that she did not open, and she was wearing the same dark coat she had worn at the wall in October, and her hands were steady, which I noticed because mine were not.
+
+The charges were read out and there were four of them.
+
+Two of them were about the deed: making a false instrument, namely a deed appointing Edmund Tarn a trustee of the almshouse charity, and using it, knowing it to be false. One was about the company: fraud by false representation, in that he had represented to the harbour trust and to the Environment Agency that the lower works at Long Leys had been maintained and were in good order, when he knew that the shaft had been covered with a plate and a valve and that the level was being held by a pump and a hose into a sealed drain. And the fourth was the one that mattered to me, and it was a charge of perverting the course of public justice, in that between the November of 2038 and the April of 2039 he had obstructed the investigation of the condition of a well by concealing the means by which its water was being controlled.
+
+He pleaded guilty to the first three.
+
+He pleaded not guilty to the fourth.
+
+The bench was three people, two women and a man, and the chair was a woman of about sixty with reading glasses on a chain, and she asked the clerk a question about the fourth charge that I did not follow and then she said, "Mr Deakin, you have pleaded not guilty to the fourth charge. This court will hear evidence on that charge and will decide whether it is sent to the Crown Court with the others. Be seated."
+
+The prosecutor was a young man with a folder and a very quiet voice, and he took the court through the deed first and it took an hour and it was dull, and it was dull because it was simple. There was a minute of the charity of the eighth of October 2038 appointing Edmund Tarn. There was the charity's own minute book for that year, which has no such minute in it. There was a deed with three signatures on it, two of which were the signatures of men who had been dead since 2019 and 2021, and a witness who had witnessed it in a car park in Carlisle at eight o'clock in the morning.
+
+Edmund Tarn gave evidence for forty minutes. He is seventy-four and he farms ninety dairy cows at Low Scales and he answered every question the same way, which was to say the true thing before he was asked it and to leave it there. He said he had sealed the deed because his grandmother had had that end and he was afraid it would be lost. He said he had not read the trust deed. He said he had signed what was put in front of him and that he had not asked where the signatures of the dead men had come from and that he had known, in the way a man knows a thing he has decided not to ask about, that they had not come from anywhere.
+
+"And do you say Mr Deakin put those signatures there?" the prosecutor asked.
+
+"I do not know who put them there," Edmund Tarn said. "I know I did not."
+
+Then they took the court through the company, and that took until the afternoon, and it was the part where I learned things I had not known even after a year of this.
+
+The company is called Carrow Wall Limited and it has one director, Anthony Deakin, and one shareholder, and it has held the lower works contract at Long Leys since 1991. The contract requires the contractor to maintain the works and to report in writing to the trust twice a year, in the March and in the September, and the reports are in the bundle, and they are two pages each, and every one of them says the same thing: "No defects noted. Works in good order."
+
+The last one is dated the fourth of March 2039 and it is signed by Anthony Deakin, and on the fourth of March 2039 the level in that well was twenty-one feet below the rim and the plate was bolted over the shaft and the valve was shut and a hose was running into a sealed drain in the top field and a pump was moving the water, and the man who signed the report had done all of it.
+
+The prosecutor read that out and then he put the report on the screen and let the court look at it for a while, and then he said, "Mr Deakin, why did you not tell the trust?"
+
+And Deakin said, "Because the trust would have asked me to stop."
+
+"And you did not want to stop."
+
+"I did not want the water in the road," Deakin said. "I have been at that wall for thirty-four years. There is a road at the bottom of that field and there are eleven houses on it, and in 1991 the water came up and went down that road and into the bottom of two of those houses and there is a woman on that road who has spent four thousand pounds on a sump pump and it has never been dry. If I had taken the plate off in 2011 when the valve first stuck, the water would have gone down that road, and the trust would have had a meeting, and there would have been a report, and a man from an agency would have come and told me to do what I had already done."
+
+"Which was?"
+
+"Which was to hold the level and keep the water out of the road," Deakin said. "And I did hold it. I held it for twenty-eight years."
+
+The court was very quiet.
+
+"And when the plate came off in June of this year," the prosecutor said, "and the level began to rise a foot a week, what did you do?"
+
+"I told my daughter there was nothing more to be done," Deakin said, "and I sealed the drain and I told her the job was done, and I told her not to go back."
+
+And that is when Rachel Deakin was called.
+
+She was in the box for an hour and ten minutes and she gave her evidence the way she does everything, which is exactly and without ornament, and she did not look at her father once.
+
+She said she had gone into the quay chamber in the November because her father had told her there was a room under the quay and it was empty and to check it for a valuation. She said she had found a book and read it in one night sitting on the floor. She said she had gone back the next night through the passage and up the steps into the cellar of the end house and had written the level in the ledger on the third of November and had written the year wrong. She said she had been down there twice or three times a week for eight months and had never told anybody, and when the prosecutor asked her why, she said, "Because nobody else was measuring it."
+
+"And you knew that your father had been pumping that well into a drain and had sealed the drain?"
+
+"I knew by the January."
+
+"And you did not tell the Environment Agency?"
+
+"No."
+
+"Why not?"
+
+Rachel Deakin stood in that box with her hands on the rail and she thought about it properly, which most people in that position do not.
+
+"Because I am a solicitor's daughter and I knew what would happen," she said. "I knew there would be an investigation and a report and my father would lose the contract and the firm would lose the contract and the parish would find out that the wall had been held down by a hose for twenty-eight years, and I thought that if I kept measuring it and wrote it down, then when it went wrong there would be a record and somebody would be able to prove what had happened without me having to be the one who said it."
+
+The chair of the bench looked at her over the glasses.
+
+"Miss Deakin," she said, "you are not charged with anything and this court is grateful to you for your evidence. You may step down."
+
+I gave evidence after her. It took twenty minutes and it was all about a level and a notebook and a wall, and the prosecutor asked me what I had seen and I told him, and the defending solicitor asked me three questions about the August and about the church room and about whether I had any engineering qualification, and I said no, and he sat down.
+
+The bench retired for forty minutes.
+
+When they came back the chair said that the three charges to which Mr Deakin had pleaded guilty would be sent to the Crown Court for sentence, and that on the fourth charge the court was satisfied that there was evidence on which a jury properly directed could convict, and that it too would be sent.
+
+Then she said something that was not in the script, and I have thought about it since.
+
+"Mr Deakin," she said, "I want to say one thing to you before you go down. This court has heard a great deal today about a contract and a valuation and a plate and a valve, and very little about the fact that the water you were holding down was under a field that eleven households walk over every day, and that the people who have been keeping it for a hundred and sixty-eight years were told nothing, and that the person who did tell them was a young woman with a notebook who was not paid for it. You will be sentenced elsewhere. I hope somebody tells the parish what you did in 1991, because it was not nothing, and it does not cancel the rest of it."
+
+Outside, on the steps, in the dark at half past four, Fothergill took my arm.
+
+"The Commission's letter came this morning," he said. "I did not tell you before the hearing because you had enough in your head.
+
+"They have read our question and they are going to send an inspector, and the inspector's letter says she will come in January and that she will want to see the scheme, the accounts, the minute book and the property. And there is a paragraph at the end of it, and I have read it eleven times."
+
+He took it out of his coat and gave it to me and I read it under the street lamp.
+
+"The Commission notes the charity's statement that the end house has been vacant since 1968. The Commission's records show that the house was let to a firm for storage in 2019 without the authority of the Commission. Before the inspection the charity is asked to confirm, in writing, whether the house is at present in the occupation of any person, and if so, on what authority."

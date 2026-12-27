@@ -1,0 +1,123 @@
+88. The Report
+
+The report came on the ninth of January 2036 in a cardboard tube and a covering letter, and it was fourteen pages, and the first eleven of them were the dullest thing I have ever read.
+
+That is not a complaint. I have read a great many dull documents in eight years and I have learned to trust them. A document that is trying to persuade you is short and a document that is telling you the truth is long, and Douglas Rennie's report was long.
+
+Page one was the instruction and the scope and the limitations, and the limitations took a page and a half, and the main one was that no drawings existed and that all dimensions were taken on site on the eleventh of December 2035 and were accurate to plus or minus fifty millimetres.
+
+Page two was the description of the structure and it was the first time I had ever seen the thing described by somebody who was not in it.
+
+It said: a rectangular chamber approximately twelve feet by twelve feet by eleven feet six, constructed of dressed sandstone in courses of varying thickness, with a barrel-vaulted roof, set below the floor of the former chapel of Saint Oda at approximately eight feet, and entered by a cast iron hatch and a fixed ladder. A second access is provided by a stone stair of forty-three steps rising to a door in the north wall, which is sealed.
+
+It said: from the north wall of the chamber a passage runs in a northerly direction for approximately four hundred metres to a chamber in the low field at the head of the outfall culvert, constructed of the same stone in the same manner, with a fall of one in one hundred and forty and a low point at approximately two hundred and forty metres.
+
+And it said: the outlet is closed by a cast iron grille set in the invert of the terminal chamber, which has been welded shut on the landward side. The weld is of poor quality and reduces the effective open area of the grille to approximately one third of its design area.
+
+I read that sentence four times.
+
+Approximately one third.
+
+Page six was the condition, and it was fair. The stone was sound. The invert was sound. There was no significant loss of section except at the dip, where there was eleven inches of silt and a geometry that Rennie described as designed to silt. The crack in the chamber wall was four feet long, a sixteenth of an inch wide, old, and had propagated no further since the chamber began to dry. The salt was coming out of the wall face and would continue to come out for some years and the joints would open as it did, and the remedy was to repoint in lime and not in cement, and to do it in the summer and not in the winter.
+
+Page nine was the outlet.
+
+It said that the throttling of the grille had reduced the discharge of the system and that the consequence was a rise in the water table in the low field and an increase in the rate of siltation at the outfall, and that the outfall chamber had silted to a depth that required removal by hand in the autumn of each year.
+
+It said that the weld should be removed and the grille made good and that this was a matter of urgency and low cost.
+
+And then it said the sentence that stopped me.
+
+It said: no record has been found of the authority under which the grille was welded, and no method statement, permit or assessment exists. The works appear to have been carried out without the knowledge of the owner.
+
+I put the report down on the kitchen table and went and stood in the yard for a while.
+
+Somebody had written it down. Two hundred and ninety-four years and nobody had written it down, and a man from Carlisle with a bag of instruments had written it down in fourteen pages in the passive voice, and the passive voice is the most frightening voice in the English language because it means nobody did it.
+
+Page twelve was the section he had warned me about.
+
+It was headed Design Function, and it was three paragraphs long, and the first paragraph said that the design function of the structure could not be established from documentary evidence because no documentary evidence existed.
+
+The second paragraph said that the director had provided an account of the function of the structure, and that the account was consistent with the observed geometry and with the hydrogeology of the site, and that it was reproduced below as given.
+
+And the third paragraph was in quotation marks.
+
+It said: "The passage drains the ground beneath the town. The ground beneath the town is a freshwater lens resting on a saline water table. The passage maintains the level of the lens below the level of the sea at high water. If the passage does not drain, the lens is salinised and the wells are lost. The structure has been maintained by the owners since 1741 and by the present company since 1823. There is an annual operation of the seaward valve at the low water nearest the ninth of November, the purpose of which is not recorded."
+
+And then, in the same paragraph, unquoted: The above was provided by the director, Miss W. Renn, on site on 11 December 2035. It is recorded as given. It has not been independently verified.
+
+I sat at that table for a long time.
+
+Ellwood read it on the fourteenth.
+
+He read it twice, the way he reads things, and then he put it down and took his glasses off and polished them, which he does when he is deciding how much to say.
+
+"It is a good report," he said.
+
+"It is."
+
+"It is a very good report and I would rather he had written a bad one."
+
+I asked him why.
+
+"Because a bad report gets filed and forgotten," Robert Ellwood said. "A good report gets relied on. And a report that is relied on is a document, and a document is a thing that exists whether you want it to or not."
+
+He turned it back to page twelve.
+
+"He has done the honest thing," he said. "He has told you he cannot verify it and he has told you who told him. If he had written it as his own finding you would have a defence, because it would be his error. He has written it as yours, attributed, in quotation marks, with a caveat. That is the most dangerous form a document can take, because it is true and it is sourced and it is in a file."
+
+I asked him what happens now.
+
+"Now it goes to the company," Ellwood said, "because he has addressed it to the company and the company is the client and the fee was paid by the company and the company is you. It goes in the company's records. And the company has nine members."
+
+I said I knew.
+
+"Then you will want to think carefully about what you tell them," he said, "because there are two ways to do this and only one of them is safe and neither of them is comfortable."
+
+He counted them on his fingers, which he does.
+
+"The first way is that you send all nine of them a copy of this report. It is fourteen pages, it is accurate, and it says in plain English that there is a structure under the town that holds the water table down and that the only record of its maintenance is a tide book. That is the truth and it is the whole of the truth and it is the end of the secret."
+
+"And the second?"
+
+"The second is that you tell them a survey was carried out, what it cost, and what it recommends, and you do not send them the report."
+
+I asked which he would do.
+
+"I would do the second," Robert Ellwood said, "and I want you to understand that I am not advising you to conceal anything, because a member of a private company has no right to inspect its engineering reports and there is nothing in the Act that gives them one. What they have a right to is the register and the minute book and the accounts, and you have given them all three and you have given them more than that."
+
+"Then it is concealment."
+
+"It is not concealment," he said. "It is discretion, and the difference between the two is whether you would refuse if you were asked. If you would refuse, it is concealment. If you would hand it over, it is discretion."
+
+He put his glasses back on.
+
+"So the question is not what you send them," Robert Ellwood said. "The question is what you say if one of them asks."
+
+I wrote the letter on the sixteenth and sent it to all nine, and it was two pages and it cost nothing to write and it took me four days.
+
+It said that a structural survey had been carried out on the eleventh of December by Douglas Rennie and Associates of Carlisle at a cost of one thousand four hundred and eighty pounds, which the company had paid. It said that the survey had found the structure to be in fair condition and that it required repointing in lime, the removal of silt, and the making good of the outlet. It said that a maintenance regime and an annual inspection were recommended, and that the company proposed to adopt both. It said that the works recommended would cost approximately two thousand two hundred pounds and that the company proposed to fund them from the reserve.
+
+And it said: the survey report is held in the company's records and is available to any member on request.
+
+I put that sentence in on the fourth day. I put it in and took it out twice and put it back.
+
+The replies came in over three weeks. Six said thank you. Martin Marlow said, "Thanks for telling us." Sandra Pike rang and asked whether the outlet being made good meant the field would stop flooding and I said it would help and she said good, because her shed had been in water twice.
+
+And on the fourth of February Rachel Satterthwaite of Kendal wrote and asked to see the report.
+
+Ellwood read her letter and put it down and looked at me over the top of his glasses.
+
+"There you are," he said. "I told you it would be her."
+
+I asked him how he knew.
+
+"Because she is the only one of the nine who reads the post," Robert Ellwood said. "And because she is the only one of the nine who has ever asked you a question you could not answer with a date."
+
+He pushed the letter across the desk.
+
+"You have spent eight years being the only person who knows," he said. "In fourteen pages a chartered engineer has made you the only person who is responsible. And in one paragraph of one letter a woman in Kendal has made you the person who has to decide what to do about it."
+
+I asked him what I should do.
+
+"Send it to her," Ellwood said. "You said in writing that you would and you cannot unsay it and it would be the worst thing you have ever done. Send it to her and then sit down and wait, because she is going to read it, and she is going to read page twelve, and she is going to notice that the only person in the world who can say what that structure is for is you."

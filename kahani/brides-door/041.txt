@@ -1,0 +1,72 @@
+41. The Year
+
+The second passage was due on the eighth of November 2028 and I had eleven months to learn how to do it properly, so I started in the January.
+
+You cannot practise on the real thing. You get one low water a year and if you get it wrong the town drinks salt for a decade, so what you do instead is that you go down on ordinary low waters in daylight and you learn the stair with your hands, and you time yourself, and you write the times down.
+
+I went down nineteen times between January and June. Isaac Pell came with me for the first four and sat on the third step with a lamp and did not say anything, and then he stopped coming because he could not get down the hill any more, and after that I went alone and telephoned him from the vestry when I came up so that somebody would know I was out.
+
+He is eighty in the September. He has a bad chest and a chair by the window and a view of the water, and he has the six tide diaries on the shelf beside him and he reads them the way other men read the paper.
+
+"You're going too fast on the stair," he said, in the March. "You're doing it in four minutes. Your mother did it in six."
+
+"It's four minutes of walking."
+
+"It's four minutes of walking on a stair that's wet and it's got a bend in it at the twenty-second and the twenty-second is where people go over." He tapped the arm of the chair. "Six minutes. You are not being timed by anybody. There is nobody down there with a stopwatch and there never has been, and the only person who ever put a time on it was a man with a clipboard who got it wrong."
+
+So I did it in six minutes and I have done it in six minutes ever since.
+
+The town got on with it. That is the thing I had not expected and the thing I have thought about most. There was a winter and then there was a spring and the boats went out and the school had forty-one children in it and the pub changed hands and the chandlery got a new sign, and by June the whole of it was a thing that had happened to Carrow in the way that a storm is a thing that has happened, which is to say that people mentioned it at the end of sentences and then stopped mentioning it.
+
+The enquiry was in April and the paper ran it for four days and then the paper ran something else.
+
+Danny and Tess had a baby in the May and called her Maura, which I did not know about until the christening and which I had to go and stand outside for.
+
+The harbour went on silting. By the June the channel at the mouth was three feet shallower than it had been when I came home and the two working boats were coming in on the top of the tide and one of them had touched twice. Sandra Pike at the boatyard had put a notice in the window that said MOORINGS AVAILABLE and had then taken it down again because there were no moorings and there was nothing available.
+
+And the company was still there.
+
+That is the thing about a company. It does not need anybody to believe in it. It sits in a register in Cardiff with nine shares in nine hands and a registered office at an address that has been shut since 2011, and it files a confirmation statement once a year that says nothing has changed, and it pays fifteen pounds, and it goes on existing, and it has been going on existing since 1958 through four generations of people who did not want it and could not sell it.
+
+I had the file. I had got the file in February from a woman at Companies House who was helpful and who did not know what she was helping with, and I had it in a box in the front room, and I read it about once a month in the way that you read a thing you are frightened of.
+
+The confirmation statement for 2028 fell due on the eleventh of May. It was filed on the ninth.
+
+The town got on with it. That is the thing I had not expected"""
+b="""The nineteen descents are in a book. Each one has a date and a time and a note, and the notes are mostly about the stair, because the stair is the thing that will kill you if anything does.
+
+Thirty-one steps to the landing. Twelve more. The bend is at the twenty-second and the twenty-second is worn into a hollow about an inch and a half deep on the inside edge, because two hundred years of people have put their right foot there in the dark, and if you put your foot on the outside edge at the twenty-second in the wet you will go down twelve steps and land on stone.
+
+The chamber is round and twelve feet across and it has a tide line cut in the stone at four foot six. The shelf is all the way round at chest height and it is empty. It has been empty since the seventeenth of January 2027 when a constable from Carlisle and a man from the county museum came down with a lamp and a list and took a hundred and forty-one pairs of shoes out of it in fourteen crates, and I sat on the third step while they did it and did not help and did not stop them.
+
+The iron door is in the far wall four feet up. The wheel has nine turns in it and it has to be turned anticlockwise to open, which is not obvious and which is not written anywhere except in the front of my new book, in pencil, because I worked it out with a spanner in the dark on a low water in February and it took me four minutes.
+I telephoned Godfrey Ellwood and asked him whether he had filed it"""
+d="""Ana came up on the Sunday in the April with a letter from the Home Office and a form she did not understand, and I read it at the kitchen table while she stood by the window with her back to me, which is what she does when she is frightened.
+
+It was a grant of leave. Five years. She had had it since the March and she had not opened it because she thought it was a refusal, and she had carried it round in her coat for three weeks.
+
+"You've got five years," I said.
+
+"Five years of what?"
+
+"Of being here. Of being allowed."
+
+She turned round and looked at the letter on the table and did not pick it up.
+
+He is eighty in the September. He has a bad chest and a chair by the window and a view of the water, and he has the six tide diaries on the shelf beside him and he reads them the way other men read the paper."""
+b="""He is eighty in the September. He has a bad chest and a chair by the window and a view of the water, and he has the six tide diaries on the shelf beside him and he reads them the way other men read the paper.
+
+He asked me in the June to do something for him and it took me a while to understand what he was asking.
+
+"I want the seventh one finished," he said. "It's in the chest. It's got entries in it to the fourth of December 2026 and then nothing, and I have not been able to hold a pencil steady enough since the January of last year."
+
+"I want the seventh one finished," he said. "It's in the chest. It's got entries in it to the fourth of December 2026 and then nothing, and I have not been able to hold a pencil steady enough since the January of last year."
+
+Martin Bewick telephoned me on the ninth of July"""
+b="""I asked him the one question I had come with and had not yet asked, which was why a grant to a maintenance contractor had gone out in April 2027, in the year the trade stopped, in the year the foundation's income fell from three million to four hundred and eleven thousand, when every other grant in the schedule had been cut to the bone.
+
+Martin Bewick looked at me for a moment.
+
+"Because it was not cut," he said. "I was at that meeting. We cut the Manchester grants by sixty per cent and we suspended the fuel poverty fund and we took the reserve down to nine thousand pounds, and when we came to the maintenance contract the chairman said it was not discretionary and could not be reduced and would not be reduced, and I asked why, and he said it was a condition of the donor's support."
+
+"So it is the one thing they could not touch."

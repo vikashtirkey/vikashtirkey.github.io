@@ -1,0 +1,105 @@
+217. The Charge
+
+Insurance was the wrong word. I knew it was the wrong word by the Monday morning, and the right word took me four days and eleven pounds.
+
+The right word is a charge.
+
+I want to put down how I got there, because it is the first time in this business that I have found something out from a public register and it is the first time I have felt the whole weight of what a register is for.
+
+A company in this country files its accounts and its returns at Companies House and anybody can look at them for nothing and anybody can buy a copy of any document on the file for a pound. That is the whole of it. There is no letter to write and no solicitor to ask and no fee to a firm in Carlisle, and a woman with a laptop and a bank card can sit at her kitchen table and read the affairs of a company that has been telling her for a year that there is nothing to tell.
+
+I looked up Carrow Wall Limited at half past nine on the Monday morning.
+
+It was incorporated in 1961 and it has nine shareholders and three directors, and the directors are Edmund Tarn, Janet Harker and Robert Lomas, and the company secretary resigned in 2009 and has never been replaced, which is not unusual and is not legal and nobody has ever minded.
+
+The accounts for the year to the thirty-first of March 2039 were filed in the August and they are four pages and they are not complicated. The company owns no land. It has a bank account with four hundred and eleven pounds in it at the year end, and it has rent income of five thousand two hundred, and it spends nine hundred a year on the wall and four thousand two hundred on site maintenance, and it has been doing that for sixty-seven years and it has never had any money.
+
+And then there is a note, and the note is the reason I sat up straight in my chair.
+
+The note says: the company borrowed £46,000 during the year under a loan facility secured by a charge over the company's undertaking and assets, and the loan was applied in repayment of the previous facility and in meeting the cost of works to the lower works at Carrow.
+
+I read that note four times.
+
+The company has never had any money. It has had four hundred pounds at the year end and nine hundred pounds a year going out on a wall, and for sixty-seven years it has paid for that wall out of rents and subscriptions and the pockets of the nine, and it has never in its history borrowed forty-six thousand pounds.
+
+In the year to March 2039 it borrowed forty-six thousand pounds and spent it on the lower works.
+
+I sat there and thought about a wall that has been maintained for a hundred and fifty years for nine hundred pounds a year and I thought about a figure of forty-six thousand and I could not make them sit in the same sentence.
+
+Then I looked at the register of charges.
+
+It is on the same free service and it is one line long. A charge created on the fourteenth of November 2038, in favour of a company called Barrowfield Finance Limited, over the undertaking and assets of the company, and registered at Companies House on the twenty-eighth of November 2038.
+
+Fourteen November. Five weeks after the deed of appointment was sealed at Edmund Tarn's kitchen table, and five weeks before Tarn wrote his instruction to the firm asking for a letter saying the office was recorded.
+
+I bought the certified copy of the charge instrument for a pound and I paid the postage and it came on the Wednesday.
+
+It is a debenture. It is twenty-two pages of a lender's standard form and I read all of it with a pencil, and most of it is what you would expect: interest, events of default, insurance, the appointment of a receiver, the lender's power to inspect.
+
+Clause 9.4 is the one that matters and I am going to set it out in full because I have read it so many times that I could write it out from memory.
+
+The Company warrants to the Lender that it has not created or granted and that there is not outstanding any security interest, option, right of pre-emption, third party right or other claim of any kind in respect of the Lower Works or any part of them, and that no person has any right, interest or claim in, over or affecting the Lower Works, and that it has not received notice of any such right, interest or claim.
+
+No person has any right, interest or claim in, over or affecting the Lower Works.
+
+I sat at that table with the debenture open in front of me and I understood the whole of it at once, the way you understand a thing when it arrives all together and not in pieces.
+
+The company borrowed forty-six thousand pounds against the lower works. To borrow against a thing you have to warrant that nobody else has a claim on it. A keeper who has the right to empty that room at the four low waters of the year and who cannot be obstructed or delayed is a person with a claim on it, in writing, in clause four of the trust deed.
+
+So either the company warranted something that was not true, or the office had to stop existing before the fourteenth of November.
+
+And the letter that says the office has never existed was written on the eighth of January, seven weeks after the charge was created, and it was drafted by somebody in that firm and it went out over Deakin's signature on the twelfth.
+
+I sat there and did the arithmetic that I had been refusing to do since Low Scales.
+
+The deed of appointment in October puts a keeper in place who is a director of the company and who can be relied on. The charge in November warrants that no third party has a claim. The letter in January removes the keeper at the other end, the one who was not appointed by anybody and who could not be controlled.
+
+They are not three separate things. They are one thing in three parts, and the middle part is forty-six thousand pounds, and the two ends of it are a lie.
+
+I wrote it out on a clean page and numbered it, and then I sat back and looked at what I had, and the thing that I could not get past was the money.
+
+Forty-six thousand pounds is a great deal for a wall that has cost nine hundred a year since 1961. The accounts do not say what the works were. There is no schedule with the accounts because clause nine of the trust deed says the schedule of works is available to the nine and not to any other person, and I am not one of the nine, and I have asked for it and I have been refused.
+
+So I did the thing that a person does when a company will not tell her what it has spent its money on.
+
+I asked the lender.
+
+I am going to put down exactly what I sent, because it is two paragraphs and it is the most careful thing I have ever written, and because when I read it back now I can see that I had already decided what I was going to do and was pretending to myself that I had not.
+
+Dear Sir or Madam,
+
+I am the keeper of the office at the chapel end of the wall at Carrow. I am writing to you as the holder of a charge over the undertaking and assets of Carrow Wall Limited created on 14 November 2038.
+
+I have a copy of the charge instrument and I have read clause 9.4. I am a person claiming a right in respect of the lower works and I am writing to tell you so, because I do not think you have been told, and because I would rather write to you now than have it said later that I stood at that wall in April and said nothing to the people who have lent the company forty-six thousand pounds.
+
+Yours faithfully,
+W. Bewick
+
+I posted it on the Thursday morning and I did not tell Elizabeth and I did not tell Mr Ellwood, and I am going to be honest about why: because both of them would have told me to wait, and I did not want to wait, and because I had spent four months being told to wait by people who were being careful with other people's money.
+
+The reply came on the Saturday by email, from a firm of solicitors in Manchester I had never heard of, and it was three lines long.
+
+Dear Miss Bewick,
+
+Thank you for your letter of the twenty-ninth of January. Please find attached a copy of a letter of undertaking dated 4 January 2039 addressed to our client's solicitors and signed by you, which we hold on our file in relation to this matter. We would be grateful if you would confirm that it remains in force.
+
+Yours faithfully,
+P. Okonjo
+
+I read it twice and then I opened the attachment.
+
+It is one page. It is on a sheet of plain paper with my name and address typed at the top right and the date under it, and it is addressed to the firm in Carlisle, and it says that I, Willa Bewick, keeper of the office at the chapel end of the wall at Carrow, having read the deed of appointment of the eleventh of October 2038, acknowledge that I hold no right, interest or claim in respect of the lower works, and undertake not to assert any such right against the company or any person claiming through it, and confirm that I will not obstruct or delay any works.
+
+It is dated the fourth of January.
+
+I never wrote it. I have never seen it. On the fourth of January I was at my own table writing a letter to a man in Newcastle about a dye, and I have that letter in the file in my own hand, dated, and it is four pages long and it is about a permit.
+
+There is a signature at the bottom of the undertaking.
+
+It is my signature. It is not a good copy and it is not a bad copy: the W is right and the loop of the B is right and the tail of the k runs the way mine runs, and whoever did it had a specimen in front of them and took their time.
+
+I sat in my kitchen on the Saturday morning with that page on the table in front of me and I could not feel my hands.
+
+Somebody has been writing letters in my name, and they have been doing it since the fourth of January, and they have given one of them to a lender's solicitors in Manchester, and it is on a file, and it is the reason a company was able to warrant to a lender that nobody at that wall had any rights at all.
+
+And the letter I wrote to the lender on Thursday has now been answered with my own forged undertaking, and the lender's solicitors think they are writing to a woman who has already given them what they want.
