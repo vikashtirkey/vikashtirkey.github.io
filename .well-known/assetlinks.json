@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.radiovikash.fm41",
+   "sha256_cert_fingerprints": [
+    "64:AF:BA:1C:4F:B7:D0:35:B3:B3:59:88:71:79:67:2B:9F:F9:3E:CA:A9:B5:42:98:52:6B:5C:B3:96:11:1E:BF"
+   ]
+  }
+ }
+]
