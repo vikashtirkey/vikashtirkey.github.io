@@ -1,1 +1,16 @@
-{"episodes":{"1":{"url":"https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-do-nambar-v1/do-nambar-001.mp3","duration_sec":365.24,"bytes":2922669,"voice":"vikash-achird"}}}
+{
+ "episodes": {
+  "1": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-do-nambar-v1/do-nambar-001.mp3",
+   "duration_sec": 365.24,
+   "bytes": 2922669,
+   "voice": "vikash-achird"
+  },
+  "2": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-do-nambar-v1/do-nambar-002.mp3",
+   "duration_sec": 365.48,
+   "bytes": 2924589,
+   "voice": "vikash-achird"
+  }
+ }
+}
