@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Vikash</title>
+<style>
+  html, body { background: #000; color: #fff; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center;
+         min-height: 100vh; padding: 24px; box-sizing: border-box; text-align: center; }
+  h1 { font-size: 56px; line-height: 1.15; margin: 0 0 12px; color: #ffffff; font-weight: 800; letter-spacing: 1px; }
+  p  { font-size: 32px; line-height: 1.4; margin: 0 0 32px; color: #ffff00; font-weight: 700; }
+  a.play { display: block; width: 100%; max-width: 560px; background: #ffff00; color: #000000;
+           font-size: 64px; font-weight: 900; text-decoration: none; text-align: center;
+           padding: 44px 16px; border-radius: 24px; border: 8px solid #ffffff; box-sizing: border-box; }
+  a.play:focus, a.play:active { background: #ffffff; color: #000000; outline: 8px solid #ffff00; }
+  audio { width: 100%; max-width: 560px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<h1>Radio Vikash</h1>
+<p>लाइव रेडियो — सुनने के लिए नीचे बड़ा बटन दबाइए</p>
+<a class="play" href="http://usa6.fastcast4u.com:3366/stream.mp3" aria-label="Radio Vikash chalu karo" role="button">▶ सुनो</a>
+<audio src="http://usa6.fastcast4u.com:3366/stream.mp3" controls autoplay playsinline preload="none" aria-label="Radio Vikash chalu karo"></audio>
+</body>
+</html>
