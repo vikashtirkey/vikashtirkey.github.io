@@ -1,1 +1,14 @@
-{"episodes":{"1":{"url":"https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-syahi-v1/syahi-001.mp3","duration_sec":580.9,"bytes":4647597}}}
+{
+ "episodes": {
+  "1": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-syahi-v1/syahi-001.mp3",
+   "duration_sec": 580.9,
+   "bytes": 4647597
+  },
+  "2": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-syahi-v1/syahi-002.mp3",
+   "duration_sec": 298.28,
+   "bytes": 2386989
+  }
+ }
+}
