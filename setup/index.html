@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Vikash setup</title>
+<meta name="robots" content="noindex">
+<style>body{font-family:system-ui,sans-serif;margin:2rem;font-size:1.25rem;line-height:1.6}
+a{display:inline-block;padding:1rem 1.5rem;background:#0b5;color:#fff;border-radius:.5rem;text-decoration:none;font-size:1.4rem}</style>
+</head>
+<body>
+<p id="msg">Opening Radio Vikash.</p>
+<p><a id="go" href="radiovikash://setup">Open Radio Vikash</a></p>
+<script>
+// The settings travel in the part of the address after the # sign. A browser never
+// sends that part to any server, so nothing here can see it or keep it.
+(function(){
+  var payload=(location.hash||'').replace(/^#/,'')||(location.search||'').replace(/^\?/,'');
+  var go=document.getElementById('go');
+  if(!payload){document.getElementById('msg').textContent='This link is incomplete. Ask for a new one.';return;}
+  go.href='radiovikash://setup?'+payload;
+  document.getElementById('msg').textContent='Opening Radio Vikash. If nothing happens, press the button below.';
+  setTimeout(function(){location.href=go.href;},80);
+})();
+</script>
+</body>
+</html>
