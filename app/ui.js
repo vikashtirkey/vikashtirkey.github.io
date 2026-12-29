@@ -1,3 +1,17 @@
+/* ============================================================
+   ui.js v2 - 29 Dec 2026, 19:15 IST - chaar jyotishi + prarthna
+   ------------------------------------------------------------
+   Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
+   - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
+   - Station Control, Radio, TV, baaki sab jaisa hai waisa hi rehta hai
+   - kisi purane item ka naam nahi badalta, koi item hataya nahi jaata
+   Kaam ka tareeka: sections array me apne section splice karke daalte hain
+   (replace nahi), aur select/view/askSend ko wrap karte hain - andar se
+   purana function hi chalta hai, sirf apne item ke liye ruk jaate hain.
+   Kuch bhi fail ho to app apne built-in UI se chalta rahega.
+   Badlav yahin karo - install ki zaroorat nahi.
+   ============================================================ */
+
 /* Radio Vikash - chaar jyotishi (remote UI patch)
    App is file ko har start par https://vikashtirkey.github.io/app/ui.js se padhta hai.
    File na mile ya fail ho to app apne built-in UI se chalta rahega - isliye sab kuch
