@@ -9,6 +9,12 @@
    "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-terahvin-v1/terahvin-002.mp3",
    "duration_sec": 306.16,
    "bytes": 2449965
+  },
+  "3": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-terahvin-v1/terahvin-003.mp3",
+   "duration_sec": 275.0,
+   "bytes": 2200599,
+   "voice": "vikash-achird"
   }
  }
 }
