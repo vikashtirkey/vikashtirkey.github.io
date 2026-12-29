@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v3 - 29 Dec 2026, 19:35 IST - 12 jyotishi + 15 prarthna
+   ui.js v4 - 29 Dec 2026, 19:55 IST - 12 jyotishi + 15 prarthna + janm kundli
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -30,6 +30,236 @@
   function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function hash(s) { var h = 2166136261, i; s = String(s); for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; } return h >>> 0; }
   function pick(arr, seed) { return arr[seed % arr.length]; }
+
+/* ---- janm kundli ka ganit (client-side, bina server) ---- */
+var RASHI = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+var NAK = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','अश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
+var DASHA = [['केतु',7],['शुक्र',20],['सूर्य',6],['चंद्र',10],['मंगल',7],['राहु',18],['गुरु',16],['शनि',19],['बुध',17]];
+var DASHA_MEAN = {
+  'केतु':'केतु अलग राह दिखाता है - मन में उलझन रहती है, पर अचानक रास्ता खुल जाता है।',
+  'शुक्र':'शुक्र का समय सुख, रिश्तों और सजावट का है - खर्च भी बढ़ता है।',
+  'सूर्य':'सूर्य का समय इज्जत और सरकारी काम के लिए अच्छा है - अहंकार से बचना।',
+  'चंद्र':'चंद्र का समय मन और घर-परिवार का है - भावुक फैसले टालना।',
+  'मंगल':'मंगल का समय हिम्मत और जमीन-मकान का है - जल्दबाजी में झगड़ा हो सकता है।',
+  'राहु':'राहु का समय भागदौड़ और बदलाव का है - बड़ा फैसला सोच-समझकर करना।',
+  'गुरु':'गुरु का समय बुद्धि, पढ़ाई और शुभ कामों का है - बड़ों की सलाह मानना फायदेमंद है।',
+  'शनि':'शनि का समय मेहनत मांगता है - देरी होती है, पर जो बनता है पक्का बनता है।',
+  'बुध':'बुध का समय कामकाज, पढ़ाई और सौदेबाजी का है - बोली में साफ़ रहना।'
+};
+function toJD(y, mo, d, h, mi) {
+  var ms = Date.UTC(y, mo - 1, d, h, mi || 0);
+  return ms / 86400000 + 2440587.5 - 5.5 / 24;   /* samay IST me maana gaya */
+}
+function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+function moonLong(jd) {
+  var T = (jd - 2451545.0) / 36525.0;
+  var Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + T * T * T / 538841 - T * T * T * T / 65194000;
+  var D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + T * T * T / 545868 - T * T * T * T / 113065000;
+  var M = 357.5291092 + 35999.0502909 * T - 0.0001536 * T * T + T * T * T / 24490000;
+  var Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + T * T * T / 69699 - T * T * T * T / 14712000;
+  var F = 93.272095 + 483202.0175233 * T - 0.0036539 * T * T - T * T * T / 3526000 + T * T * T * T / 863310000;
+  var r = Math.PI / 180;
+  var s = 0;
+  s += 6288774 * Math.sin(Mp * r);
+  s += 1274027 * Math.sin((2 * D - Mp) * r);
+  s += 658314 * Math.sin(2 * D * r);
+  s += 213618 * Math.sin(2 * Mp * r);
+  s -= 185116 * Math.sin(M * r);
+  s -= 114332 * Math.sin(2 * F * r);
+  s += 58793 * Math.sin((2 * D - 2 * Mp) * r);
+  s += 57066 * Math.sin((2 * D - M - Mp) * r);
+  s += 53322 * Math.sin((2 * D + Mp) * r);
+  s += 45758 * Math.sin((2 * D - M) * r);
+  s -= 40923 * Math.sin((M - Mp) * r);
+  s -= 34720 * Math.sin(D * r);
+  s -= 30383 * Math.sin((M + Mp) * r);
+  s += 15327 * Math.sin((2 * D - 2 * F) * r);
+  s -= 12528 * Math.sin((Mp + 2 * F) * r);
+  s += 10980 * Math.sin((Mp - 2 * F) * r);
+  s += 10675 * Math.sin((4 * D - Mp) * r);
+  s += 10034 * Math.sin(3 * Mp * r);
+  s += 8548 * Math.sin((4 * D - 2 * Mp) * r);
+  s -= 7888 * Math.sin((2 * D + M - Mp) * r);
+  s -= 6766 * Math.sin((2 * D + M) * r);
+  s -= 5163 * Math.sin((D - Mp) * r);
+  s += 4987 * Math.sin((D + M) * r);
+  s += 4036 * Math.sin((2 * D - M + Mp) * r);
+  s += 3994 * Math.sin((2 * D + 2 * Mp) * r);
+  s += 3861 * Math.sin(4 * D * r);
+  s += 3665 * Math.sin((2 * D - 3 * Mp) * r);
+  s -= 2689 * Math.sin((M - 2 * Mp) * r);
+  s -= 2602 * Math.sin((2 * D - Mp + 2 * F) * r);
+  s += 2390 * Math.sin((2 * D - M - 2 * Mp) * r);
+  s += 2348 * Math.sin((D + Mp) * r);
+  s += 2236 * Math.sin((2 * D - 2 * M) * r);
+  s -= 2120 * Math.sin((M + 2 * Mp) * r);
+  s -= 2069 * Math.sin(2 * M * r);
+  s += 2048 * Math.sin((2 * D - 2 * M - Mp) * r);
+  s -= 1773 * Math.sin((2 * D + Mp - 2 * F) * r);
+  s -= 1595 * Math.sin((2 * D + 2 * F) * r);
+  s += 1215 * Math.sin((4 * D - M - Mp) * r);
+  s -= 1110 * Math.sin((2 * Mp + 2 * F) * r);
+  s -= 892 * Math.sin((3 * D - Mp) * r);
+  s -= 810 * Math.sin((2 * D + M + Mp) * r);
+  s += 759 * Math.sin((4 * D - M - 2 * Mp) * r);
+  s -= 713 * Math.sin(2 * M * r);
+  s += 700 * Math.sin((2 * D + 2 * M - Mp) * r);
+  s -= 651 * Math.sin((2 * D - M + 2 * F) * r);
+  s += 628 * Math.sin((D + M + Mp) * r);
+  s -= 584 * Math.sin((M - 2 * Mp - 2 * F) * r);
+  s -= 583 * Math.sin((M + Mp - 2 * F) * r);
+  s += 573 * Math.sin((2 * D - M - 2 * F) * r);
+  s += 560 * Math.sin((2 * D - 2 * Mp + 2 * F) * r);
+  return norm360(Lp + s / 1000000);
+}
+function sunLong(jd) {
+  var T = (jd - 2451545.0) / 36525.0, r = Math.PI / 180;
+  var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * r)
+        + (0.019993 - 0.000101 * T) * Math.sin(2 * M * r)
+        + 0.000289 * Math.sin(3 * M * r);
+  return norm360(L0 + C);
+}
+function ayanamsa(jd) {
+  var T = (jd - 2415020.0) / 36525.0;
+  return 22.460148 + 1.396042 * T + 0.000080 * T * T;
+}
+function kundli(y, mo, d, h, mi) {
+  var jd = toJD(y, mo, d, h, mi);
+  var moon = norm360(moonLong(jd) - ayanamsa(jd));
+  var sun = norm360(sunLong(jd) - ayanamsa(jd));
+  var ri = Math.floor(moon / 30);
+  var ni = Math.floor(moon / (360 / 27));
+  var pada = Math.floor((moon % (360 / 27)) / (360 / 108)) + 1;
+  var tithiNum = Math.floor(norm360(moon - sun) / 12) + 1;
+  var paksha = tithiNum <= 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+  var tnames = ['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावस्या'];
+  var tithi = paksha + ' ' + tnames[tithiNum - 1];
+  /* vimshottari: nakshatra ka swami */
+  var lordIdx = ni % 9;
+  var frac = (moon % (360 / 27)) / (360 / 27);
+  var birth = { rashi: RASHI[ri], rashiIdx: ri, nak: NAK[ni], nakIdx: ni, pada: pada, tithi: tithi, moonLon: moon, jd: jd };
+  var DASHA_NAMES = DASHA.map(function (x) { return x[0]; });
+  var years = DASHA.map(function (x) { return x[1]; });
+  var balYears = (1 - frac) * years[lordIdx];
+  var nowJD = Date.now() / 86400000 + 2440587.5;
+  var elapsed = nowJD - jd;
+  var i = lordIdx, left = balYears * 365.25;
+  while (elapsed > left) { elapsed -= left; i = (i + 1) % 9; left = years[i] * 365.25; }
+  birth.dashaLord = DASHA_NAMES[i];
+  birth.dashaLeftMonths = Math.max(1, Math.round((left - elapsed) / 30.4));
+  birth.dashaMean = DASHA_MEAN[DASHA_NAMES[i]];
+  return birth;
+}
+
+
+  /* ---------- janm kundli: profile ---------- */
+  var PROFILE_KEY = 'jy4profile';
+  var profile = null;
+  try { var _pt = localStorage.getItem(PROFILE_KEY); if (_pt) profile = JSON.parse(_pt); } catch (e) { profile = null; }
+  var profileStep = null, profileDraft = {}, pendingQ = null;
+
+  function saveProfile(p) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {} }
+  function summaryText() {
+    if (!profile || !profile.k) return '';
+    var k = profile.k;
+    return profile.name + ', तुम्हारी जन्म कुंडली: ' + k.rashi + ' राशि, ' + k.nak + ' नक्षत्र (चरण ' + k.pada + '), जन्म के समय ' + k.tithi + ' थी। अभी तुम पर ' + k.dashaLord + ' की महादशा चल रही है - ' + k.dashaLeftMonths + ' महीने बाकी। ' + k.dashaMean;
+  }
+  function dashaTimeLine() {
+    if (!profile || !profile.k) return '';
+    var m = profile.k.dashaLeftMonths;
+    if (m >= 24) return 'यह दशा अगले लगभग ' + Math.round(m / 12) + ' साल चलेगी।';
+    if (m >= 12) return 'यह दशा अगले एक-दो साल में बदलेगी।';
+    return 'यह दशा अगले ' + m + ' महीने में बदलेगी।';
+  }
+  function devDigits(str) {
+    return String(str || '').replace(/[०-९]/g, function (c) { return String('०१२३४५६७८९'.indexOf(c)); });
+  }
+  function parseDate(str) {
+    var t = devDigits(str).replace(/[\/\.\-]/g, ' ').replace(/\s+/g, ' ').trim();
+    var m = t.match(/^(\d{1,2}) (\d{1,2}) (\d{4})$/);
+    if (m) { var d = +m[1], mo = +m[2], y = +m[3]; if (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 && y >= 1900 && y <= 2026) return { y: y, mo: mo, d: d }; }
+    m = t.match(/^(\d{4}) (\d{1,2}) (\d{1,2})$/);
+    if (m) { var y2 = +m[1], mo2 = +m[2], d2 = +m[3]; if (d2 >= 1 && d2 <= 31 && mo2 >= 1 && mo2 <= 12 && y2 >= 1900 && y2 <= 2026) return { y: y2, mo: mo2, d: d2 }; }
+    return null;
+  }
+  function parseTime(str) {
+    var t = devDigits(str).trim();
+    if (/^(pata nahi|pata nahin|nahi|nahin|नहीं|पता नहीं|skip|छोड़ो)$/i.test(t)) return { h: 12, mi: 0, guess: true };
+    var m = t.match(/^(\d{1,2})(?::|\.|\s)?(\d{2})?$/);
+    if (m) { var h = +m[1], mi = m[2] ? +m[2] : 0; if (h >= 0 && h <= 23 && mi >= 0 && mi <= 59) return { h: h, mi: mi }; }
+    return null;
+  }
+  function kundliAsk(step) {
+    profileStep = step;
+    if (step === 'name') { showText('जन्म कुंडली - नाम', ''); say('अपना नाम बोलो या लिखो, फिर भेजो दबाओ।'); speak('अपना नाम बोलो या लिखो, फिर भेजो दबाओ।'); }
+    if (step === 'dob') { showText('जन्म कुंडली - जन्म तारीख', ''); say('जन्म की तारीख लिखो - दिन, महीना, साल। जैसे 26 4 2004। फिर भेजो दबाओ।'); speak('जन्म की तारीख लिखो - दिन, महीना, साल। जैसे छब्बीस, चार, दो हज़ार चार। फिर भेजो दबाओ।'); }
+    if (step === 'time') { showText('जन्म कुंडली - जन्म समय', ''); say('जन्म का समय चौबीस घंटे में लिखो - जैसे सुबह 6 बजे 06:00, दोपहर 2 बजे 14:00। पता न हो तो "पता नहीं" लिखो।'); speak('जन्म का समय लिखो, चौबीस घंटे में। सुबह छह बजे के लिए छह शून्य शून्य। पता न हो तो लिखो - पता नहीं।'); }
+    if (step === 'place') { showText('जन्म कुंडली - जन्म जगह', ''); say('जन्म की जगह लिखो - जैसे दिल्ली, राँची, गुरुग्राम।'); speak('जन्म की जगह लिखो। जैसे दिल्ली, राँची, या गुरुग्राम।'); }
+  }
+  function profileAnswer(text) {
+    var t = String(text || '').trim();
+    if (profileStep === 'name') {
+      if (t.length < 2) { say('नाम फिर से लिखो।'); speak('नाम फिर से लिखो।'); return; }
+      profileDraft.name = t; kundliAsk('dob'); return;
+    }
+    if (profileStep === 'dob') {
+      var d = parseDate(t);
+      if (!d) { say('तारीख समझ नहीं आई। ऐसे लिखो - 26 4 2004।'); speak('तारीख समझ नहीं आई। दिन, महीना, साल - जैसे छब्बीस, चार, दो हज़ार चार।'); return; }
+      profileDraft.dob = d; kundliAsk('time'); return;
+    }
+    if (profileStep === 'time') {
+      var tm = parseTime(t);
+      if (!tm) { say('समय समझ नहीं आया। 14:30 जैसा लिखो, या "पता नहीं"।'); speak('समय समझ नहीं आया। चौबीस घंटे में लिखो, जैसे चौदह तीस। या लिखो पता नहीं।'); return; }
+      profileDraft.time = tm; kundliAsk('place'); return;
+    }
+    if (profileStep === 'place') {
+      if (t.length < 2) { say('जगह का नाम लिखो।'); speak('जगह का नाम लिखो।'); return; }
+      profileDraft.place = t;
+      var dd = profileDraft.dob, tt = profileDraft.time;
+      var k = kundli(dd.y, dd.mo, dd.d, tt.h, tt.mi);
+      profile = { name: profileDraft.name, dob: dd.y + '-' + dd.mo + '-' + dd.d, time: tt.h + ':' + (tt.mi < 10 ? '0' + tt.mi : tt.mi), place: profileDraft.place, k: k };
+      saveProfile(profile);
+      profileStep = null;
+      var sum = summaryText() + (tt.guess ? ' (समय पता नहीं था, इसलिए दोपहर 12 बजे मान लिया - राशि थोड़ी बदल सकती है।)' : '');
+      showText('तुम्हारी जन्म कुंडली', sum);
+      say('कुंडली बन गई। ' + sum);
+      speak('कुंडली बन गई। ' + sum);
+      rebuildKundliItems();
+      return;
+    }
+  }
+  function openKundli(edit) {
+    if (profile && profile.k && !edit) {
+      var sum = summaryText();
+      showText('तुम्हारी जन्म कुंडली', sum);
+      say('तुम्हारी कुंडली। ' + sum);
+      speak(sum);
+      return;
+    }
+    profileDraft = {};
+    kundliAsk('name');
+  }
+  function rebuildKundliItems() {
+    try {
+      var items = JY_SECTION.groups[0].items;
+      var keep = [];
+      for (var i = 0; i < items.length; i++) if (String(items[i].kind).indexOf('jy4kundli') !== 0) keep.push(items[i]);
+      JY_SECTION.groups[0].items = kundliItems().concat(keep);
+      if (typeof buildHome === 'function') buildHome();
+      if (typeof view === 'function' && typeof section !== 'undefined' && section === JY_SECTION) view(JY_SECTION, null);
+    } catch (e) {}
+  }
+  function kundliItems() {
+    if (profile && profile.k) {
+      return [
+        { name: profile.name + ' की कुंडली - ' + profile.k.rashi + ' राशि, ' + profile.k.nak + ' नक्षत्र', id: 'j4k1', kind: 'jy4kundli' },
+        { name: 'जन्म कुंडली बदलो', id: 'j4k2', kind: 'jy4kundli', edit: true }
+      ];
+    }
+    return [{ name: 'अपनी जन्म कुंडली भरो - नाम, तारीख, समय, जगह', id: 'j4k1', kind: 'jy4kundli', edit: true }];
+  }
 
   /* ---------- chaar jyotishi ---------- */
   var JY = [
@@ -132,10 +362,15 @@
     var seed = hash(q + '|' + jy.id + '|' + dayKey());
     var t = topicOf(q);
     var parts = [];
-    parts.push(pick(jy.hello, seed));
+    var nm = (profile && profile.name) ? profile.name + ', ' : '';
+    parts.push(nm + pick(jy.hello, seed));
+    if (!short && profile && profile.k) {
+      parts.push('तुम ' + profile.k.rashi + ' राशि के हो और अभी तुम पर ' + profile.k.dashaLord + ' की महादशा है।');
+    }
     parts.push(t ? pick(t.lines, seed >>> 3) : pick(GENERAL, seed >>> 3));
     if (!short) {
-      parts.push(pick(TIME, seed >>> 5));
+      if (profile && profile.k) { parts.push(profile.k.dashaMean); parts.push(dashaTimeLine()); }
+      else { parts.push(pick(TIME, seed >>> 5)); }
       parts.push(pick(UPAY, seed >>> 7));
       if (t && t.care) parts.push(t.care);
     }
@@ -143,6 +378,7 @@
     if (!short) parts.push(DISCLAIMER);
     return parts.join(' ').replace(/\s+/g, ' ').trim();
   }
+
 
   /* ---------- prarthna ---------- */
   var MANTRAS = [
@@ -232,7 +468,7 @@
   var JY_SECTION = { name: 'चार ज्योतिषी', jy4: true, groups: [{ name: 'ज्योतिषी चुनो', items: [] }] };
   var PRARTHNA_SECTION = { name: 'प्रार्थना और मंत्र', jy4: true, groups: [{ name: 'मंत्र चुनो', items: [] }] };
 
-  JY_SECTION.groups[0].items = [
+  var PERSONA_ITEMS = [
     { name: 'पंडित रघुनाथ शास्त्री - शास्त्र और जीवन', id: 'j4_raghunath', kind: 'jy4ask', who: 'raghunath' },
     { name: 'ज्योतिषी मीरा देवी - परिवार और संतान', id: 'j4_meera', kind: 'jy4ask', who: 'meera' },
     { name: 'बाबा भैरवनाथ - डर, नजर और रक्षा', id: 'j4_bhairav', kind: 'jy4ask', who: 'bhairav' },
@@ -249,6 +485,7 @@
     { name: 'प्रार्थना और मंत्र', id: 'j4f', kind: 'jy4pray' },
     { name: 'यह नया हिस्सा कैसे चलता है', id: 'j4g', kind: 'jy4help' }
   ];
+  JY_SECTION.groups[0].items = kundliItems().concat(PERSONA_ITEMS);
 
   var prayItems = MANTRAS.map(function (m, i) {
     return { name: m.name, id: 'jm' + i, kind: 'jy4mantra', at: i };
@@ -285,6 +522,7 @@
   }
   function handleItem(it) {
     if (!it) return false;
+    if (it.kind === 'jy4kundli') { openKundli(!!it.edit); return true; }
     if (it.kind === 'jy4ask') { openAskFor(it.who); return true; }
     if (it.kind === 'jy4pray') { current = null; if (typeof view === 'function') view(PRARTHNA_SECTION, null); say('प्रार्थना और मंत्र। जो सुनना हो, उस पर दो बार टैप करो।'); return true; }
     if (it.kind === 'jy4mantra') { openMantra(it.at); return true; }
@@ -341,12 +579,13 @@
         try {
           var it = (typeof list !== 'undefined' && list) ? list[i] : null;
           if (it && it.kind && String(it.kind).indexOf('jy4') === 0) {
+            if (it.kind === 'jy4kundli') { openKundli(!!it.edit); return; }
             if (it.kind === 'jy4ask') { openAskFor(it.who); return; }
             if (it.kind === 'jy4pray') { current = null; if (typeof view === 'function') view(PRARTHNA_SECTION, null); say('प्रार्थना और मंत्र। जो सुनना हो, उस पर दो बार टैप करो।'); return; }
             if (it.kind === 'jy4mantra') { openMantra(it.at); return; }
             if (it.kind === 'jy4allpray') { allFourPray(); return; }
             if (it.kind === 'jy4help') {
-              var h = 'यहाँ बारह ज्योतिषी हैं। हर नाम के आगे लिखा है कि वह किस विषय का है - जैसे नौकरी, पैसा, शादी, सेहत। जिससे पूछना हो उसे चुनो, फिर अपना सवाल लिखो या बोलकर पूछो और भेजो दबाओ। जवाब अपने आप बोला जाएगा। दोबारा सुनने के लिए जवाब सुनो बटन दबाओ। सब ज्योतिषियों से पूछो चुनने पर चार ज्योतिषी जवाब देंगे। प्रार्थना और मंत्र में पंद्रह मंत्र और आरतियाँ हैं। जवाब आस्था और मनोरंजन के लिए हैं, असली भविष्यवाणी नहीं।';
+              var h = 'यहाँ बारह ज्योतिषी हैं। हर नाम के आगे लिखा है कि वह किस विषय का है - जैसे नौकरी, पैसा, शादी, सेहत। पहले अपनी जन्म कुंडली भरो - नाम, तारीख, समय, जगह - फिर हर जवाब तुम्हारी राशि और दशा के हिसाब से आएगा। जिससे पूछना हो उसे चुनो, फिर अपना सवाल लिखो या बोलकर पूछो और भेजो दबाओ। जवाब अपने आप बोला जाएगा। दोबारा सुनने के लिए जवाब सुनो बटन दबाओ। सब ज्योतिषियों से पूछो चुनने पर चार ज्योतिषी जवाब देंगे। प्रार्थना और मंत्र में पंद्रह मंत्र और आरतियाँ हैं। जवाब आस्था और मनोरंजन के लिए हैं, असली भविष्यवाणी नहीं।';
               returnTo = JY_SECTION;
       showText('चार ज्योतिषी - मदद', h);
               say('चार ज्योतिषी। पहले ज्योतिषी चुनो, फिर सवाल पूछो। जवाब अपने आप बोला जाएगा।');
@@ -367,8 +606,11 @@
     if (typeof askSend === 'function' && !askSend.jy4Wrapped) {
       var origAskSend = askSend;
       var sendWrapped = function (text) {
+        if (profileStep) { profileAnswer(String(text || '').trim()); return; }
+        var q0 = String(text || '').trim();
+        if (pendingQ) { q0 = pendingQ + ' ' + q0; pendingQ = null; text = q0; }
         if (!current) return origAskSend.apply(this, arguments);
-        var q = String(text || '').trim();
+        var q = q0;
         var inp = box('askInput');
         if (inp && q) inp.value = q;
         if (!q) { say('पहले अपना सवाल लिखो या बोलकर भरो, फिर भेजो दबाओ।'); return; }
@@ -393,7 +635,17 @@
         }
         var jy = jyById(current);
         if (!jy) return origAskSend.apply(this, arguments);
-        var ans = answerFor(q, jy, false);
+        if (!topicOf(q) && q.length < 18) {
+          pendingQ = q;
+          var clar = 'साफ़ बताओ - यह बात नौकरी-काम की है, पैसा-कारोबार की, शादी-रिश्ते की, सेहत की, पढ़ाई की, घर-जमीन की, या कोई और?';
+          var aa = box('askAnswer'); if (aa) aa.textContent = clar;
+          say('ज्योतिषी ने पूछा। ' + clar);
+          speak(clar);
+          return;
+        }
+        var echo = q.replace(/\s+/g, ' ').trim();
+        if (echo.length > 60) echo = echo.slice(0, 60) + '...';
+        var ans = 'तुमने पूछा "' + echo + '"। ' + answerFor(q, jy, false);
         if (a) a.textContent = ans;
         say(jy.name + ' का जवाब सुनो।');
         speak(ans);
