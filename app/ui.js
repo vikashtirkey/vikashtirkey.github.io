@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v5 - 29 Dec 2026, 20:10 IST - 12 jyotishi + 15 prarthna + janm kundli + live jyotishi
+   ui.js v6 - 29 Dec 2026, 20:20 IST - 12 jyotishi + 15 prarthna + janm kundli + live jyotishi + call
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -427,8 +427,57 @@ function kundli(y, mo, d, h, mi) {
     say(msg); speak(msg);
     setTimeout(function () { var i = box('askInput'); if (i) { try { i.focus(); } catch (e) {} } }, 300);
   }
+  function chatNotice() {
+    callMode = null; returnTo = LIVE_SECTION;
+    var t = 'चैट के लिए पहले सर्वर जोड़ना है। अभी सीधे चैट नहीं हो सकती। तब तक लिस्टनर का सवाल "लाइव ज्योतिषी" में लिखकर जवाब दे सकते हो, या ऑडियो-वीडियो कॉल से बात कर सकते हो।';
+    showText('चैट', t);
+    say('चैट के लिए पहले सर्वर जोड़ना है। अभी सीधे चैट नहीं हो सकती।');
+    speak(t);
+  }
+  /* ---------- call: jitsi room, bina account ---------- */
+  var callMode = null;
+  function slug(x) {
+    var t = String(x || '').trim().toLowerCase();
+    var ascii = t.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (ascii.length >= 2) return ascii.slice(0, 24);
+    if (t) return 'l' + hash(t).toString(36).slice(0, 6);
+    return '';
+  }
+  function roomFor(name, mode) {
+    return 'radiovikash-' + slug(name) + '-' + mode;
+  }
+  function openOutside(url) {
+    var ok = false;
+    try { if (V && V.openUrl) { V.openUrl(url); ok = true; } } catch (e) {}
+    try { var w = window.open(url, '_blank'); if (w) ok = true; } catch (e2) {}
+    return ok;
+  }
+  function startCall(mode) {
+    callMode = mode; returnTo = LIVE_SECTION;
+    var msg = (mode === 'audio' ? 'ऑडियो कॉल। ' : 'वीडियो कॉल। ') +
+      'लिस्टनर का नाम या मोबाइल नंबर लिखो, फिर भेजो दबाओ। उसी के नाम से अलग कमरा बनेगा। खाली छोड़ दो तो सीधा कमरा खुलेगा।';
+    showText(mode === 'audio' ? 'ऑडियो कॉल' : 'वीडियो कॉल', '');
+    say(msg); speak(msg);
+    setTimeout(function () { var i = box('askInput'); if (i) { try { i.focus(); } catch (e) {} } }, 300);
+  }
+  function doCall(name, mode) {
+    var room = name ? roomFor(name, mode) : ('radiovikash-' + mode);
+    var url = 'https://meet.jit.si/' + room;
+    var opened = openOutside(url);
+    var txt = (mode === 'audio' ? 'ऑडियो कॉल' : 'वीडियो कॉल') + ' का कमरा: ' + room + '\n' + url + '\n' +
+      (opened ? 'कमरा Chrome में खुल रहा है। पहली बार Chrome माइक और कैमरा की अनुमति मांगेगा - Allow दबाओ।' :
+        'Chrome नहीं खुला तो यह लिंक कॉपी करके Chrome में खोलो।');
+    var ab = box('askAnswer');
+    if (ab) ab.textContent = txt;
+    say(opened ? 'कमरा खुल रहा है।' : 'लिंक स्क्रीन पर है।');
+    speak((mode === 'audio' ? 'ऑडियो कॉल' : 'वीडियो कॉल') + ' का कमरा तैयार है। ' + (opened ? 'Chrome में खुल रहा है।' : 'लिंक स्क्रीन पर है।'));
+    callMode = null;
+  }
   var LIVE_SECTION = { name: 'लाइव ज्योतिषी', jy4: true, groups: [{ name: 'लाइव में सवाल', items: [
-    { name: 'लिस्टनर का सवाल पूछो - तुरंत जवाब', id: 'jl1', kind: 'jy4live' }
+    { name: 'लिस्टनर का सवाल पूछो - तुरंत जवाब', id: 'jl1', kind: 'jy4live' },
+    { name: 'ऑडियो कॉल - लिस्टनर से बात करो', id: 'jl2', kind: 'jy4call', mode: 'audio' },
+    { name: 'वीडियो कॉल - लिस्टनर से बात करो', id: 'jl3', kind: 'jy4call', mode: 'video' },
+    { name: 'चैट - अभी सर्वर जोड़ना बाकी है', id: 'jl4', kind: 'jy4chat' }
   ] }] };
 
   /* ---------- prarthna ---------- */
@@ -575,6 +624,8 @@ function kundli(y, mo, d, h, mi) {
   function handleItem(it) {
     if (!it) return false;
     if (it.kind === 'jy4live') { openLive(); return true; }
+    if (it.kind === 'jy4call') { startCall(it.mode); return true; }
+    if (it.kind === 'jy4chat') { chatNotice(); return true; }
     if (it.kind === 'jy4kundli') { openKundli(!!it.edit); return true; }
     if (it.kind === 'jy4ask') { openAskFor(it.who); return true; }
     if (it.kind === 'jy4pray') { current = null; if (typeof view === 'function') view(PRARTHNA_SECTION, null); say('प्रार्थना और मंत्र। जो सुनना हो, उस पर दो बार टैप करो।'); return true; }
@@ -633,6 +684,8 @@ function kundli(y, mo, d, h, mi) {
           var it = (typeof list !== 'undefined' && list) ? list[i] : null;
           if (it && it.kind && String(it.kind).indexOf('jy4') === 0) {
             if (it.kind === 'jy4live') { openLive(); return; }
+            if (it.kind === 'jy4call') { startCall(it.mode); return; }
+            if (it.kind === 'jy4chat') { chatNotice(); return; }
             if (it.kind === 'jy4kundli') { openKundli(!!it.edit); return; }
             if (it.kind === 'jy4ask') { openAskFor(it.who); return; }
             if (it.kind === 'jy4pray') { current = null; if (typeof view === 'function') view(PRARTHNA_SECTION, null); say('प्रार्थना और मंत्र। जो सुनना हो, उस पर दो बार टैप करो।'); return; }
@@ -660,6 +713,7 @@ function kundli(y, mo, d, h, mi) {
     if (typeof askSend === 'function' && !askSend.jy4Wrapped) {
       var origAskSend = askSend;
       var sendWrapped = function (text) {
+        if (callMode) { var nm0 = String(text || '').trim(); doCall(nm0, callMode); return; }
         if (profileStep) { profileAnswer(String(text || '').trim()); return; }
         var q0 = String(text || '').trim();
         if (pendingQ) { q0 = pendingQ + ' ' + q0; pendingQ = null; text = q0; }
