@@ -111,16 +111,18 @@ for sid, name in SERIES:
                     audio_url = a["url"]
                     duration = a.get("duration_sec", 0) or 0
                     audio_count += 1
-                title = prev_titles.get(n)
-                if not title:
-                    # Writer's files start with the episode title on line 1 and a
-                    # blank line 2; use it so TalkBack announces the real name.
-                    try:
-                        head = open(os.path.join(sdir, f), encoding="utf-8").read().split("\n")[:2]
-                    except Exception:
-                        head = []
-                    if len(head) == 2 and head[0].strip() and head[1].strip() == "" and len(head[0].split()) <= 12:
-                        title = head[0].strip()
+                # Writer's files start with the episode title on line 1 and a
+                # blank line 2; use it so TalkBack announces the real name. The
+                # file wins over the previous index entry, so a retitled episode
+                # actually changes in the app.
+                try:
+                    head = open(os.path.join(sdir, f), encoding="utf-8").read().split("\n")[:2]
+                except Exception:
+                    head = []
+                file_title = None
+                if len(head) == 2 and head[0].strip() and head[1].strip() == "" and len(head[0].split()) <= 12:
+                    file_title = head[0].strip()
+                title = file_title or prev_titles.get(n)
                 episodes.append({
                     "number": n,
                     "title": title or f"{name} - Episode {n}",
