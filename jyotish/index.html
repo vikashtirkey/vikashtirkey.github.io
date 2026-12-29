@@ -27,6 +27,16 @@ input{width:100%;min-height:56px;font-size:20px;padding:10px;border-radius:12px;
 
 <button id="voice" type="button" aria-pressed="true">आवाज़: चालू</button>
 
+<h2>लाइव ज्योतिषी</h2>
+<label for="lq">लिस्टनर का सवाल - लिखो या माइक से बोलो</label>
+<input id="lq" type="text" autocomplete="off" placeholder="लिस्टनर का सवाल">
+<button id="lgo" type="button">जवाब दो</button>
+<div id="lans" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="row">
+  <button id="lagain" type="button">फिर सुनो</button>
+  <button id="lstop" type="button">रुको</button>
+</div>
+
 <h2>जन्म कुंडली</h2>
 <label for="kn">नाम</label>
 <input id="kn" type="text" autocomplete="name" placeholder="अपना नाम">
@@ -296,6 +306,33 @@ var statusEl=document.getElementById('status');
 var ansEl=document.getElementById('ans');
 var current=null,lastText='';
 function say(t){statusEl.textContent=t;}
+/* live jyotishi - chhota seedha jawab */
+var TIME_SHORT=['\u0905\u0917\u0932\u0947 \u0926\u0938-\u092a\u0902\u0926\u094d\u0930\u0939 \u0926\u093f\u0928 \u0905\u091a\u094d\u091b\u0947 \u0939\u0948\u0902\u0964','\u090f\u0915 \u092e\u0939\u0940\u0928\u0947 \u0915\u0947 \u0905\u0902\u0926\u0930 \u092c\u093e\u0924 \u092c\u0928\u0947\u0917\u0940\u0964','\u0905\u0917\u0932\u0947 \u0939\u092b\u094d\u0924\u0947 \u0938\u0947 \u0930\u093e\u0938\u094d\u0924\u093e \u0938\u093e\u095e\u093c \u0939\u094b\u0917\u093e\u0964','\u0924\u0940\u0928-\u091a\u093e\u0930 \u0926\u093f\u0928 \u092e\u0947\u0902 \u0916\u092c\u0930 \u0906\u090f\u0917\u0940\u0964','\u092a\u0942\u0930\u094d\u0923\u093f\u092e\u093e \u0915\u0947 \u092c\u093e\u0926 \u0930\u093e\u0939\u0924 \u092e\u093f\u0932\u0947\u0917\u0940\u0964'];
+function listenerName(q){var t=String(q||'');var m=t.match(/(?:naam|\u0928\u093e\u092e)\s+([^\s,\u0964\.]{2,20})/i);if(m)return m[1];
+ m=t.match(/\u092e\u0948\u0902\s+([^\s,\u0964\.]{2,20})\s+(?:\u0939\u0942\u0901|\u0939\u0942\u0902|\u092c\u094b\u0932)/);if(m)return m[1];return '';}
+function liveAnswer(q){
+ var seed=hash(q+'|live|'+dkey()),nm=listenerName(q),jy=JY[seed%JY.length],t=topicOf(q),p=[];
+ if(nm)p.push(nm+' \u091c\u0940, ');else if(profile&&profile.name)p.push(profile.name+', ');
+ p.push(jy.name+' कहते हैं: ');
+ if(!nm&&profile&&profile.k)p.push('\u0924\u0941\u092e '+profile.k.rashi+' \u0930\u093e\u0936\u093f \u0915\u0947 \u0939\u094b\u0964');
+ p.push(t?pick(t.lines,seed>>>3):pick(GENERAL,seed>>>3));
+ p.push(pick(TIME_SHORT,seed>>>5));
+ p.push(pick(UPAY,seed>>>7));
+ p.push(pick(jy.close,seed>>>9));
+ return p.join(' ').replace(/\s+/g,' ').trim();
+}
+var lLast='';
+document.getElementById('lgo').addEventListener('click',function(){
+  var q=document.getElementById('lq').value.trim();
+  if(!q){say('\u092a\u0939\u0932\u0947 \u0932\u093f\u0938\u094d\u091f\u0928\u0930 \u0915\u093e \u0938\u0935\u093e\u0932 \u0932\u093f\u0916\u094b\u0964');document.getElementById('lq').focus();return;}
+  var a=liveAnswer(q);lLast=a;
+  document.getElementById('lans').textContent=a;
+  say('\u091c\u0935\u093e\u092c \u0924\u0948\u092f\u093e\u0930 \u0939\u0948, \u0911\u0928 \u090f\u092f\u0930 \u092c\u094b\u0932\u094b\u0964');
+  speak(a);
+});
+document.getElementById('lagain').addEventListener('click',function(){if(!lLast){say('\u092a\u0939\u0932\u0947 \u091c\u0935\u093e\u092c \u092c\u0928\u093e\u0913\u0964');return;}speak(lLast);});
+document.getElementById('lstop').addEventListener('click',function(){stopSpeak();say('\u0930\u0941\u0915 \u0917\u092f\u093e\u0964');});
+
 var voiceOn=true;
 function speak(t){
   if(!t)return;
