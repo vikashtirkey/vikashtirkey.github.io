@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v4 - 29 Dec 2026, 19:55 IST - 12 jyotishi + 15 prarthna + janm kundli
+   ui.js v5 - 29 Dec 2026, 20:10 IST - 12 jyotishi + 15 prarthna + janm kundli + live jyotishi
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -231,6 +231,7 @@ function kundli(y, mo, d, h, mi) {
     }
   }
   function openKundli(edit) {
+    setPanelLabels(false);
     if (profile && profile.k && !edit) {
       var sum = summaryText();
       showText('तुम्हारी जन्म कुंडली', sum);
@@ -380,6 +381,54 @@ function kundli(y, mo, d, h, mi) {
   }
 
 
+  /* ---------- live jyotishi: 30-45 second ka seedha jawab ---------- */
+  var TIME_SHORT = ['अगले दस-पंद्रह दिन अच्छे हैं।', 'एक महीने के अंदर बात बनेगी।', 'अगले हफ्ते से रास्ता साफ़ होगा।', 'तीन-चार दिन में खबर आएगी।', 'पूर्णिमा के बाद राहत मिलेगी।'];
+  function listenerName(q) {
+    var t = String(q || '');
+    var m = t.match(/(?:naam|नाम)\s+([^\s,।\.]{2,20})/i);
+    if (m) return m[1];
+    m = t.match(/मैं\s+([^\s,।\.]{2,20})\s+(?:हूँ|हूं|बोल)/);
+    if (m) return m[1];
+    return '';
+  }
+  function liveAnswer(q) {
+    var seed = hash(q + '|live|' + dayKey());
+    var nm = listenerName(q);
+    var jy = JY[seed % JY.length];
+    var t = topicOf(q);
+    var parts = [];
+    if (nm) parts.push(nm + ' जी, ');
+    else if (profile && profile.name) parts.push(profile.name + ', ');
+    parts.push(jy.name + ' कहते हैं: ');
+    if (!nm && profile && profile.k) parts.push('तुम ' + profile.k.rashi + ' राशि के हो।');
+    parts.push(t ? pick(t.lines, seed >>> 3) : pick(GENERAL, seed >>> 3));
+    parts.push(pick(TIME_SHORT, seed >>> 5));
+    parts.push(pick(UPAY, seed >>> 7));
+    parts.push(pick(jy.close, seed >>> 9));
+    return parts.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  function setPanelLabels(live) {
+    try {
+      var a = box('askListen'), b = box('askStop'), c = box('askGo'), d = box('askClose'), e = box('askInput');
+      if (a) a.textContent = live ? 'फिर सुनो' : 'Play answer';
+      if (b) b.textContent = live ? 'रुको' : 'Stop';
+      if (c) c.textContent = live ? 'जवाब दो' : 'Send';
+      if (d) d.textContent = live ? 'बंद' : 'Close';
+      if (e) e.setAttribute('aria-label', live ? 'लिस्टनर का सवाल' : 'Your question');
+    } catch (e2) {}
+  }
+  function openLive() {
+    current = 'live'; returnTo = LIVE_SECTION;
+    showText('लाइव ज्योतिषी', '');
+    setPanelLabels(true);
+    var msg = 'लाइव ज्योतिषी। लिस्टनर का सवाल लिखो या बोलकर भरो, फिर जवाब दो दबाओ। जवाब छोटा और सीधा आएगा, ऑन एयर बोलने लायक।';
+    say(msg); speak(msg);
+    setTimeout(function () { var i = box('askInput'); if (i) { try { i.focus(); } catch (e) {} } }, 300);
+  }
+  var LIVE_SECTION = { name: 'लाइव ज्योतिषी', jy4: true, groups: [{ name: 'लाइव में सवाल', items: [
+    { name: 'लिस्टनर का सवाल पूछो - तुरंत जवाब', id: 'jl1', kind: 'jy4live' }
+  ] }] };
+
   /* ---------- prarthna ---------- */
   var MANTRAS = [
     { name: 'गणेश वंदना', intro: 'पहले गणपति को याद करो, बेटा।',
@@ -434,7 +483,7 @@ function kundli(y, mo, d, h, mi) {
   var jy4PanelOpen = false;
 
   function openAskFor(id) {
-    current = id; returnTo = JY_SECTION;
+    current = id; returnTo = JY_SECTION; setPanelLabels(false);
     var jy = jyById(id);
     var name = jy ? jy.name : 'चारों ज्योतिषी';
     showText(name, '');
@@ -445,7 +494,7 @@ function kundli(y, mo, d, h, mi) {
   function openMantra(idx) {
     var m = MANTRAS[idx];
     if (!m) return;
-    current = null; returnTo = PRARTHNA_SECTION;
+    current = null; returnTo = PRARTHNA_SECTION; setPanelLabels(false);
     showText(m.name, m.text);
     say(m.intro + ' ' + m.name + ' सुनो।');
     speak(m.text);
@@ -496,11 +545,12 @@ function kundli(y, mo, d, h, mi) {
   function insertSections(arr) {
     if (!Array.isArray(arr)) return arr;
     var i, at = -1;
-    for (i = arr.length - 1; i >= 0; i--) if (arr[i] === JY_SECTION || arr[i] === PRARTHNA_SECTION) arr.splice(i, 1);
+    for (i = arr.length - 1; i >= 0; i--) if (arr[i] === JY_SECTION || arr[i] === PRARTHNA_SECTION || arr[i] === LIVE_SECTION) arr.splice(i, 1);
     for (i = 0; i < arr.length; i++) if (arr[i] && arr[i].name === 'Rashifal') at = i;
     if (at < 0) for (i = 0; i < arr.length; i++) if (arr[i] && arr[i].name === 'Panchang') at = i;
     if (at < 0) at = arr.length - 1;
     arr.splice(at + 1, 0, JY_SECTION, PRARTHNA_SECTION);
+    arr.splice(0, 0, LIVE_SECTION);
     return arr;
   }
 
@@ -522,6 +572,7 @@ function kundli(y, mo, d, h, mi) {
   }
   function handleItem(it) {
     if (!it) return false;
+    if (it.kind === 'jy4live') { openLive(); return true; }
     if (it.kind === 'jy4kundli') { openKundli(!!it.edit); return true; }
     if (it.kind === 'jy4ask') { openAskFor(it.who); return true; }
     if (it.kind === 'jy4pray') { current = null; if (typeof view === 'function') view(PRARTHNA_SECTION, null); say('प्रार्थना और मंत्र। जो सुनना हो, उस पर दो बार टैप करो।'); return true; }
@@ -579,6 +630,7 @@ function kundli(y, mo, d, h, mi) {
         try {
           var it = (typeof list !== 'undefined' && list) ? list[i] : null;
           if (it && it.kind && String(it.kind).indexOf('jy4') === 0) {
+            if (it.kind === 'jy4live') { openLive(); return; }
             if (it.kind === 'jy4kundli') { openKundli(!!it.edit); return; }
             if (it.kind === 'jy4ask') { openAskFor(it.who); return; }
             if (it.kind === 'jy4pray') { current = null; if (typeof view === 'function') view(PRARTHNA_SECTION, null); say('प्रार्थना और मंत्र। जो सुनना हो, उस पर दो बार टैप करो।'); return; }
@@ -615,6 +667,14 @@ function kundli(y, mo, d, h, mi) {
         if (inp && q) inp.value = q;
         if (!q) { say('पहले अपना सवाल लिखो या बोलकर भरो, फिर भेजो दबाओ।'); return; }
         var a = box('askAnswer');
+        if (current === 'live') {
+          var la = liveAnswer(q);
+          var ab = box('askAnswer');
+          if (ab) ab.textContent = la;
+          say('जवाब तैयार है, ऑन एयर बोलो।');
+          speak(la);
+          return;
+        }
         if (current === 'all') {
           var t = topicOf(q);
           var chosen = [];
