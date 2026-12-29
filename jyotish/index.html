@@ -27,6 +27,18 @@ input{width:100%;min-height:56px;font-size:20px;padding:10px;border-radius:12px;
 
 <button id="voice" type="button" aria-pressed="true">आवाज़: चालू</button>
 
+<h2>जन्म कुंडली</h2>
+<label for="kn">नाम</label>
+<input id="kn" type="text" autocomplete="name" placeholder="अपना नाम">
+<label for="kd">जन्म तारीख - दिन महीना साल</label>
+<input id="kd" type="text" inputmode="numeric" placeholder="26 4 2004">
+<label for="kt">जन्म समय - 24 घंटे में</label>
+<input id="kt" type="text" placeholder="14:30">
+<label for="kp">जन्म जगह</label>
+<input id="kp" type="text" placeholder="दिल्ली">
+<button id="ksave" type="button">कुंडली सेव करो</button>
+<p id="ksum" role="status" aria-live="polite"></p>
+
 <h2>ज्योतिषी चुनो</h2>
 <div id="who"></div>
 
@@ -64,6 +76,147 @@ var JY=[
  {id:'kamla',name:'ज्योतिषी कमला देवी',spec:'पढ़ाई और परीक्षा',topic:'study',hello:['बेटा, किताबें खोलो, ', 'पढ़ाई के ग्रह देखकर कहती हूँ, ', 'मेहनत का फल ज़रूर मिलता है, '],close:['माँ सरस्वती कृपा करें। ॐ शांति।', 'मन लगाकर पढ़ना। आशीर्वाद है।', 'जय माता दी। अच्छा होगा।']},
  {id:'brahmanand',name:'पंडित ब्रह्मानंद तिवारी',spec:'सफर और विदेश',topic:'travel',hello:['बेटा, दूर की बात सुनो, ', 'राह देखकर कहता हूँ, ', 'नक्शा और ग्रह दोनों मिलाकर, '],close:['यात्रा शुभ हो। ॐ शांति।', 'भगवान राह दे। हिम्मत रखो।', 'सफर में ध्यान रखना। ॐ शांति।']}
 ];
+/* ---- janm kundli ka ganit (client-side, bina server) ---- */
+var RASHI = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
+var NAK = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','अश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
+var DASHA = [['केतु',7],['शुक्र',20],['सूर्य',6],['चंद्र',10],['मंगल',7],['राहु',18],['गुरु',16],['शनि',19],['बुध',17]];
+var DASHA_MEAN = {
+  'केतु':'केतु अलग राह दिखाता है - मन में उलझन रहती है, पर अचानक रास्ता खुल जाता है।',
+  'शुक्र':'शुक्र का समय सुख, रिश्तों और सजावट का है - खर्च भी बढ़ता है।',
+  'सूर्य':'सूर्य का समय इज्जत और सरकारी काम के लिए अच्छा है - अहंकार से बचना।',
+  'चंद्र':'चंद्र का समय मन और घर-परिवार का है - भावुक फैसले टालना।',
+  'मंगल':'मंगल का समय हिम्मत और जमीन-मकान का है - जल्दबाजी में झगड़ा हो सकता है।',
+  'राहु':'राहु का समय भागदौड़ और बदलाव का है - बड़ा फैसला सोच-समझकर करना।',
+  'गुरु':'गुरु का समय बुद्धि, पढ़ाई और शुभ कामों का है - बड़ों की सलाह मानना फायदेमंद है।',
+  'शनि':'शनि का समय मेहनत मांगता है - देरी होती है, पर जो बनता है पक्का बनता है।',
+  'बुध':'बुध का समय कामकाज, पढ़ाई और सौदेबाजी का है - बोली में साफ़ रहना।'
+};
+function toJD(y, mo, d, h, mi) {
+  var ms = Date.UTC(y, mo - 1, d, h, mi || 0);
+  return ms / 86400000 + 2440587.5 - 5.5 / 24;   /* samay IST me maana gaya */
+}
+function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+function moonLong(jd) {
+  var T = (jd - 2451545.0) / 36525.0;
+  var Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + T * T * T / 538841 - T * T * T * T / 65194000;
+  var D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + T * T * T / 545868 - T * T * T * T / 113065000;
+  var M = 357.5291092 + 35999.0502909 * T - 0.0001536 * T * T + T * T * T / 24490000;
+  var Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + T * T * T / 69699 - T * T * T * T / 14712000;
+  var F = 93.272095 + 483202.0175233 * T - 0.0036539 * T * T - T * T * T / 3526000 + T * T * T * T / 863310000;
+  var r = Math.PI / 180;
+  var s = 0;
+  s += 6288774 * Math.sin(Mp * r);
+  s += 1274027 * Math.sin((2 * D - Mp) * r);
+  s += 658314 * Math.sin(2 * D * r);
+  s += 213618 * Math.sin(2 * Mp * r);
+  s -= 185116 * Math.sin(M * r);
+  s -= 114332 * Math.sin(2 * F * r);
+  s += 58793 * Math.sin((2 * D - 2 * Mp) * r);
+  s += 57066 * Math.sin((2 * D - M - Mp) * r);
+  s += 53322 * Math.sin((2 * D + Mp) * r);
+  s += 45758 * Math.sin((2 * D - M) * r);
+  s -= 40923 * Math.sin((M - Mp) * r);
+  s -= 34720 * Math.sin(D * r);
+  s -= 30383 * Math.sin((M + Mp) * r);
+  s += 15327 * Math.sin((2 * D - 2 * F) * r);
+  s -= 12528 * Math.sin((Mp + 2 * F) * r);
+  s += 10980 * Math.sin((Mp - 2 * F) * r);
+  s += 10675 * Math.sin((4 * D - Mp) * r);
+  s += 10034 * Math.sin(3 * Mp * r);
+  s += 8548 * Math.sin((4 * D - 2 * Mp) * r);
+  s -= 7888 * Math.sin((2 * D + M - Mp) * r);
+  s -= 6766 * Math.sin((2 * D + M) * r);
+  s -= 5163 * Math.sin((D - Mp) * r);
+  s += 4987 * Math.sin((D + M) * r);
+  s += 4036 * Math.sin((2 * D - M + Mp) * r);
+  s += 3994 * Math.sin((2 * D + 2 * Mp) * r);
+  s += 3861 * Math.sin(4 * D * r);
+  s += 3665 * Math.sin((2 * D - 3 * Mp) * r);
+  s -= 2689 * Math.sin((M - 2 * Mp) * r);
+  s -= 2602 * Math.sin((2 * D - Mp + 2 * F) * r);
+  s += 2390 * Math.sin((2 * D - M - 2 * Mp) * r);
+  s += 2348 * Math.sin((D + Mp) * r);
+  s += 2236 * Math.sin((2 * D - 2 * M) * r);
+  s -= 2120 * Math.sin((M + 2 * Mp) * r);
+  s -= 2069 * Math.sin(2 * M * r);
+  s += 2048 * Math.sin((2 * D - 2 * M - Mp) * r);
+  s -= 1773 * Math.sin((2 * D + Mp - 2 * F) * r);
+  s -= 1595 * Math.sin((2 * D + 2 * F) * r);
+  s += 1215 * Math.sin((4 * D - M - Mp) * r);
+  s -= 1110 * Math.sin((2 * Mp + 2 * F) * r);
+  s -= 892 * Math.sin((3 * D - Mp) * r);
+  s -= 810 * Math.sin((2 * D + M + Mp) * r);
+  s += 759 * Math.sin((4 * D - M - 2 * Mp) * r);
+  s -= 713 * Math.sin(2 * M * r);
+  s += 700 * Math.sin((2 * D + 2 * M - Mp) * r);
+  s -= 651 * Math.sin((2 * D - M + 2 * F) * r);
+  s += 628 * Math.sin((D + M + Mp) * r);
+  s -= 584 * Math.sin((M - 2 * Mp - 2 * F) * r);
+  s -= 583 * Math.sin((M + Mp - 2 * F) * r);
+  s += 573 * Math.sin((2 * D - M - 2 * F) * r);
+  s += 560 * Math.sin((2 * D - 2 * Mp + 2 * F) * r);
+  return norm360(Lp + s / 1000000);
+}
+function sunLong(jd) {
+  var T = (jd - 2451545.0) / 36525.0, r = Math.PI / 180;
+  var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * r)
+        + (0.019993 - 0.000101 * T) * Math.sin(2 * M * r)
+        + 0.000289 * Math.sin(3 * M * r);
+  return norm360(L0 + C);
+}
+function ayanamsa(jd) {
+  var T = (jd - 2415020.0) / 36525.0;
+  return 22.460148 + 1.396042 * T + 0.000080 * T * T;
+}
+function kundli(y, mo, d, h, mi) {
+  var jd = toJD(y, mo, d, h, mi);
+  var moon = norm360(moonLong(jd) - ayanamsa(jd));
+  var sun = norm360(sunLong(jd) - ayanamsa(jd));
+  var ri = Math.floor(moon / 30);
+  var ni = Math.floor(moon / (360 / 27));
+  var pada = Math.floor((moon % (360 / 27)) / (360 / 108)) + 1;
+  var tithiNum = Math.floor(norm360(moon - sun) / 12) + 1;
+  var paksha = tithiNum <= 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+  var tnames = ['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावस्या'];
+  var tithi = paksha + ' ' + tnames[tithiNum - 1];
+  /* vimshottari: nakshatra ka swami */
+  var lordIdx = ni % 9;
+  var frac = (moon % (360 / 27)) / (360 / 27);
+  var birth = { rashi: RASHI[ri], rashiIdx: ri, nak: NAK[ni], nakIdx: ni, pada: pada, tithi: tithi, moonLon: moon, jd: jd };
+  var DASHA_NAMES = DASHA.map(function (x) { return x[0]; });
+  var years = DASHA.map(function (x) { return x[1]; });
+  var balYears = (1 - frac) * years[lordIdx];
+  var nowJD = Date.now() / 86400000 + 2440587.5;
+  var elapsed = nowJD - jd;
+  var i = lordIdx, left = balYears * 365.25;
+  while (elapsed > left) { elapsed -= left; i = (i + 1) % 9; left = years[i] * 365.25; }
+  birth.dashaLord = DASHA_NAMES[i];
+  birth.dashaLeftMonths = Math.max(1, Math.round((left - elapsed) / 30.4));
+  birth.dashaMean = DASHA_MEAN[DASHA_NAMES[i]];
+  return birth;
+}
+
+
+var PK='jy4profile';
+var profile=null;
+try{var _p=localStorage.getItem(PK);if(_p)profile=JSON.parse(_p);}catch(e){profile=null;}
+var pendingQ=null;
+function saveProfile(p){try{localStorage.setItem(PK,JSON.stringify(p));}catch(e){}}
+function devDigits(x){return String(x||'').replace(/[\u0966-\u096f]/g,function(c){return String('\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f'.indexOf(c));});}
+function parseDate(x){var t=devDigits(x).replace(/[\/\.\-]/g,' ').replace(/\s+/g,' ').trim();var m=t.match(/^(\d{1,2}) (\d{1,2}) (\d{4})$/);
+ if(m){var d=+m[1],mo=+m[2],y=+m[3];if(d>=1&&d<=31&&mo>=1&&mo<=12&&y>=1900&&y<=2026)return{y:y,mo:mo,d:d};}
+ m=t.match(/^(\d{4}) (\d{1,2}) (\d{1,2})$/);if(m){var y2=+m[1],mo2=+m[2],d2=+m[3];if(d2>=1&&d2<=31&&mo2>=1&&mo2<=12&&y2>=1900&&y2<=2026)return{y:y2,mo:mo2,d:d2};}return null;}
+function parseTime(x){var t=devDigits(x).trim();if(/^(pata nahi|pata nahin|nahi|nahin|\u0928\u0939\u0940\u0902|\u092a\u0924\u093e \u0928\u0939\u0940\u0902|skip)$/i.test(t))return{h:12,mi:0,guess:true};
+ var m=t.match(/^(\d{1,2})(?::|\.|\s)?(\d{2})?$/);if(m){var h=+m[1],mi=m[2]?+m[2]:0;if(h>=0&&h<=23&&mi>=0&&mi<=59)return{h:h,mi:mi};}return null;}
+function summaryText(){if(!profile||!profile.k)return '';var k=profile.k;
+ return profile.name+', \u0924\u0941\u092e\u094d\u0939\u093e\u0930\u0940 \u091c\u0928\u094d\u092e \u0915\u0941\u0902\u0921\u0932\u0940: '+k.rashi+' \u0930\u093e\u0936\u093f, '+k.nak+' \u0928\u0915\u094d\u0937\u0924\u094d\u0930 (\u091a\u0930\u0923 '+k.pada+'), \u091c\u0928\u094d\u092e \u0915\u0947 \u0938\u092e\u092f '+k.tithi+' \u0925\u0940\u0964 \u0905\u092d\u0940 \u0924\u0941\u092e \u092a\u0930 '+k.dashaLord+' \u0915\u0940 \u092e\u0939\u093e\u0926\u0936\u093e \u0939\u0948 - '+k.dashaLeftMonths+' \u092e\u0939\u0940\u0928\u0947 \u092c\u093e\u0915\u0940\u0964 '+k.dashaMean;}
+function dashaTimeLine(){if(!profile||!profile.k)return '';var m=profile.k.dashaLeftMonths;
+ if(m>=24)return '\u092f\u0939 \u0926\u0936\u093e \u0905\u0917\u0932\u0947 \u0932\u0917\u092d\u0917 '+Math.round(m/12)+' \u0938\u093e\u0932 \u091a\u0932\u0947\u0917\u0940\u0964';
+ if(m>=12)return '\u092f\u0939 \u0926\u0936\u093e \u0905\u0917\u0932\u0947 \u090f\u0915-\u0926\u094b \u0938\u093e\u0932 \u092e\u0947\u0902 \u092c\u0926\u0932\u0947\u0917\u0940\u0964';
+ return '\u092f\u0939 \u0926\u0936\u093e \u0905\u0917\u0932\u0947 '+m+' \u092e\u0939\u0940\u0928\u0947 \u092e\u0947\u0902 \u092c\u0926\u0932\u0947\u0917\u0940\u0964';}
+
 var TOPICS=[
  {words:['सेहत','स्वास्थ्य','बीमार','दर्द','इलाज','दवा','ऑपरेशन','अस्पताल','तबीयत','health','dard','ilaj'],
   lines:['सेहत की चिंता धीरे-धीरे कम होगी। शरीर को आराम और सही खाना दो।','कमजोरी और थकान का दौर है, पर यह टलने वाला है। पानी और नींद पूरी रखो।','तबीयत में सुधार के योग हैं। मन शांत रखो।'],
@@ -107,9 +260,15 @@ function pick(a,s){return a[s%a.length];}
 function topicOf(q){var s=String(q||'').toLowerCase(),i,j;for(i=0;i<TOPICS.length;i++){for(j=0;j<TOPICS[i].words.length;j++){if(s.indexOf(TOPICS[i].words[j])>=0)return TOPICS[i];}}return null;}
 function answerFor(q,jy,short){
   var seed=hash(q+'|'+jy.id+'|'+dkey()),t=topicOf(q),p=[];
-  p.push(pick(jy.hello,seed));
+  var nm=(profile&&profile.name)?profile.name+', ':'';
+  p.push(nm+pick(jy.hello,seed));
+  if(!short&&profile&&profile.k){p.push('तुम '+profile.k.rashi+' राशि के हो और अभी तुम पर '+profile.k.dashaLord+' की महादशा है।');}
   p.push(t?pick(t.lines,seed>>>3):pick(GENERAL,seed>>>3));
-  if(!short){p.push(pick(TIME,seed>>>5));p.push(pick(UPAY,seed>>>7));if(t&&t.care)p.push(t.care);}
+  if(!short){
+    if(profile&&profile.k){p.push(profile.k.dashaMean);p.push(dashaTimeLine());}else{p.push(pick(TIME,seed>>>5));}
+    p.push(pick(UPAY,seed>>>7));
+    if(t&&t.care)p.push(t.care);
+  }
   p.push(pick(jy.close,seed>>>9));
   if(!short)p.push(DISC);
   return p.join(' ').replace(/\s+/g,' ').trim();
@@ -180,8 +339,15 @@ btn('सब ज्योतिषियों से पूछो',function(){
 
 document.getElementById('send').addEventListener('click',function(){
   var q=document.getElementById('q').value.trim();
+  if(pendingQ){q=pendingQ+' '+q;pendingQ=null;}
   if(!q){say('पहले अपना सवाल लिखो या बोलकर भरो।');document.getElementById('q').focus();return;}
   if(!current){say('पहले ऊपर से एक ज्योतिषी चुनो।');return;}
+  if(current!=='all'&&!topicOf(q)&&q.length<18){
+    pendingQ=q;
+    var clar='साफ़ बताओ - यह बात नौकरी-काम की है, पैसा-कारोबार की, शादी-रिश्ते की, सेहत की, पढ़ाई की, घर-जमीन की, या कोई और?';
+    ansEl.textContent=clar;say('ज्योतिषी ने पूछा। '+clar);speak(clar);
+    document.getElementById('q').value='';document.getElementById('q').focus();return;
+  }
   var out;
   if(current==='all'){
     var t=topicOf(q),chosen=[];
@@ -195,6 +361,8 @@ document.getElementById('send').addEventListener('click',function(){
   }else{
     out=answerFor(q,current,false);
   }
+  var echo=q.replace(/\s+/g,' ').trim();if(echo.length>60)echo=echo.slice(0,60)+'...';
+  if(current!=='all')out='तुमने पूछा "'+echo+'"। '+out;
   ansEl.textContent=out;
   say('जवाब तैयार है। सुनो।');
   speak(out);
@@ -218,6 +386,25 @@ btn('सब ज्योतिषियों की प्रार्थना
   var t='सब ज्योतिषी मिलकर प्रार्थना करते हैं। शास्त्री जी कहते हैं: हे गणेश, विघ्न हरो, बुद्धि दो। मीरा देवी कहती हैं: हे माँ दुर्गा, अपने बच्चों पर कृपा रखो। बाबा भैरवनाथ कहते हैं: हे भैरव बाबा, रक्षा करो, डर मिटाओ। साध्वी आनंदी माँ कहती हैं: हे ईश्वर, सबके मन में शांति रखो। बारहों ज्योतिषी मिलकर कहते हैं: ॐ शांति, शांति, शांति।';
   ansEl.textContent=t;say('सब ज्योतिषी प्रार्थना कर रहे हैं।');speak(t);
 },pray);
+
+/* janm kundli form */
+(function(){
+  var kn=document.getElementById('kn'),kd=document.getElementById('kd'),kt=document.getElementById('kt'),kp=document.getElementById('kp'),ks=document.getElementById('ksum');
+  function show(){ if(profile&&profile.k){ kn.value=profile.name||''; kd.value=profile.dob||''; kt.value=profile.time||''; kp.value=profile.place||''; ks.textContent=summaryText(); } }
+  show();
+  document.getElementById('ksave').addEventListener('click',function(){
+    var nm=(kn.value||'').trim(), d=parseDate(kd.value), t=parseTime(kt.value), pl=(kp.value||'').trim();
+    if(nm.length<2){ks.textContent='\u0928\u093e\u092e \u0932\u093f\u0916\u094b\u0964';say('\u0928\u093e\u092e \u0932\u093f\u0916\u094b\u0964');return;}
+    if(!d){ks.textContent='\u0924\u093e\u0930\u0940\u0916 \u0938\u092e\u091d \u0928\u0939\u0940\u0902 \u0906\u0908\u0964 \u0910\u0938\u0947 \u0932\u093f\u0916\u094b - 26 4 2004\u0964';say('\u0924\u093e\u0930\u0940\u0916 \u0938\u092e\u091d \u0928\u0939\u0940\u0902 \u0906\u0908\u0964');return;}
+    if(!t){ks.textContent='\u0938\u092e\u092f \u0938\u092e\u091d \u0928\u0939\u0940\u0902 \u0906\u092f\u093e\u0964 14:30 \u091c\u0948\u0938\u093e \u0932\u093f\u0916\u094b, \u092f\u093e \"\u092a\u0924\u093e \u0928\u0939\u0940\u0902\"\u0964';say('\u0938\u092e\u092f \u0938\u092e\u091d \u0928\u0939\u0940\u0902 \u0906\u092f\u093e\u0964');return;}
+    if(pl.length<2)pl='\u0928\u0939\u0940\u0902 \u092a\u0924\u093e';
+    var k=kundli(d.y,d.mo,d.d,t.h,t.mi);
+    profile={name:nm,dob:d.y+'-'+d.mo+'-'+d.d,time:t.h+':'+(t.mi<10?'0'+t.mi:t.mi),place:pl,k:k};
+    saveProfile(profile); show();
+    var txt=summaryText()+(t.guess?' (\u0938\u092e\u092f \u092a\u0924\u093e \u0928\u0939\u0940\u0902 \u0925\u093e, \u0907\u0938\u0932\u093f\u090f \u0926\u094b\u092a\u0939\u0930 12 \u092c\u091c\u0947 \u092e\u093e\u0928 \u0932\u093f\u092f\u093e - \u0930\u093e\u0936\u093f \u0925\u094b\u0921\u093c\u0940 \u092c\u0926\u0932 \u0938\u0915\u0924\u0940 \u0939\u0948\u0964)':'');
+    ks.textContent=txt;say('\u0915\u0941\u0902\u0921\u0932\u0940 \u092c\u0928 \u0917\u0908\u0964 '+txt);speak(txt);
+  });
+})();
 
 var voiceBtn=document.getElementById('voice');
 voiceBtn.addEventListener('click',function(){
