@@ -415,6 +415,8 @@ function kundli(y, mo, d, h, mi) {
       if (c) c.textContent = live ? 'जवाब दो' : 'Send';
       if (d) d.textContent = live ? 'बंद' : 'Close';
       if (e) e.setAttribute('aria-label', live ? 'लिस्टनर का सवाल' : 'Your question');
+      var lbl = document.querySelector('label[for="askInput"]');
+      if (lbl) lbl.textContent = live ? 'लिस्टनर का सवाल - लिखो या माइक से बोलो' : 'Your question';
     } catch (e2) {}
   }
   function openLive() {
@@ -752,7 +754,7 @@ function kundli(y, mo, d, h, mi) {
       if (ap) ap.hidden = true;
       if (it) it.hidden = false;
       if (typeof view === 'function') view(returnTo || JY_SECTION, null);
-      say(returnTo === PRARTHNA_SECTION ? 'बंद। तुम वापस प्रार्थना और मंत्र में हो।' : 'बंद। तुम वापस चार ज्योतिषी में हो।');
+      say('बंद। ' + (returnTo === PRARTHNA_SECTION ? 'तुम वापस प्रार्थना और मंत्र में हो।' : (returnTo === LIVE_SECTION ? 'तुम वापस लाइव ज्योतिषी में हो।' : 'तुम वापस चार ज्योतिषी में हो।')));
     };
   } catch (e) {}
 
