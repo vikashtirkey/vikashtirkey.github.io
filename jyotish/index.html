@@ -341,7 +341,7 @@ function cslug(x){
 function startCall(mode){
   var nm=document.getElementById('cn').value.trim();
   var sl=cslug(nm);
-  var room='radiovikash-'+(sl?sl+'-'+mode:mode);
+  var room=sl?('RadioVikash-'+sl):'RadioVikash';
   var url='https://meet.jit.si/'+room;
   var opened=false;
   try{var w=window.open(url,'_blank');if(w)opened=true;}catch(e){}
