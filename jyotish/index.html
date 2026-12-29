@@ -25,6 +25,8 @@ input{width:100%;min-height:56px;font-size:20px;padding:10px;border-radius:12px;
 <h1>ज्योतिष - चार ज्योतिषी</h1>
 <p id="status" role="status" aria-live="polite" aria-atomic="true">ज्योतिषी चुनो, फिर अपना सवाल पूछो।</p>
 
+<button id="voice" type="button" aria-pressed="true">आवाज़: चालू</button>
+
 <h2>ज्योतिषी चुनो</h2>
 <div id="who"></div>
 
@@ -128,9 +130,11 @@ var statusEl=document.getElementById('status');
 var ansEl=document.getElementById('ans');
 var current=null,lastText='';
 function say(t){statusEl.textContent=t;}
+var voiceOn=true;
 function speak(t){
   if(!t)return;
   lastText=t;
+  if(!voiceOn)return;
   try{
     if(!window.speechSynthesis){return;}
     window.speechSynthesis.cancel();
@@ -204,6 +208,14 @@ btn('चारों ज्योतिषी की प्रार्थना
   ansEl.textContent=t;say('चारों ज्योतिषी प्रार्थना कर रहे हैं।');speak(t);
 },pray);
 
+var voiceBtn=document.getElementById('voice');
+voiceBtn.addEventListener('click',function(){
+  voiceOn=!voiceOn;
+  voiceBtn.setAttribute('aria-pressed',voiceOn?'true':'false');
+  voiceBtn.textContent=voiceOn?'आवाज़: चालू':'आवाज़: बंद';
+  if(!voiceOn)stopSpeak();
+  say(voiceOn?'आवाज़ चालू है। जवाब बोलकर सुनाया जाएगा।':'आवाज़ बंद है। जवाब सिर्फ पढ़ा जाएगा, TalkBack उसे पढ़ देगा।');
+});
 try{if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=function(){};}}catch(e){}
 window.jyotishPage={answerFor:answerFor};
 })();
