@@ -20,6 +20,7 @@
 (function () {
   'use strict';
   var V = window.VikashPlayer || {};
+  var MYV = 'v8';
 
   function speak(t) { try { if (V && V.speak) V.speak(String(t)); } catch (e) {} }
   function stopSay() { try { if (V && V.stopSpeak) V.stopSpeak(); } catch (e) {} }
@@ -444,7 +445,8 @@ function kundli(y, mo, d, h, mi) {
     return '';
   }
   function roomFor(name, mode) {
-    return 'radiovikash-' + slug(name) + '-' + mode;
+    var sl = slug(name);
+    return sl ? ('RadioVikash-' + sl) : 'RadioVikash';
   }
   function openOutside(url) {
     var ok = false;
@@ -461,7 +463,7 @@ function kundli(y, mo, d, h, mi) {
     setTimeout(function () { var i = box('askInput'); if (i) { try { i.focus(); } catch (e) {} } }, 300);
   }
   function doCall(name, mode) {
-    var room = name ? roomFor(name, mode) : ('radiovikash-' + mode);
+    var room = roomFor(name, mode);
     var url = 'https://meet.jit.si/' + room;
     var opened = openOutside(url);
     var txt = (mode === 'audio' ? 'ऑडियो कॉल' : 'वीडियो कॉल') + ' का कमरा: ' + room + '\n' + url + '\n' +
@@ -610,10 +612,10 @@ function kundli(y, mo, d, h, mi) {
   }
 
   try {
-    if (typeof arrange === 'function' && !arrange.jy4Wrapped) {
+    if (typeof arrange === 'function' && arrange.jyWrappedBy !== MYV) {
       var origArrange = arrange;
       var wrapped = function (l) { return insertSections(origArrange(l)); };
-      wrapped.jy4Wrapped = true;
+      wrapped.jyWrappedBy = MYV;
       window.arrange = wrapped;
     }
   } catch (e) {}
@@ -621,7 +623,7 @@ function kundli(y, mo, d, h, mi) {
 
   /* ---------- seedha button hook (agar app ka select badalna kaam na kare) ---------- */
   function itemByName(name) {
-    var all = JY_SECTION.groups[0].items.concat(PRARTHNA_SECTION.groups[0].items);
+    var all = JY_SECTION.groups[0].items.concat(PRARTHNA_SECTION.groups[0].items).concat(LIVE_SECTION.groups[0].items);
     for (var i = 0; i < all.length; i++) if (all[i].name === name) return all[i];
     return null;
   }
@@ -667,21 +669,21 @@ function kundli(y, mo, d, h, mi) {
   }
 
   try {
-    if (typeof view === 'function' && !view.jy4Wrapped) {
+    if (typeof view === 'function' && view.jyWrappedBy !== MYV) {
       var origView = view;
       var viewWrapped = function (s, g, r) {
         var out = origView.apply(this, arguments);
         try { if (s === JY_SECTION || s === PRARTHNA_SECTION) hookButtons(); } catch (e) {}
         return out;
       };
-      viewWrapped.jy4Wrapped = true;
+      viewWrapped.jyWrappedBy = MYV;
       window.view = viewWrapped;
     }
   } catch (e) {}
 
   /* ---------- click handling ---------- */
   try {
-    if (typeof select === 'function' && !select.jy4Wrapped) {
+    if (typeof select === 'function' && select.jyWrappedBy !== MYV) {
       var origSelect = select;
       var selWrapped = function (i) {
         try {
@@ -707,14 +709,14 @@ function kundli(y, mo, d, h, mi) {
         } catch (e) {}
         return origSelect.apply(this, arguments);
       };
-      selWrapped.jy4Wrapped = true;
+      selWrapped.jyWrappedBy = MYV;
       window.select = selWrapped;
     }
   } catch (e) {}
 
   /* ---------- sawaal ka jawab ---------- */
   try {
-    if (typeof askSend === 'function' && !askSend.jy4Wrapped) {
+    if (typeof askSend === 'function' && askSend.jyWrappedBy !== MYV) {
       var origAskSend = askSend;
       var sendWrapped = function (text) {
         if (callMode) { var nm0 = String(text || '').trim(); doCall(nm0, callMode); return; }
@@ -770,7 +772,7 @@ function kundli(y, mo, d, h, mi) {
         say(jy.name + ' का जवाब सुनो।');
         speak(ans);
       };
-      sendWrapped.jy4Wrapped = true;
+      sendWrapped.jyWrappedBy = MYV;
       window.askSend = sendWrapped;
     }
   } catch (e) {}
