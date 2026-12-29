@@ -37,6 +37,15 @@ input{width:100%;min-height:56px;font-size:20px;padding:10px;border-radius:12px;
   <button id="lstop" type="button">रुको</button>
 </div>
 
+<label for="cn">लिस्टनर का नाम या नंबर - कॉल के लिए</label>
+<input id="cn" type="text" autocomplete="off" placeholder="लिस्टनर का नाम या नंबर">
+<div class="row">
+  <button id="caudio" type="button">ऑडियो कॉल</button>
+  <button id="cvideo" type="button">वीडियो कॉल</button>
+</div>
+<button id="cchat" type="button">चैट</button>
+<div id="cinfo" role="status" aria-live="polite" aria-atomic="true"></div>
+
 <h2>जन्म कुंडली</h2>
 <label for="kn">नाम</label>
 <input id="kn" type="text" autocomplete="name" placeholder="अपना नाम">
@@ -321,6 +330,33 @@ function liveAnswer(q){
  p.push(pick(jy.close,seed>>>9));
  return p.join(' ').replace(/\s+/g,' ').trim();
 }
+/* call: jitsi, bina account */
+function cslug(x){
+  var t=String(x||'').trim().toLowerCase();
+  var a=t.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  if(a.length>=2)return a.slice(0,24);
+  if(t)return 'l'+hash(t).toString(36).slice(0,6);
+  return '';
+}
+function startCall(mode){
+  var nm=document.getElementById('cn').value.trim();
+  var sl=cslug(nm);
+  var room='radiovikash-'+(sl?sl+'-'+mode:mode);
+  var url='https://meet.jit.si/'+room;
+  var opened=false;
+  try{var w=window.open(url,'_blank');if(w)opened=true;}catch(e){}
+  var info=document.getElementById('cinfo');
+  info.textContent=(mode==='audio'?'\u0911\u0921\u093f\u092f\u094b \u0915\u0949\u0932':'\u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0949\u0932')+' \u0915\u093e \u0915\u092e\u0930\u093e: '+room+'  '+url+(opened?'  (\u0915\u092e\u0930\u093e \u0928\u0908 \u091f\u0948\u092c \u092e\u0947\u0902 \u0916\u0941\u0932 \u0930\u0939\u093e \u0939\u0948 - \u092e\u093e\u0907\u0915 \u0914\u0930 \u0915\u0948\u092e\u0930\u093e \u0915\u0940 \u0905\u0928\u0941\u092e\u0924\u093f \u0926\u0947\u0928\u093e)':'  (\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0915\u0930\u0915\u0947 Chrome \u092e\u0947\u0902 \u0916\u094b\u0932\u094b)');
+  say((mode==='audio'?'\u0911\u0921\u093f\u092f\u094b':'')+(mode==='video'?'\u0935\u0940\u0921\u093f\u092f\u094b':'')+' \u0915\u0949\u0932 \u0915\u093e \u0915\u092e\u0930\u093e \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0964');
+  speak((mode==='audio'?'\u0911\u0921\u093f\u092f\u094b \u0915\u0949\u0932':'')+(mode==='video'?'\u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0949\u0932':'')+' \u0915\u093e \u0915\u092e\u0930\u093e \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0964 \u0915\u092e\u0930\u093e \u0915\u093e \u0928\u093e\u092e '+room+'\u0964');
+}
+document.getElementById('caudio').addEventListener('click',function(){startCall('audio');});
+document.getElementById('cvideo').addEventListener('click',function(){startCall('video');});
+document.getElementById('cchat').addEventListener('click',function(){
+  var t='\u091a\u0948\u091f \u0915\u0947 \u0932\u093f\u090f \u092a\u0939\u0932\u0947 \u0938\u0930\u094d\u0935\u0930 \u091c\u094b\u0921\u093c\u0928\u093e \u0939\u0948\u0964 \u0905\u092d\u0940 \u0938\u0940\u0927\u0947 \u091a\u0948\u091f \u0928\u0939\u0940\u0902 \u0939\u094b \u0938\u0915\u0924\u0940\u0964 \u0924\u092c \u0924\u0915 \u0932\u093f\u0938\u094d\u091f\u0928\u0930 \u0915\u093e \u0938\u0935\u093e\u0932 \u090a\u092a\u0930 \u0932\u093f\u0916\u0915\u0930 \u091c\u0935\u093e\u092c \u0926\u094b, \u092f\u093e \u0911\u0921\u093f\u092f\u094b-\u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0949\u0932 \u0938\u0947 \u092c\u093e\u0924 \u0915\u0930\u094b\u0964';
+  document.getElementById('cinfo').textContent=t;say('\u091a\u0948\u091f \u0915\u0947 \u0932\u093f\u090f \u092a\u0939\u0932\u0947 \u0938\u0930\u094d\u0935\u0930 \u091c\u094b\u0921\u093c\u0928\u093e \u0939\u0948\u0964');speak(t);
+});
+
 var lLast='';
 document.getElementById('lgo').addEventListener('click',function(){
   var q=document.getElementById('lq').value.trim();
