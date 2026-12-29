@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v6 - 29 Dec 2026, 20:20 IST - 12 jyotishi + 15 prarthna + janm kundli + live jyotishi + call
+   ui.js v7 - 29 Dec 2026, 20:00 IST - 12 jyotishi + 15 prarthna + kundli + live + call (duplicate section fix)
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -596,7 +596,11 @@ function kundli(y, mo, d, h, mi) {
   function insertSections(arr) {
     if (!Array.isArray(arr)) return arr;
     var i, at = -1;
-    for (i = arr.length - 1; i >= 0; i--) if (arr[i] === JY_SECTION || arr[i] === PRARTHNA_SECTION || arr[i] === LIVE_SECTION) arr.splice(i, 1);
+    var mine = ['चार ज्योतिषी', 'प्रार्थना और मंत्र', 'लाइव ज्योतिषी'];
+    for (i = arr.length - 1; i >= 0; i--) {
+      if (!arr[i]) continue;
+      if (arr[i] === JY_SECTION || arr[i] === PRARTHNA_SECTION || arr[i] === LIVE_SECTION || mine.indexOf(arr[i].name) >= 0) arr.splice(i, 1);
+    }
     for (i = 0; i < arr.length; i++) if (arr[i] && arr[i].name === 'Rashifal') at = i;
     if (at < 0) for (i = 0; i < arr.length; i++) if (arr[i] && arr[i].name === 'Panchang') at = i;
     if (at < 0) at = arr.length - 1;
