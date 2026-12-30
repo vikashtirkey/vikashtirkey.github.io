@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "updated": "2026-12-30",
  "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file. VT Mati Cinema group me sirf EK item - \"VT Mati Cinema - Live TV\". Film ki poori Hindi list public nahi hai; wo app ke andar (24x7 channel) aur admin ke paas hai. Public me koi film list nahi.",
  "sections": [
@@ -12,7 +12,7 @@
       {
        "name": "VT Mati Cinema - Live TV",
        "kind": "video",
-       "url": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
+       "url": "https://archive.org/download/mahal__killer-b--test-print/mahal__killer-b--test-print.ia.mp4",
        "mime": "video/mp4"
       }
      ]
