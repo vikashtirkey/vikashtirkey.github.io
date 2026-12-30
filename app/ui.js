@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v12 - 30 Dec 2026, 15:55 IST - 12 jyotishi + 15 prarthna + kundli + live + call (VT Mati Cinema: sirf Hindi filmein, 24x7)
+   ui.js v13 - 30 Dec 2026, 16:08 IST - 12 jyotishi + 15 prarthna + kundli + live + call (VT Mati Cinema: sirf Hindi filmein, 24x7)
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -1225,16 +1225,7 @@ function kundli(y, mo, d, h, mi) {
   function autoPlay(fromTimer) {
     var a = autoNow();
     AUTO.idx = a.i;
-    if (!fromTimer || !CUR || idxOf(CUR) !== a.i) {
-      /* pehle vigyapan, phir film */
-      var f0 = FILMS[a.i];
-      try { if (window.VikashPlayer && VikashPlayer.stop) VikashPlayer.stop(); } catch (e) { }
-      adBreak(function () {
-        if (!AUTO.on) return;
-        playFilm(f0);
-        vtResumeSeek(f0, a.left);
-      });
-    }
+    if (!fromTimer || !CUR || idxOf(CUR) !== a.i) { playFilm(FILMS[a.i]); vtResumeSeek(FILMS[a.i], a.left); }
     adScheduleStart();
     scheduleNext();
   }
