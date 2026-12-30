@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v8 - 30 Dec 2026, 15:40 IST - 12 jyotishi + 15 prarthna + kundli + live + call (VT Mati Cinema: sirf Hindi filmein, 24x7)
+   ui.js v9 - 30 Dec 2026, 15:44 IST - 12 jyotishi + 15 prarthna + kundli + live + call (VT Mati Cinema: sirf Hindi filmein, 24x7)
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -1202,10 +1202,39 @@ function kundli(y, mo, d, h, mi) {
       });
     }, Math.max(30, a.left * 60) * 1000);
   }
+  function vtResumeSeek(f, leftMin) {
+    /* app band ho kar wapas khule to film shuru se nahi, jahan channel par chal rahi thi wahan se */
+    try {
+      var P = window.VikashPlayer; if (!P || !f) return;
+      var elapsed = Math.round((Math.max(30, f.m) - Math.max(0, leftMin)) * 60);
+      if (!(elapsed > 60)) return;
+      setTimeout(function () {
+        try {
+          var posFn = P.getPosition || P.getCurrentPosition;
+          if (typeof posFn !== 'function') return;
+          var pos = Number(posFn.call(P));
+          if (!isFinite(pos)) return;
+          var inMs = pos > 500;
+          var target = inMs ? elapsed * 1000 : elapsed;
+          if (typeof P.seek === 'function') P.seek(target);
+          else if (typeof P.seekTo === 'function') P.seekTo(target);
+        } catch (e) { }
+      }, 3000);
+    } catch (e) { }
+  }
   function autoPlay(fromTimer) {
     var a = autoNow();
     AUTO.idx = a.i;
-    if (!fromTimer || !CUR || idxOf(CUR) !== a.i) playFilm(FILMS[a.i]);
+    if (!fromTimer || !CUR || idxOf(CUR) !== a.i) {
+      /* pehle vigyapan, phir film */
+      var f0 = FILMS[a.i];
+      try { if (window.VikashPlayer && VikashPlayer.stop) VikashPlayer.stop(); } catch (e) { }
+      adBreak(function () {
+        if (!AUTO.on) return;
+        playFilm(f0);
+        vtResumeSeek(f0, a.left);
+      });
+    }
     adScheduleStart();
     scheduleNext();
   }
