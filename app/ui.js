@@ -828,12 +828,49 @@ function kundli(y, mo, d, h, mi) {
    Sirf FM app me chalta hai (title check) - Rashi Mitra app me kuch nahi jodta. */
 (function () {
   'use strict';
-  /* Sirf Radio Vikash FM app me chale - Rashi Mitra app me nahi.
-     Dono app ek hi ui.js padhte hain, isliye pehchan title se hoti hai:
-     FM app ka title "Radio Vikash" hai, Rashi Mitra ka "Rashi Mitra 3.6". */
-  try { if (String(document.title || '').indexOf('Rashi') === 0) return; } catch (e) { }
+  /* Koi title check nahi. Pehchan seedhi hai: jis app me "Radio" section hai
+     (Radio Vikash FM) usme entry jaati hai; jis app me nahi hai (Rashi Mitra)
+     wahan kuch nahi hota - insertIntoRadio khud chup-chaap chhod deta hai. */
   if (window.__v34) return;
   window.__v34 = 1;
+
+  /* ---------------- diagnostic patti: "VT TEST OK" ---------------- */
+  (function () {
+    try {
+      function paint() {
+        if (document.getElementById('vtTestBanner')) return;
+        var host = document.body || document.documentElement;
+        if (!host) return;
+        var canSee = false, radio = false;
+        try { canSee = (typeof sections !== 'undefined' && Array.isArray(sections)); } catch (e) { canSee = false; }
+        try { if (canSee) for (var i = 0; i < sections.length; i++) if (sections[i] && sections[i].name === 'Radio') radio = true; } catch (e) { }
+        var d = document.createElement('div');
+        d.id = 'vtTestBanner';
+        d.setAttribute('role', 'status');
+        d.setAttribute('aria-live', 'polite');
+        d.setAttribute('style', 'position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#0b6b2f;color:#fff;font-size:22px;font-weight:bold;text-align:center;padding:10px 8px;border-bottom:3px solid #7ee2a8');
+        d.textContent = 'VT TEST OK v3' + (radio ? ' - RADIO OK' : ' - NO RADIO') + (canSee ? '' : ' - NO SECTIONS');
+        host.appendChild(d);
+        try {
+          if (window.VikashPlayer && VikashPlayer.speak) VikashPlayer.speak('VT TEST OK');
+          else if (typeof announce === 'function') announce('VT TEST OK');
+        } catch (e) { }
+        try {
+          var x = new XMLHttpRequest();
+          x.open('GET', 'https://vikashtirkey.github.io/app/cinema-live.json?ts=' + Date.now(), true);
+          x.timeout = 8000;
+          x.onreadystatechange = function () {
+            if (x.readyState !== 4) return;
+            if (!(x.status >= 200 && x.status < 300)) d.textContent = d.textContent + ' - NET FAIL ' + x.status;
+          };
+          x.send();
+        } catch (e) { }
+      }
+      if (document.body) paint();
+      else document.addEventListener('DOMContentLoaded', paint);
+      setTimeout(paint, 1500);
+    } catch (e) { }
+  })();
 
   var FILMS = [
 {
