@@ -874,24 +874,6 @@ function kundli(y, mo, d, h, mi) {
 
   var FILMS = [
 {
-"n": "Shree 420",
-"y": "1955",
-"c": "Hindi classics",
-"m": 164,
-"u": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-"p": "https://archive.org/services/img/shree-420-1955-raj-kapoor",
-"id": "shree-420-1955-raj-kapoor"
-},
-{
-"n": "Jhansi ki Rani",
-"y": "1953",
-"c": "Hindi classics",
-"m": 97,
-"u": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-"p": "https://archive.org/services/img/jhansi-ki-rani-1953-by-sohrab-modi",
-"id": "jhansi-ki-rani-1953-by-sohrab-modi"
-},
-{
 "n": "Mahal",
 "y": "1949",
 "c": "Hindi classics",
@@ -901,13 +883,40 @@ function kundli(y, mo, d, h, mi) {
 "id": "mahal__killer-b--test-print"
 },
 {
-"n": "Anmol Ghadi",
-"y": "1946",
+"n": "Achhut Kanya",
+"y": "1936",
 "c": "Hindi classics",
-"m": 127,
-"u": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.mp4",
-"p": "https://archive.org/services/img/anmol-ghari-1946",
-"id": "anmol-ghari-1946"
+"m": 136,
+"u": "https://archive.org/download/achhut-kanya-1936-sd-640-480/Achhut%20Kanya%20%281936%29%20SD%20640%20480.mp4",
+"p": "https://archive.org/services/img/achhut-kanya-1936-sd-640-480",
+"id": "achhut-kanya-1936-sd-640-480"
+},
+{
+"n": "Gunga Jumna",
+"y": "1961",
+"c": "Hindi classics",
+"m": 174,
+"u": "https://archive.org/download/gunga-jumna-1961/Gunga%20Jumna%20%281961%29.mp4",
+"p": "https://archive.org/services/img/gunga-jumna-1961",
+"id": "gunga-jumna-1961"
+},
+{
+"n": "Do Bigha Zamin",
+"y": "1953",
+"c": "Hindi classics",
+"m": 120,
+"u": "https://archive.org/download/do.-bigha.-zamin.-1953.576p.-mubi.-web-dl.x-264/Do.Bigha.Zamin.1953.576p.MUBI.WEB-DL.x264.mp4",
+"p": "https://archive.org/services/img/do.-bigha.-zamin.-1953.576p.-mubi.-web-dl.x-264",
+"id": "do.-bigha.-zamin.-1953.576p.-mubi.-web-dl.x-264"
+},
+{
+"n": "Dil Diya Dard Liya",
+"y": "1966",
+"c": "Hindi classics",
+"m": 160,
+"u": "https://archive.org/download/dil-diya-dard-liya-1966/Dil%20Diya%20Dard%20Liya%281966%29.ia.mp4",
+"p": "https://archive.org/services/img/dil-diya-dard-liya-1966",
+"id": "dil-diya-dard-liya-1966"
 },
 {
 "n": "Kismet",
@@ -928,229 +937,211 @@ function kundli(y, mo, d, h, mi) {
 "id": "sant-tukaram-1936_202604"
 },
 {
-"n": "Things Happen at Night",
-"y": "1947",
-"c": "Comedy",
-"m": 56,
-"u": "https://archive.org/download/ThingsHappenatNight/ThingsHappenatNight.mp4",
-"p": "https://archive.org/services/img/ThingsHappenatNight",
-"id": "ThingsHappenatNight"
+"n": "Anmol Ghadi",
+"y": "1946",
+"c": "Hindi classics",
+"m": 127,
+"u": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.ia.mp4",
+"p": "https://archive.org/services/img/anmol-ghari-1946",
+"id": "anmol-ghari-1946"
 },
 {
-"n": "Horace Takes Over",
-"y": "1942",
-"c": "Comedy",
-"m": 66,
-"u": "https://archive.org/download/horace_takes_over/horace_takes_over.mp4",
-"p": "https://archive.org/services/img/horace_takes_over",
-"id": "horace_takes_over"
-},
-{
-"n": "The Front Page",
-"y": "1931",
-"c": "Comedy",
-"m": 101,
-"u": "https://archive.org/download/the-front-page-1931_20250709/The%20Front%20Page%20%281931%29.mp4",
-"p": "https://archive.org/services/img/the-front-page-1931_20250709",
-"id": "the-front-page-1931_20250709"
-},
-{
-"n": "Let Us Be Gay",
-"y": "1930",
-"c": "Comedy",
-"m": 79,
-"u": "https://archive.org/download/let-us-be-gay_1930/let-us-be-gay_1930.mp4",
-"p": "https://archive.org/services/img/let-us-be-gay_1930",
-"id": "let-us-be-gay_1930"
-},
-{
-"n": "The Monster",
-"y": "1925",
-"c": "Comedy",
-"m": 95,
-"u": "https://archive.org/download/TheMonster1925/THE_MONSTER_1925.mp4",
-"p": "https://archive.org/services/img/TheMonster1925",
-"id": "TheMonster1925"
-},
-{
-"n": "Fit For A King",
-"y": "",
-"c": "Comedy",
-"m": 72,
-"u": "https://archive.org/download/FitForAKingcomplete/Fit_For_A_King_complete.mp4",
-"p": "https://archive.org/services/img/FitForAKingcomplete",
-"id": "FitForAKingcomplete"
-},
-{
-"n": "Jack's the Boy",
-"y": "",
-"c": "Comedy",
-"m": 71,
-"u": "https://archive.org/download/JacksTheBoy/Jack%27s%20the%20Boy.mp4",
-"p": "https://archive.org/services/img/JacksTheBoy",
-"id": "JacksTheBoy"
-},
-{
-"n": "My Dear Secretary",
-"y": "",
-"c": "Comedy",
-"m": 95,
-"u": "https://archive.org/download/my-dear-secretary-1948_202405/My%20Dear%20Secretary%20%281948%29.mp4",
-"p": "https://archive.org/services/img/my-dear-secretary-1948_202405",
-"id": "my-dear-secretary-1948_202405"
-},
-{
-"n": "Parlor, Bedroom And Bath",
-"y": "",
-"c": "Comedy",
-"m": 73,
-"u": "https://archive.org/download/ParlorBedroomAndBathImageQualityUpgrade/ParlorBedroomAndBathImageQualityUpgrade.mp4",
-"p": "https://archive.org/services/img/ParlorBedroomAndBathImageQualityUpgrade",
-"id": "ParlorBedroomAndBathImageQualityUpgrade"
-},
-{
-"n": "The Flying Deuces",
-"y": "",
-"c": "Comedy",
-"m": 63,
-"u": "https://archive.org/download/TheFlyingDeucesVideoQualityUpgrade/TheFlyingDeucesVideoQualityUpgrade.mp4",
-"p": "https://archive.org/services/img/TheFlyingDeucesVideoQualityUpgrade",
-"id": "TheFlyingDeucesVideoQualityUpgrade"
-},
-{
-"n": "The Phantom Planet",
-"y": "1961",
-"c": "Action",
-"m": 82,
-"u": "https://archive.org/download/PlanetaFantasma/The_Phantom_Planet_1961.mp4",
-"p": "https://archive.org/services/img/PlanetaFantasma",
-"id": "PlanetaFantasma"
-},
-{
-"n": "The Devils Caveliers",
+"n": "Kaagaz Ke Phool",
 "y": "1959",
-"c": "Action",
-"m": 83,
-"u": "https://archive.org/download/TheDevilsCaveliers/TheDevilsCaveliers.mp4",
-"p": "https://archive.org/services/img/TheDevilsCaveliers",
-"id": "TheDevilsCaveliers"
+"c": "Hindi classics",
+"m": 134,
+"u": "https://archive.org/download/kaagaz-ke-phool-1959-1080p-amzn-webdl/Kaagaz.Ke.Phool.1959.1080p.AMZN.WEB-DL.DD2.0.H.264-Telly.mp4",
+"p": "https://archive.org/services/img/kaagaz-ke-phool-1959-1080p-amzn-webdl",
+"id": "kaagaz-ke-phool-1959-1080p-amzn-webdl"
 },
 {
-"n": "Sea Fury",
-"y": "1958",
-"c": "Action",
-"m": 94,
-"u": "https://archive.org/download/SeaFury/SeaFury.mp4",
-"p": "https://archive.org/services/img/SeaFury",
-"id": "SeaFury"
+"n": "Boot Polish",
+"y": "1954",
+"c": "Hindi classics",
+"m": 138,
+"u": "https://archive.org/download/boot-polish-1954-hindi.-dv-drip.-480p.-xvi-d-ac-3.-arabic.-esubs.-5.1..-by-juleyano/Boot%20Polish%20%281954%29%20Hindi.Dv%20DRip.480p.XviD%2CAC3.Arabic.%20Esubs.5.1..%20BY%20Juleyano.mp4",
+"p": "https://archive.org/services/img/boot-polish-1954-hindi.-dv-drip.-480p.-xvi-d-ac-3.-arabic.-esubs.-5.1..-by-juleyano",
+"id": "boot-polish-1954-hindi.-dv-drip.-480p.-xvi-d-ac-3.-arabic.-esubs.-5.1..-by-juleyano"
 },
 {
-"n": "Hell Ship Mutiny",
-"y": "1957",
-"c": "Action",
-"m": 65,
-"u": "https://archive.org/download/HellshipMutiny_246/Hell_Ship_Mutiny_1957.mp4",
-"p": "https://archive.org/services/img/HellshipMutiny_246",
-"id": "HellshipMutiny_246"
-},
-{
-"n": "The Naked Hills",
+"n": "Jagte Raho",
 "y": "1956",
-"c": "Action",
-"m": 75,
-"u": "https://archive.org/download/TheNakedHills/TheNakedHills.mp4",
-"p": "https://archive.org/services/img/TheNakedHills",
-"id": "TheNakedHills"
+"c": "Hindi classics",
+"m": 138,
+"u": "https://archive.org/download/jagte-raho-1956/Jagte%20Raho%201956.mp4",
+"p": "https://archive.org/services/img/jagte-raho-1956",
+"id": "jagte-raho-1956"
 },
 {
-"n": "Road House",
+"n": "Bhakta Surdas",
+"y": "1952",
+"c": "Bhakti",
+"m": 122,
+"u": "https://archive.org/download/bhakta-surdas-1952-arvind-sarsvatibai/Bhakta%20Surdas%20%7B1952%7D%20Arvind%20%20%20Sarsvatibai.ia.mp4",
+"p": "https://archive.org/services/img/bhakta-surdas-1952-arvind-sarsvatibai",
+"id": "bhakta-surdas-1952-arvind-sarsvatibai"
+},
+{
+"n": "Pyaasa",
+"y": "1957",
+"c": "Hindi classics",
+"m": 143,
+"u": "https://archive.org/download/pyaasa-1957-hindi/Pyaasa%20%281957%29%20IND%20Ultra%20Bluray.mp4",
+"p": "https://archive.org/services/img/pyaasa-1957-hindi",
+"id": "pyaasa-1957-hindi"
+},
+{
+"n": "Kalpana",
 "y": "1948",
-"c": "Action",
-"m": 95,
-"u": "https://archive.org/download/1948roadhouseelparadordelcaminojeannegulesco/1948%20-%20Road%20House%20-%20El%20parador%20del%20camino%20-%20Jean%20Negulesco%20-%20VOSE.mp4",
-"p": "https://archive.org/services/img/1948roadhouseelparadordelcaminojeannegulesco",
-"id": "1948roadhouseelparadordelcaminojeannegulesco"
+"c": "Hindi classics",
+"m": 154,
+"u": "https://archive.org/download/kalpana-1948-hindi/Kalpana%20%281948%29%20USA%20Criterion%20Bluray.mp4",
+"p": "https://archive.org/services/img/kalpana-1948-hindi",
+"id": "kalpana-1948-hindi"
 },
 {
-"n": "Escape From Hong Kong",
-"y": "1942",
-"c": "Action",
-"m": 60,
-"u": "https://archive.org/download/escape-from-hong-kong-1942/Escape%20from%20Hong%20Kong%20%281942%29.mp4",
-"p": "https://archive.org/services/img/escape-from-hong-kong-1942",
-"id": "escape-from-hong-kong-1942"
+"n": "Kohinoor",
+"y": "1960",
+"c": "Hindi classics",
+"m": 151,
+"u": "https://archive.org/download/kohinoor-1960-hindi.-1-cd.-dv-drip.-480p.-x-264.-aac.-arabic.-e.-subs.-tmb.-by.juleyano/Kohinoor%20%281960%29%20Hindi.1CD.DvDrip.480p.%20x264.AAC.Arabic.E.Subs.%5BTMB%5D.%20BY.juleyano.mp4",
+"p": "https://archive.org/services/img/kohinoor-1960-hindi.-1-cd.-dv-drip.-480p.-x-264.-aac.-arabic.-e.-subs.-tmb.-by.juleyano",
+"id": "kohinoor-1960-hindi.-1-cd.-dv-drip.-480p.-x-264.-aac.-arabic.-e.-subs.-tmb.-by.juleyano"
 },
 {
-"n": "Wake Island",
-"y": "1942",
-"c": "Action",
-"m": 88,
-"u": "https://archive.org/download/wake-island-1942_202503/Wake%20Island%20%281942%29.mp4",
-"p": "https://archive.org/services/img/wake-island-1942_202503",
-"id": "wake-island-1942_202503"
+"n": "Anari",
+"y": "1959",
+"c": "Hindi classics",
+"m": 157,
+"u": "https://archive.org/download/anari-1959/Anari%20%281959%29.ia.mp4",
+"p": "https://archive.org/services/img/anari-1959",
+"id": "anari-1959"
 },
 {
-"n": "The Bold Caballero",
-"y": "1936",
-"c": "Action",
-"m": 67,
-"u": "https://archive.org/download/The_Bold_Caballero/TheBoldCaballero.mp4",
-"p": "https://archive.org/services/img/The_Bold_Caballero",
-"id": "The_Bold_Caballero"
+"n": "Basant",
+"y": "1960",
+"c": "Hindi classics",
+"m": 165,
+"u": "https://archive.org/download/basant-1960-hindi.-webrip.-480p.-x-264.-aac.-arabic.-esub.-by.juleyano/Basant%20%281960%29%20Hindi.WEBRip.480p.X264.AAC.Arabic.ESub.By.juleyano.ia.mp4",
+"p": "https://archive.org/services/img/basant-1960-hindi.-webrip.-480p.-x-264.-aac.-arabic.-esub.-by.juleyano",
+"id": "basant-1960-hindi.-webrip.-480p.-x-264.-aac.-arabic.-esub.-by.juleyano"
 },
 {
-"n": "The Dark Hour",
-"y": "1936",
-"c": "Action",
-"m": 69,
-"u": "https://archive.org/download/TheDarkHour1936-02-18/1936TheDarkHour.mp4",
-"p": "https://archive.org/services/img/TheDarkHour1936-02-18",
-"id": "TheDarkHour1936-02-18"
+"n": "Madhumati",
+"y": "1958",
+"c": "Hindi classics",
+"m": 163,
+"u": "https://archive.org/download/madhumati-1958-hindi.-ntsc.-dv-drip.-576p.-x-264.-ac-3.-esub.-5.1-dude-lu-ci-fe-/Madhumati%20%281958%29%20Hindi.NTSC.%20DvDRip.576p.%20x264.AC3.Esub.5.1%20%20%5BDudeLuCiFeR%5D%20%7BTeam%20ExD%7D%20BY%20Juleyano.mp4",
+"p": "https://archive.org/services/img/madhumati-1958-hindi.-ntsc.-dv-drip.-576p.-x-264.-ac-3.-esub.-5.1-dude-lu-ci-fe-",
+"id": "madhumati-1958-hindi.-ntsc.-dv-drip.-576p.-x-264.-ac-3.-esub.-5.1-dude-lu-ci-fe-"
 },
 {
-"n": "Chinatown Nights",
-"y": "1929",
-"c": "Action",
-"m": 79,
-"u": "https://archive.org/download/ChinatownNights/Chinatown%20Nights%20%281929%29.mp4",
-"p": "https://archive.org/services/img/ChinatownNights",
-"id": "ChinatownNights"
+"n": "Bhai Bhai",
+"y": "1956",
+"c": "Hindi classics",
+"m": 165,
+"u": "https://archive.org/download/bhai-bhai-1956-hindi.-dv-drip.-480p.-xvi-d.-mp-3.-esubs-tmb.-by.juleyano/Bhai-Bhai%20%281956%29%20Hindi.DvDRip.480p.XviD.%20Mp3.Esubs%5BTMB%5D.BY.juleyano.mp4",
+"p": "https://archive.org/services/img/bhai-bhai-1956-hindi.-dv-drip.-480p.-xvi-d.-mp-3.-esubs-tmb.-by.juleyano",
+"id": "bhai-bhai-1956-hindi.-dv-drip.-480p.-xvi-d.-mp-3.-esubs-tmb.-by.juleyano"
 },
 {
-"n": "Tarzan The Tiger",
-"y": "1929",
-"c": "Action",
-"m": 137,
-"u": "https://archive.org/download/tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13/Tarzan%20the%20Tiger%20%281929%29%20Part%202%20-%20Action%2C%20Adventure%2C%20Silent-%20Chapters%208%20-%2015%20%28720p_25fps_H264-128kbit_AAC%29.ia.mp4",
-"p": "https://archive.org/services/img/tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13",
-"id": "tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13"
+"n": "Chalti Ka Naam Gaadi",
+"y": "1958",
+"c": "Hindi classics",
+"m": 164,
+"u": "https://archive.org/download/chalti-ka-naam-gaadi-1958/Chalti%20Ka%20Naam%20Gaadi%281958%29.mp4",
+"p": "https://archive.org/services/img/chalti-ka-naam-gaadi-1958",
+"id": "chalti-ka-naam-gaadi-1958"
 },
 {
-"n": "Don Juan",
-"y": "1926",
-"c": "Action",
-"m": 112,
-"u": "https://archive.org/download/don-juan-1926-dvd-mkv/Don%20Juan%20%281926%29%20%7Btmdb-89059%7D%20%5BDVD%5D%5BAC3%202.0%5D%5BMPEG2%5D.mp4",
-"p": "https://archive.org/services/img/don-juan-1926-dvd-mkv",
-"id": "don-juan-1926-dvd-mkv"
+"n": "Dil Deke Dekho",
+"y": "1959",
+"c": "Hindi classics",
+"m": 171,
+"u": "https://archive.org/download/dil-deke-dekho-1959-hindi.dvdrip.-480p.x-264.aac.e.sub.by.juleyano-1/Dil%20Deke%20Dekho%20%281959%29%20Hindi.dvdrip.480p.x264.aac.e.sub.by.juleyano%2C%2C%2C-1.mp4",
+"p": "https://archive.org/services/img/dil-deke-dekho-1959-hindi.dvdrip.-480p.x-264.aac.e.sub.by.juleyano-1",
+"id": "dil-deke-dekho-1959-hindi.dvdrip.-480p.x-264.aac.e.sub.by.juleyano-1"
 },
 {
-"n": "The Sheik",
-"y": "1921",
-"c": "Action",
-"m": 86,
-"u": "https://archive.org/download/TheSheik/TheSheik.mp4",
-"p": "https://archive.org/services/img/TheSheik",
-"id": "TheSheik"
+"n": "Awaara",
+"y": "1951",
+"c": "Hindi classics",
+"m": 168,
+"u": "https://archive.org/download/AwaaraVOSERajKapoor1951/Awaara%20%28VOSE%20Raj%20Kapoor%2C%201951%29.mp4",
+"p": "https://archive.org/services/img/AwaaraVOSERajKapoor1951",
+"id": "AwaaraVOSERajKapoor1951"
 },
 {
-"n": "The Navigator",
-"y": "",
-"c": "Action",
-"m": 59,
-"u": "https://archive.org/download/the-navigator-1924_202502/The%20Navigator%201924.mp4",
-"p": "https://archive.org/services/img/the-navigator-1924_202502",
-"id": "the-navigator-1924_202502"
+"n": "Mughal-e-Azam",
+"y": "1960",
+"c": "Hindi classics",
+"m": 184,
+"u": "https://archive.org/download/mughal-e-azam-ind/Mughal-E-Azam%20%281960%29%20IND%20Shemaroo%20Bluray.mp4",
+"p": "https://archive.org/services/img/mughal-e-azam-ind",
+"id": "mughal-e-azam-ind"
+},
+{
+"n": "Hamrahi",
+"y": "1963",
+"c": "Hindi classics",
+"m": 161,
+"u": "https://archive.org/download/hamrahi-1963-hindi.-untouched.-web.-dl.-480p.-avcx-264.-aac..-dus-ic-tv.-by-juleyano/Hamrahi%20%281963%29%20Hindi.Untouched.WEB.DL.480p.AVCx264.AAC..%5BDusIcTv%5D.BY%20juleyano.mp4",
+"p": "https://archive.org/services/img/hamrahi-1963-hindi.-untouched.-web.-dl.-480p.-avcx-264.-aac..-dus-ic-tv.-by-juleyano",
+"id": "hamrahi-1963-hindi.-untouched.-web.-dl.-480p.-avcx-264.-aac..-dus-ic-tv.-by-juleyano"
+},
+{
+"n": "Mirza Ghalib",
+"y": "1954",
+"c": "Hindi classics",
+"m": 139,
+"u": "https://archive.org/download/mirza-ghalib-1954-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Mirza%20Ghalib%20%281954%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
+"p": "https://archive.org/services/img/mirza-ghalib-1954-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano",
+"id": "mirza-ghalib-1954-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano"
+},
+{
+"n": "Kangan",
+"y": "1959",
+"c": "Hindi classics",
+"m": 148,
+"u": "https://archive.org/download/kangan-1959-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Kangan%20%281959%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
+"p": "https://archive.org/services/img/kangan-1959-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano",
+"id": "kangan-1959-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano"
+},
+{
+"n": "Jhansi ki Rani",
+"y": "1953",
+"c": "Hindi classics",
+"m": 97,
+"u": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
+"p": "https://archive.org/services/img/jhansi-ki-rani-1953-by-sohrab-modi",
+"id": "jhansi-ki-rani-1953-by-sohrab-modi"
+},
+{
+"n": "Aag",
+"y": "1948",
+"c": "Hindi classics",
+"m": 128,
+"u": "https://archive.org/download/aag-1948-film/Aag%20%281948%29.ia.mp4",
+"p": "https://archive.org/services/img/aag-1948-film",
+"id": "aag-1948-film"
+},
+{
+"n": "Shree 420",
+"y": "1955",
+"c": "Hindi classics",
+"m": 164,
+"u": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
+"p": "https://archive.org/services/img/shree-420-1955-raj-kapoor",
+"id": "shree-420-1955-raj-kapoor"
+},
+{
+"n": "Mother India",
+"y": "1957",
+"c": "Hindi classics",
+"m": 179,
+"u": "https://archive.org/download/mother-india-1957/Mother%20India%20%281957%29.ia.mp4",
+"p": "https://archive.org/services/img/mother-india-1957",
+"id": "mother-india-1957"
 }
 ];
 
@@ -1375,14 +1366,16 @@ function kundli(y, mo, d, h, mi) {
   /* ---------------- Live TV: din bhar ka fixed channel ---------------- */
   var CYCLE_MIN = 0;
   var STARTS = [];
+  var CYCLE_N = 24;              /* sirf chhoti filmein rotation me (1.25 GB tak) */
   (function () {
     var t = 0;
-    for (var i = 0; i < FILMS.length; i++) { STARTS.push(t); t += Math.max(30, FILMS[i].m); }
+    for (var i = 0; i < CYCLE_N && i < FILMS.length; i++) { STARTS.push(t); t += Math.max(30, FILMS[i].m); }
     CYCLE_MIN = t;
   })();
+  var SESSION_AT = 0;
   function autoNow() {
-    var d = new Date();
-    var nowMin = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    if (!SESSION_AT) SESSION_AT = Date.now();
+    var nowMin = (Date.now() - SESSION_AT) / 60000;
     var pos = nowMin % CYCLE_MIN;
     for (var i = FILMS.length - 1; i >= 0; i--) if (STARTS[i] <= pos) return { i: i, left: Math.max(0, STARTS[i] + Math.max(30, FILMS[i].m) - pos) };
     return { i: 0, left: Math.max(30, FILMS[0].m) };
