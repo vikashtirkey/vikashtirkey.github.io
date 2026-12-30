@@ -1582,22 +1582,25 @@ function kundli(y, mo, d, h, mi) {
 
   window.__v34Cinema = { home: channelScreen, cat: catScreen, all: allScreen, films: FILMS, autoLine: autoLine, autoStart: autoStart, autoStop: autoStop, now: autoNow, find: findFilm, news: newsBreak, between: betweenFilms };
 
-  /* app ke home list me "VT Mati Cinema" jodo */
-  function addSection(list) {
+  /* entry seedha "Radio" section ke andar jaati hai - station list me sabse upar.
+     Home ki list me koi naya section nahi jodta. */
+  var LIVE_ITEM = { name: 'VT Mati Cinema - Live TV', id: 'v34live', kind: 'v34live' };
+  function insertIntoRadio(list) {
     if (!Array.isArray(list)) return list;
-    for (var i = 0; i < list.length; i++) if (list[i] && list[i].name === 'VT Mati Cinema') return list;
-    var groups = [];
-    for (var c = 0; c < CATS.length; c++) {
-      var items = [];
-      var list2 = FILMS.filter(function (f) { return f.c === CATS[c]; });
-      for (var j = 0; j < list2.length; j++) {
-        items.push({ name: line(list2[j]), id: 'v34_' + CATS[c].replace(/[^a-z]/gi, '') + '_' + j, kind: 'v34' });
-      }
-      if (items.length) groups.push({ name: CATS[c], items: items });
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (!s || s.name !== 'Radio') continue;
+      var groups = s.groups || (s.groups = []);
+      if (!groups.length) groups.push({ name: 'Radio', items: [] });
+      var g = groups[0];
+      if (!g) return list;
+      if (!g.items) g.items = [];
+      var has = false;
+      for (var j = 0; j < g.items.length; j++) if (g.items[j] && g.items[j].id === 'v34live') has = true;
+      if (!has) g.items.unshift(LIVE_ITEM);
+      window.__v34Radio = s;
+      return list;
     }
-    var sec = { name: 'VT Mati Cinema', groups: groups };
-    window.__v34Section = sec;
-    list.push(sec);
     return list;
   }
 
@@ -1623,8 +1626,7 @@ function kundli(y, mo, d, h, mi) {
       var _wrap = function (list) {
         var out = _arr(list);
         try {
-          var sec = window.__v34Section;
-          if (sec && out && out.indexOf(sec) < 0) out.push(sec);
+          insertIntoRadio(out);
         } catch (e) { }
         return out;
       };
@@ -1634,7 +1636,7 @@ function kundli(y, mo, d, h, mi) {
   } catch (e) { }
   try {
     if (typeof sections !== 'undefined' && Array.isArray(sections)) {
-      addSection(sections);
+      insertIntoRadio(sections);
       if (typeof buildHome === 'function') buildHome();
     }
   } catch (e) { }
