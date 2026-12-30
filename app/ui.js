@@ -842,7 +842,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Hindi classics",
 "m": 164,
 "u": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-"p": "https://archive.org/services/img/shree-420-1955-raj-kapoor"
+"p": "https://archive.org/services/img/shree-420-1955-raj-kapoor",
+"id": "shree-420-1955-raj-kapoor"
 },
 {
 "n": "Jhansi ki Rani",
@@ -850,7 +851,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Hindi classics",
 "m": 97,
 "u": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-"p": "https://archive.org/services/img/jhansi-ki-rani-1953-by-sohrab-modi"
+"p": "https://archive.org/services/img/jhansi-ki-rani-1953-by-sohrab-modi",
+"id": "jhansi-ki-rani-1953-by-sohrab-modi"
 },
 {
 "n": "Mahal",
@@ -858,7 +860,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Hindi classics",
 "m": 148,
 "u": "https://archive.org/download/mahal__killer-b--test-print/mahal__killer-b--test-print.ia.mp4",
-"p": "https://archive.org/services/img/mahal__killer-b--test-print"
+"p": "https://archive.org/services/img/mahal__killer-b--test-print",
+"id": "mahal__killer-b--test-print"
 },
 {
 "n": "Anmol Ghadi",
@@ -866,7 +869,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Hindi classics",
 "m": 127,
 "u": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.mp4",
-"p": "https://archive.org/services/img/anmol-ghari-1946"
+"p": "https://archive.org/services/img/anmol-ghari-1946",
+"id": "anmol-ghari-1946"
 },
 {
 "n": "Kismet",
@@ -874,7 +878,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Hindi classics",
 "m": 118,
 "u": "https://archive.org/download/Kismet1943/Kismet1943.mp4",
-"p": "https://archive.org/services/img/Kismet1943"
+"p": "https://archive.org/services/img/Kismet1943",
+"id": "Kismet1943"
 },
 {
 "n": "Sant Tukaram",
@@ -882,7 +887,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Bhakti",
 "m": 127,
 "u": "https://archive.org/download/sant-tukaram-1936_202604/Sant_Tukaram_%281936%29.mp4",
-"p": "https://archive.org/services/img/sant-tukaram-1936_202604"
+"p": "https://archive.org/services/img/sant-tukaram-1936_202604",
+"id": "sant-tukaram-1936_202604"
 },
 {
 "n": "Things Happen at Night",
@@ -890,7 +896,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 56,
 "u": "https://archive.org/download/ThingsHappenatNight/ThingsHappenatNight.mp4",
-"p": "https://archive.org/services/img/ThingsHappenatNight"
+"p": "https://archive.org/services/img/ThingsHappenatNight",
+"id": "ThingsHappenatNight"
 },
 {
 "n": "Horace Takes Over",
@@ -898,7 +905,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 66,
 "u": "https://archive.org/download/horace_takes_over/horace_takes_over.mp4",
-"p": "https://archive.org/services/img/horace_takes_over"
+"p": "https://archive.org/services/img/horace_takes_over",
+"id": "horace_takes_over"
 },
 {
 "n": "The Front Page",
@@ -906,7 +914,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 101,
 "u": "https://archive.org/download/the-front-page-1931_20250709/The%20Front%20Page%20%281931%29.mp4",
-"p": "https://archive.org/services/img/the-front-page-1931_20250709"
+"p": "https://archive.org/services/img/the-front-page-1931_20250709",
+"id": "the-front-page-1931_20250709"
 },
 {
 "n": "Let Us Be Gay",
@@ -914,7 +923,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 79,
 "u": "https://archive.org/download/let-us-be-gay_1930/let-us-be-gay_1930.mp4",
-"p": "https://archive.org/services/img/let-us-be-gay_1930"
+"p": "https://archive.org/services/img/let-us-be-gay_1930",
+"id": "let-us-be-gay_1930"
 },
 {
 "n": "The Monster",
@@ -922,7 +932,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 95,
 "u": "https://archive.org/download/TheMonster1925/THE_MONSTER_1925.mp4",
-"p": "https://archive.org/services/img/TheMonster1925"
+"p": "https://archive.org/services/img/TheMonster1925",
+"id": "TheMonster1925"
 },
 {
 "n": "Fit For A King",
@@ -930,7 +941,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 72,
 "u": "https://archive.org/download/FitForAKingcomplete/Fit_For_A_King_complete.mp4",
-"p": "https://archive.org/services/img/FitForAKingcomplete"
+"p": "https://archive.org/services/img/FitForAKingcomplete",
+"id": "FitForAKingcomplete"
 },
 {
 "n": "Jack's the Boy",
@@ -938,7 +950,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 71,
 "u": "https://archive.org/download/JacksTheBoy/Jack%27s%20the%20Boy.mp4",
-"p": "https://archive.org/services/img/JacksTheBoy"
+"p": "https://archive.org/services/img/JacksTheBoy",
+"id": "JacksTheBoy"
 },
 {
 "n": "My Dear Secretary",
@@ -946,7 +959,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 95,
 "u": "https://archive.org/download/my-dear-secretary-1948_202405/My%20Dear%20Secretary%20%281948%29.mp4",
-"p": "https://archive.org/services/img/my-dear-secretary-1948_202405"
+"p": "https://archive.org/services/img/my-dear-secretary-1948_202405",
+"id": "my-dear-secretary-1948_202405"
 },
 {
 "n": "Parlor, Bedroom And Bath",
@@ -954,7 +968,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 73,
 "u": "https://archive.org/download/ParlorBedroomAndBathImageQualityUpgrade/ParlorBedroomAndBathImageQualityUpgrade.mp4",
-"p": "https://archive.org/services/img/ParlorBedroomAndBathImageQualityUpgrade"
+"p": "https://archive.org/services/img/ParlorBedroomAndBathImageQualityUpgrade",
+"id": "ParlorBedroomAndBathImageQualityUpgrade"
 },
 {
 "n": "The Flying Deuces",
@@ -962,7 +977,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Comedy",
 "m": 63,
 "u": "https://archive.org/download/TheFlyingDeucesVideoQualityUpgrade/TheFlyingDeucesVideoQualityUpgrade.mp4",
-"p": "https://archive.org/services/img/TheFlyingDeucesVideoQualityUpgrade"
+"p": "https://archive.org/services/img/TheFlyingDeucesVideoQualityUpgrade",
+"id": "TheFlyingDeucesVideoQualityUpgrade"
 },
 {
 "n": "The Phantom Planet",
@@ -970,7 +986,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 82,
 "u": "https://archive.org/download/PlanetaFantasma/The_Phantom_Planet_1961.mp4",
-"p": "https://archive.org/services/img/PlanetaFantasma"
+"p": "https://archive.org/services/img/PlanetaFantasma",
+"id": "PlanetaFantasma"
 },
 {
 "n": "The Devils Caveliers",
@@ -978,7 +995,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 83,
 "u": "https://archive.org/download/TheDevilsCaveliers/TheDevilsCaveliers.mp4",
-"p": "https://archive.org/services/img/TheDevilsCaveliers"
+"p": "https://archive.org/services/img/TheDevilsCaveliers",
+"id": "TheDevilsCaveliers"
 },
 {
 "n": "Sea Fury",
@@ -986,7 +1004,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 94,
 "u": "https://archive.org/download/SeaFury/SeaFury.mp4",
-"p": "https://archive.org/services/img/SeaFury"
+"p": "https://archive.org/services/img/SeaFury",
+"id": "SeaFury"
 },
 {
 "n": "Hell Ship Mutiny",
@@ -994,7 +1013,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 65,
 "u": "https://archive.org/download/HellshipMutiny_246/Hell_Ship_Mutiny_1957.mp4",
-"p": "https://archive.org/services/img/HellshipMutiny_246"
+"p": "https://archive.org/services/img/HellshipMutiny_246",
+"id": "HellshipMutiny_246"
 },
 {
 "n": "The Naked Hills",
@@ -1002,7 +1022,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 75,
 "u": "https://archive.org/download/TheNakedHills/TheNakedHills.mp4",
-"p": "https://archive.org/services/img/TheNakedHills"
+"p": "https://archive.org/services/img/TheNakedHills",
+"id": "TheNakedHills"
 },
 {
 "n": "Road House",
@@ -1010,7 +1031,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 95,
 "u": "https://archive.org/download/1948roadhouseelparadordelcaminojeannegulesco/1948%20-%20Road%20House%20-%20El%20parador%20del%20camino%20-%20Jean%20Negulesco%20-%20VOSE.mp4",
-"p": "https://archive.org/services/img/1948roadhouseelparadordelcaminojeannegulesco"
+"p": "https://archive.org/services/img/1948roadhouseelparadordelcaminojeannegulesco",
+"id": "1948roadhouseelparadordelcaminojeannegulesco"
 },
 {
 "n": "Escape From Hong Kong",
@@ -1018,7 +1040,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 60,
 "u": "https://archive.org/download/escape-from-hong-kong-1942/Escape%20from%20Hong%20Kong%20%281942%29.mp4",
-"p": "https://archive.org/services/img/escape-from-hong-kong-1942"
+"p": "https://archive.org/services/img/escape-from-hong-kong-1942",
+"id": "escape-from-hong-kong-1942"
 },
 {
 "n": "Wake Island",
@@ -1026,7 +1049,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 88,
 "u": "https://archive.org/download/wake-island-1942_202503/Wake%20Island%20%281942%29.mp4",
-"p": "https://archive.org/services/img/wake-island-1942_202503"
+"p": "https://archive.org/services/img/wake-island-1942_202503",
+"id": "wake-island-1942_202503"
 },
 {
 "n": "The Bold Caballero",
@@ -1034,7 +1058,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 67,
 "u": "https://archive.org/download/The_Bold_Caballero/TheBoldCaballero.mp4",
-"p": "https://archive.org/services/img/The_Bold_Caballero"
+"p": "https://archive.org/services/img/The_Bold_Caballero",
+"id": "The_Bold_Caballero"
 },
 {
 "n": "The Dark Hour",
@@ -1042,7 +1067,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 69,
 "u": "https://archive.org/download/TheDarkHour1936-02-18/1936TheDarkHour.mp4",
-"p": "https://archive.org/services/img/TheDarkHour1936-02-18"
+"p": "https://archive.org/services/img/TheDarkHour1936-02-18",
+"id": "TheDarkHour1936-02-18"
 },
 {
 "n": "Chinatown Nights",
@@ -1050,7 +1076,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 79,
 "u": "https://archive.org/download/ChinatownNights/Chinatown%20Nights%20%281929%29.mp4",
-"p": "https://archive.org/services/img/ChinatownNights"
+"p": "https://archive.org/services/img/ChinatownNights",
+"id": "ChinatownNights"
 },
 {
 "n": "Tarzan The Tiger",
@@ -1058,7 +1085,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 137,
 "u": "https://archive.org/download/tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13/Tarzan%20the%20Tiger%20%281929%29%20Part%202%20-%20Action%2C%20Adventure%2C%20Silent-%20Chapters%208%20-%2015%20%28720p_25fps_H264-128kbit_AAC%29.ia.mp4",
-"p": "https://archive.org/services/img/tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13"
+"p": "https://archive.org/services/img/tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13",
+"id": "tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13"
 },
 {
 "n": "Don Juan",
@@ -1066,7 +1094,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 112,
 "u": "https://archive.org/download/don-juan-1926-dvd-mkv/Don%20Juan%20%281926%29%20%7Btmdb-89059%7D%20%5BDVD%5D%5BAC3%202.0%5D%5BMPEG2%5D.mp4",
-"p": "https://archive.org/services/img/don-juan-1926-dvd-mkv"
+"p": "https://archive.org/services/img/don-juan-1926-dvd-mkv",
+"id": "don-juan-1926-dvd-mkv"
 },
 {
 "n": "The Sheik",
@@ -1074,7 +1103,8 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 86,
 "u": "https://archive.org/download/TheSheik/TheSheik.mp4",
-"p": "https://archive.org/services/img/TheSheik"
+"p": "https://archive.org/services/img/TheSheik",
+"id": "TheSheik"
 },
 {
 "n": "The Navigator",
@@ -1082,12 +1112,12 @@ function kundli(y, mo, d, h, mi) {
 "c": "Action",
 "m": 59,
 "u": "https://archive.org/download/the-navigator-1924_202502/The%20Navigator%201924.mp4",
-"p": "https://archive.org/services/img/the-navigator-1924_202502"
+"p": "https://archive.org/services/img/the-navigator-1924_202502",
+"id": "the-navigator-1924_202502"
 }
 ];
 
   var CATS = ['Hindi classics', 'Bhakti', 'Comedy', 'Action'];
-  var CAT_LABEL = { 'Hindi classics': 'Hindi classics', 'Bhakti': 'Bhakti', 'Comedy': 'Comedy', 'Action': 'Action' };
 
   function say(t) {
     var s = String(t || '');
@@ -1097,7 +1127,28 @@ function kundli(y, mo, d, h, mi) {
     try { if (typeof announce === 'function') announce(s); } catch (e) { }
   }
   function line(f) { return f.n + (f.y ? ' (' + f.y + ')' : '') + ', ' + f.m + ' minute'; }
+  function idxOf(f) { for (var i = 0; i < FILMS.length; i++) if (FILMS[i] === f) return i; return -1; }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  /* remote se film ka naam ya id kuch bhi aaye - "kismet-1943", "Kismet 1943",
+     "Kismet1943", "mahal" - sab chalta hai */
+  function findFilm(q) {
+    var k = String(q || '').trim();
+    if (!k) return null;
+    var nk = norm(k), i, f, ni, nn;
+    for (i = 0; i < FILMS.length; i++) if (String(FILMS[i].id || '').toLowerCase() === k.toLowerCase()) return FILMS[i];
+    for (i = 0; i < FILMS.length; i++) { ni = norm(FILMS[i].id); if (ni && (ni === nk || ni.indexOf(nk) === 0 || nk.indexOf(ni) === 0)) return FILMS[i]; }
+    for (i = 0; i < FILMS.length; i++) { ni = norm(FILMS[i].id); if (ni && nk.length > 3 && ni.indexOf(nk) >= 0) return FILMS[i]; }
+    for (i = 0; i < FILMS.length; i++) {
+      f = FILMS[i]; nn = norm(f.n);
+      if (!nn) continue;
+      var y = String(f.y || '');
+      if (nk.indexOf(nn) >= 0 && (!y || nk.indexOf(y) >= 0 || nk === nn)) return f;
+    }
+    for (i = 0; i < FILMS.length; i++) { nn = norm(FILMS[i].n); if (nn && nk && (nn.indexOf(nk) === 0 || nk.indexOf(nn) === 0)) return FILMS[i]; }
+    return null;
+  }
 
+  /* ---------------- panel ---------------- */
   var panel, titleEl, bodyEl;
   function build() {
     if (panel) return;
@@ -1105,7 +1156,7 @@ function kundli(y, mo, d, h, mi) {
     panel.id = 'v34Panel';
     panel.style.cssText = 'position:fixed;inset:0;background:#0b0b0b;color:#eee;z-index:10001;display:none;overflow:auto;padding:14px;font-size:20px;line-height:1.5';
     titleEl = document.createElement('h2');
-    titleEl.style.cssText = 'font-size:26px;margin:6px 0 12px;color:#f3d98b;background:linear-gradient(90deg,#16244f 0%,#5e1626 60%,#7b1e2b 100%);border:1px solid #c9a24a;border-radius:12px;padding:12px 14px';
+    titleEl.style.cssText = 'font-size:26px;margin:6px 0 12px;color:#f3d98b;background:linear-gradient(90deg,#16244f 0%,#5e1626 60%,#7b1e2b 100%);border:1px solid #c9a24a;border-radius:12px;padding:8px 10px';
     bodyEl = document.createElement('div');
     var back = document.createElement('button');
     back.textContent = 'Back';
@@ -1138,7 +1189,22 @@ function kundli(y, mo, d, h, mi) {
     return b;
   }
 
+  /* ---------------- film chalao ---------------- */
+  var CUR = null;            /* ab kaun si film */
+  var AUTO = { on: false, mode: 'auto', timer: null, idx: -1 };
+
   function playFilm(f) {
+    if (!f) return;
+    CUR = f;
+    if (AUTO.on) {
+      if (panel && panel.style.display === 'block') channelScreen();
+      try {
+        if (window.VikashPlayer && VikashPlayer.playUrl) VikashPlayer.playUrl(f.n + (f.y ? ' (' + f.y + ')' : ''), f.u);
+        else say('Player is phone par nahi khula.');
+      } catch (e) { }
+      say('Now Playing: ' + f.n + (f.y ? ', ' + f.y : '') + '.');
+      return;
+    }
     open('Playing');
     var img = document.createElement('img');
     img.src = f.p;
@@ -1146,72 +1212,119 @@ function kundli(y, mo, d, h, mi) {
     img.style.cssText = 'width:100%;max-width:360px;border-radius:12px;border:2px solid #c9a24a;display:block;margin:0 auto 12px';
     bodyEl.appendChild(img);
     para(line(f));
-    para('Film shuru ho rahi hai. Rukne ke liye player band karo.');
-    big('Phir chalao', function () { playFilm(f); });
+    big('Stop', function () { stopFilm(); });
+    big('Play', function () { playAgain(); });
+    big('Next Movie', function () { stepFilm(1); });
+    big('Previous Movie', function () { stepFilm(-1); });
+    big('Which movie now', function () { sayNow(); });
     say('Playing ' + f.n + (f.y ? ', ' + f.y : '') + '. ' + f.m + ' minute.');
     try {
       if (window.VikashPlayer && VikashPlayer.playUrl) { VikashPlayer.playUrl(f.n + (f.y ? ' (' + f.y + ')' : ''), f.u); return; }
     } catch (e) { }
     para('Player is phone par nahi khula.');
   }
+  function stopFilm() {
+    try { if (window.VikashPlayer && VikashPlayer.pause) VikashPlayer.pause(0); } catch (e) { }
+    say('Stopped.');
+  }
+  function playAgain() {
+    try { if (window.VikashPlayer && VikashPlayer.resume) { VikashPlayer.resume(0); say('Playing.'); return; } } catch (e) { }
+    if (CUR) playFilm(CUR);
+  }
+  function stepFilm(d) {
+    var i = CUR ? idxOf(CUR) : -1;
+    if (i < 0) i = (d > 0 ? -1 : 0);
+    i = (i + d + FILMS.length) % FILMS.length;
+    if (AUTO.on) { AUTO.idx = i; }
+    playFilm(FILMS[i]);
+  }
+  function sayNow() {
+    if (AUTO.on) { say(autoLine()); return; }
+    if (CUR) { say('Now: ' + CUR.n + (CUR.y ? ', ' + CUR.y : '') + '.'); return; }
+    say('Koi film nahi chal rahi. Live TV kholo.');
+  }
 
-
-
-  /* ---------------- vigyapan break: har 5 minute par, 15 second ---------------- */
+  /* ---------------- vigyapan: har 5 minute par, 5 se 10 vigyapan ---------------- */
   var AD_EVERY_MS = 5 * 60 * 1000;
-  var AD = { timer: null };
+  var AD = { timer: null, busy: false };
   var PROMO_BASE = 'https://vikashtirkey.github.io/app/promo';
-  var PROMO_N = 4;
+  var PROMO_N = 10;
   var promoCount = 0;
-  var PROMO_LINES = [
-    'Radio Vikash. Din bhar sangeet, bhakti aur khabar. VT Mati Cinema par aaj ki film dekhiye.',
-    'Radio Vikash sunte rahiye. VT Mati Cinema - purani Hindi filmein, bilkul free.',
-    'Ye Radio Vikash hai. VT Mati Cinema par har waqt ek nayi film taiyaar hai.',
-    'Radio Vikash. VT Mati Cinema - Auto TV chalu karo aur din bhar filmein dekho.'
-  ];
-  /* FM app me promo ka native screen nahi hai, isliye promo page ke andar hi
-     video se chalta hai. Video na chale to wahi baat bol kar 15 second rok deta hai. */
-  function promoOverlay() {
-    promoCount = (promoCount % PROMO_N) + 1;
-    var wrap = document.createElement('div');
-    wrap.id = 'v34Ad';
-    wrap.setAttribute('style', 'position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px');
-    var v = document.createElement('video');
-    v.setAttribute('playsinline', '');
-    v.setAttribute('style', 'width:100%;max-height:70%;background:#000');
-    v.autoplay = true;
-    v.src = PROMO_BASE + promoCount + '.mp4';
+  var adWrap = null, adVideo = null;
+
+  function adOverlayShow() {
+    if (adWrap) return;
+    adWrap = document.createElement('div');
+    adWrap.id = 'v34Ad';
+    adWrap.setAttribute('style', 'position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px');
+    adVideo = document.createElement('video');
+    adVideo.setAttribute('playsinline', '');
+    adVideo.setAttribute('style', 'width:100%;max-height:70%;background:#000');
+    adVideo.autoplay = true;
     var label = document.createElement('div');
+    label.id = 'v34AdLabel';
     label.setAttribute('style', 'color:#fff;font-size:24px;text-align:center;padding:10px;line-height:1.4');
-    label.textContent = 'Vigyapan. 15 second.';
-    wrap.appendChild(v);
-    wrap.appendChild(label);
-    try { document.body.appendChild(wrap); } catch (e) { return; }
-    var finished = false;
-    function end() {
-      if (finished) return;
-      finished = true;
-      try { v.pause(); } catch (e) { }
-      try { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); } catch (e) { }
-      if (!AUTO.on) return;
-      try { if (window.VikashPlayer && VikashPlayer.resume) VikashPlayer.resume(0); } catch (e) { }
+    label.textContent = 'Advertisement';
+    adWrap.appendChild(adVideo);
+    adWrap.appendChild(label);
+    try { document.body.appendChild(adWrap); } catch (e) { adWrap = null; }
+  }
+  function adOverlayHide() {
+    try { if (adVideo) adVideo.pause(); } catch (e) { }
+    try { if (adWrap && adWrap.parentNode) adWrap.parentNode.removeChild(adWrap); } catch (e) { }
+    adWrap = null; adVideo = null;
+  }
+  function adLabel(t) {
+    try { var l = document.getElementById('v34AdLabel'); if (l) l.textContent = t; } catch (e) { }
+  }
+  /* ek vigyapan: khatam ho, fail ho, ya 20 second - teeno me agla */
+  function playPromo(n, done) {
+    adOverlayShow();
+    if (!adVideo) { done(false); return; }
+    var fin = false;
+    function end(ok) {
+      if (fin) return;
+      fin = true;
+      try { adVideo.onended = null; adVideo.onerror = null; } catch (e) { }
+      try { adVideo.pause(); } catch (e) { }
+      done(ok);
     }
-    function fallback() {
-      try { v.style.display = 'none'; } catch (e) { }
-      label.textContent = PROMO_LINES[promoCount - 1];
-      say(PROMO_LINES[promoCount - 1]);
-    }
-    say('Vigyapan. 15 second.');
-    v.addEventListener('ended', end);
-    v.addEventListener('error', fallback);
-    try { var pr = v.play(); if (pr && pr.catch) pr.catch(fallback); } catch (e) { fallback(); }
-    setTimeout(end, 16500);
+    adVideo.onended = function () { end(true); };
+    adVideo.onerror = function () { end(false); };
+    try {
+      adVideo.src = PROMO_BASE + n + '.mp4';
+      var pr = adVideo.play();
+      if (pr && pr.catch) pr.catch(function () { end(false); });
+    } catch (e) { end(false); return; }
+    setTimeout(function () { end(false); }, 20000);
   }
   function adBreak() {
-    if (!AUTO.on) return;
-    if (document.getElementById('v34Ad')) return;
+    if (!AUTO.on || AD.busy) return;
+    AD.busy = true;
+    var total = 5 + (promoCount % 6);      /* 5 se 10 */
+    var played = 0, fails = 0;
+    say('Advertisement. ' + total + ' ads.');
+    adLabel('Advertisement. ' + total + ' ads.');
     try { if (window.VikashPlayer && VikashPlayer.pause) VikashPlayer.pause(0); } catch (e) { }
-    promoOverlay();
+    function finish() {
+      adOverlayHide();
+      AD.busy = false;
+      if (!AUTO.on) return;
+      try { if (window.VikashPlayer && VikashPlayer.resume) VikashPlayer.resume(0); } catch (e) { }
+      say('Film chalu.');
+    }
+    function next() {
+      if (!AUTO.on) { finish(); return; }
+      if (played >= total || fails >= 3) { finish(); return; }
+      played++;
+      promoCount = (promoCount % PROMO_N) + 1;
+      adLabel('Advertisement ' + played + ' of ' + total);
+      playPromo(promoCount, function (ok) {
+        if (!ok) fails++;
+        setTimeout(next, 1000);
+      });
+    }
+    next();
   }
   function adScheduleStart() {
     adScheduleStop();
@@ -1221,100 +1334,158 @@ function kundli(y, mo, d, h, mi) {
     if (AD.timer) { clearInterval(AD.timer); AD.timer = null; }
   }
 
-  /* ---------------- Auto TV: din bhar ka fixed channel ---------------- */
-  var AUTO = { on: false, timer: null, idx: -1 };
+  /* ---------------- Live TV: din bhar ka fixed channel ---------------- */
   var CYCLE_MIN = 0;
   var STARTS = [];
   (function () {
     var t = 0;
-    for (var i = 0; i < FILMS.length; i++) {
-      STARTS.push(t);
-      var m = Number(FILMS[i].m) || 60;
-      t += m;
-    }
+    for (var i = 0; i < FILMS.length; i++) { STARTS.push(t); t += Math.max(30, FILMS[i].m); }
     CYCLE_MIN = t;
   })();
-  /* channel ka din 1 Jan 2026 00:00 IST se shuru - har phone par wahi film */
-  var EPOCH = Date.UTC(2025, 11, 31, 18, 30, 0);
   function autoNow() {
-    var mins = Math.floor((Date.now() - EPOCH) / 60000) % CYCLE_MIN;
-    if (mins < 0) mins += CYCLE_MIN;
-    var i = 0;
-    for (var k = FILMS.length - 1; k >= 0; k--) { if (STARTS[k] <= mins) { i = k; break; } }
-    var len = Number(FILMS[i].m) || 60;
-    var into = mins - STARTS[i];
-    return { i: i, into: into, left: Math.max(1, len - into), next: (i + 1) % FILMS.length };
+    var d = new Date();
+    var nowMin = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    var pos = nowMin % CYCLE_MIN;
+    for (var i = FILMS.length - 1; i >= 0; i--) if (STARTS[i] <= pos) return { i: i, left: Math.max(0, STARTS[i] + Math.max(30, FILMS[i].m) - pos) };
+    return { i: 0, left: Math.max(30, FILMS[0].m) };
   }
   function autoLine() {
     var a = autoNow();
-    return 'Ab: ' + line(FILMS[a.i]) + '. Agli: ' + FILMS[a.next].n + (FILMS[a.next].y ? ' (' + FILMS[a.next].y + ')' : '') + '.';
+    var next = FILMS[(a.i + 1) % FILMS.length];
+    return 'Now: ' + FILMS[a.i].n + (FILMS[a.i].y ? ' (' + FILMS[a.i].y + ')' : '') + '. Next: ' + next.n + (next.y ? ' (' + next.y + ')' : '') + '.';
   }
   function autoPlay(fromTimer) {
-    if (!AUTO.on) return;
     var a = autoNow();
     AUTO.idx = a.i;
-    var f = FILMS[a.i];
-    var msg = autoLine();
-    try { if (window.VikashPlayer && VikashPlayer.playUrl) VikashPlayer.playUrl(f.n + (f.y ? ' (' + f.y + ')' : ''), f.u); } catch (e) { }
-    say('Auto TV. ' + msg);
-    if (panel && panel.style.display === 'block') {
-      var st = document.getElementById('v34AutoLine');
-      if (st) st.textContent = msg;
-    }
+    if (!fromTimer || !CUR || idxOf(CUR) !== a.i) playFilm(FILMS[a.i]);
     if (AUTO.timer) clearTimeout(AUTO.timer);
     AUTO.timer = setTimeout(function () { autoPlay(true); }, Math.max(30, a.left * 60) * 1000);
     adScheduleStart();
   }
   function autoStart() {
-    AUTO.on = true;
+    AUTO.on = true; AUTO.mode = 'auto';
     autoPlay(false);
-    homeScreen();
+    channelScreen();
   }
   function autoStop() {
-    AUTO.on = false;
+    AUTO.on = false; AUTO.mode = 'auto';
     if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
     adScheduleStop();
     try { if (window.VikashPlayer && VikashPlayer.stop) VikashPlayer.stop(); } catch (e) { }
-    say('Auto TV band ho gaya.');
-    homeScreen();
+    say('Live TV stopped.');
+    channelScreen();
   }
 
+  /* ---------------- remote control: app/cinema-live.json ---------------- */
+  var REMOTE_URL = 'https://vikashtirkey.github.io/app/cinema-live.json';
+  var REMOTE = { last: null, timer: null };
+  function applyRemote(d) {
+    if (!d) return;
+    var mode = String(d.mode || 'auto').toLowerCase();
+    if (mode === 'fixed') {
+      var f = findFilm(d.film);
+      if (!f) { say('Remote film not found: ' + String(d.film || '') + '.'); return; }
+      if (f) {
+        AUTO.on = false; AUTO.mode = 'fixed';
+        if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
+        adScheduleStop();
+        playFilm(f);
+        say('Remote: ' + f.n + '.');
+        return;
+      }
+    }
+    AUTO.mode = 'auto';
+    AUTO.on = true;
+    autoPlay(false);
+    say('Remote: Live TV.');
+  }
+  function remoteCheck() {
+    var url = REMOTE_URL + '?t=' + Date.now();
+    function handle(txt) {
+      try {
+        var d = JSON.parse(txt);
+        if (!d) return;
+        var seq = String(d.seq === undefined ? '' : d.seq);
+        if (REMOTE.last === seq) return;
+        REMOTE.last = seq;
+        applyRemote(d);
+      } catch (e) { }
+    }
+    try {
+      if (typeof fetch === 'function') {
+        fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(handle).catch(function () { });
+        return;
+      }
+    } catch (e) { }
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, true);
+      x.onreadystatechange = function () { if (x.readyState === 4 && x.status === 200) handle(x.responseText); };
+      x.send();
+    } catch (e) { }
+  }
+  function remoteStart() {
+    remoteCheck();
+    setTimeout(remoteCheck, 20000);
+    if (REMOTE.timer) clearInterval(REMOTE.timer);
+    REMOTE.timer = setInterval(remoteCheck, 150000);   /* har 2.5 minute */
+  }
+
+  /* ---------------- screens ---------------- */
   function catScreen(cat) {
     var list = FILMS.filter(function (f) { return f.c === cat; });
-    open(cat + ' - ' + list.length + ' filmein');
-    var all = list.map(line).join('. ');
-    big('Poori list suno', function () { say(all); });
+    open(cat + ' - ' + list.length + ' movies');
+    big('Watch all movies', function () { say(list.map(line).join('. ')); });
     for (var i = 0; i < list.length; i++) {
       (function (f) { big(line(f), function () { playFilm(f); }); })(list[i]);
     }
-    say(cat + '. ' + list.length + ' filmein.');
+    say(cat + '. ' + list.length + ' movies.');
   }
 
-  function homeScreen() {
-    open('VT Mati Cinema');
-    para(FILMS.length + ' filmein - sab public domain, archive.org se. Internet chahiye.');
-    var autoStatus = document.createElement('p');
-    autoStatus.id = 'v34AutoLine';
-    autoStatus.style.cssText = 'margin:10px 0;font-size:20px;color:#ffd27a';
-    autoStatus.textContent = AUTO.on ? autoLine() : 'Auto TV band hai.';
-    bodyEl.appendChild(autoStatus);
-    if (AUTO.on) big('Auto TV band karo', function () { autoStop(); });
-    else big('Auto TV chalu karo - din bhar filmein', function () { autoStart(); });
+  /* asli TV jaisa channel: kholte hi jo chal raha hai wo chalta hai */
+  var CH = { started: false };
+  function channelStart() {
+    AUTO.on = true; AUTO.mode = 'auto'; CH.started = true;
+    autoPlay(false);
+  }
+  function channelScreen() {
+    open('VT Mati Cinema - Live TV');
+    var a = autoNow();
+    var nowF = FILMS[a.i], nextF = FILMS[(a.i + 1) % FILMS.length];
+    var p1 = document.createElement('p');
+    p1.id = 'v34Now';
+    p1.style.cssText = 'margin:6px 0;font-size:24px;color:#ffd27a';
+    p1.textContent = 'Now Playing: ' + nowF.n + (nowF.y ? ' (' + nowF.y + ')' : '');
+    var p2 = document.createElement('p');
+    p2.id = 'v34Next';
+    p2.style.cssText = 'margin:6px 0;font-size:20px;color:#cfd8e3';
+    p2.textContent = 'Up Next: ' + nextF.n + (nextF.y ? ' (' + nextF.y + ')' : '');
+    bodyEl.appendChild(p1);
+    bodyEl.appendChild(p2);
+    big('Next Movie', function () { stepFilm(1); });
+    big('Previous Movie', function () { stepFilm(-1); });
+    big('Stop', function () { stopFilm(); });
+    big('Play', function () { playAgain(); });
+    big('All Movies', function () { allScreen(); });
+    say('Live TV. Now Playing: ' + nowF.n + '. Up Next: ' + nextF.n + '.');
+  }
+  function allScreen() {
+    open('All Movies');
+    para(FILMS.length + ' movies - sab public domain, archive.org se. Internet chahiye.');
     for (var i = 0; i < CATS.length; i++) {
       (function (cat) {
         var n = FILMS.filter(function (f) { return f.c === cat; }).length;
         if (!n) return;
-        big(cat + ' - ' + n + ' filmein', function () { catScreen(cat); });
+        big(cat + ' - ' + n + ' movies', function () { catScreen(cat); });
       })(CATS[i]);
     }
-    var names = FILMS.map(line).join('. ');
-    big('Saari filmein suno', function () { say(names); });
-    say('VT Mati Cinema. ' + FILMS.length + ' filmein.');
+    big('Read all movie names', function () { say(FILMS.map(line).join('. ')); });
+    say('All Movies. ' + FILMS.length + ' movies.');
   }
 
-  window.__v34Cinema = { home: homeScreen, cat: catScreen, films: FILMS, autoLine: autoLine, autoStart: autoStart, autoStop: autoStop };
+  window.__v34Cinema = { home: channelScreen, cat: catScreen, all: allScreen, films: FILMS, autoLine: autoLine, autoStart: autoStart, autoStop: autoStop, now: autoNow, find: findFilm };
 
-  /* app ke sections me "VT Mati Cinema" jodo */
+  /* app ke home list me "VT Mati Cinema" jodo */
   function addSection(list) {
     if (!Array.isArray(list)) return list;
     for (var i = 0; i < list.length; i++) if (list[i] && list[i].name === 'VT Mati Cinema') return list;
@@ -1325,7 +1496,7 @@ function kundli(y, mo, d, h, mi) {
       for (var j = 0; j < list2.length; j++) {
         items.push({ name: line(list2[j]), id: 'v34_' + CATS[c].replace(/[^a-z]/gi, '') + '_' + j, kind: 'v34' });
       }
-      if (items.length) groups.push({ name: CAT_LABEL[CATS[c]], items: items });
+      if (items.length) groups.push({ name: CATS[c], items: items });
     }
     var sec = { name: 'VT Mati Cinema', groups: groups };
     window.__v34Section = sec;
@@ -1339,7 +1510,7 @@ function kundli(y, mo, d, h, mi) {
       while (el && el.tagName !== 'BUTTON') el = el.parentElement;
       if (!el) return;
       var t = String(el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t.indexOf('VT Mati Cinema') === 0) { ev.preventDefault(); ev.stopPropagation(); homeScreen(); return; }
+      if (t.indexOf('VT Mati Cinema') === 0) { ev.preventDefault(); ev.stopPropagation(); if (!CH.started) channelStart(); else channelScreen(); return; }
       for (var i = 0; i < FILMS.length; i++) {
         if (t.indexOf(line(FILMS[i])) === 0) { ev.preventDefault(); ev.stopPropagation(); playFilm(FILMS[i]); return; }
       }
@@ -1370,4 +1541,5 @@ function kundli(y, mo, d, h, mi) {
       if (typeof buildHome === 'function') buildHome();
     }
   } catch (e) { }
+  try { remoteStart(); } catch (e) { }
 })();
