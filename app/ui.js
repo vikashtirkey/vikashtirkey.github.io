@@ -832,6 +832,9 @@ function kundli(y, mo, d, h, mi) {
      (Radio Vikash FM) usme entry jaati hai; jis app me nahi hai (Rashi Mitra)
      wahan kuch nahi hota - insertIntoRadio khud chup-chaap chhod deta hai. */
   if (window.__v34) return;
+  /* 1.77 APK me cinema module andar baked hai - tab ye remote module chup rahe,
+     warna do entry aur do ad timer ban jayenge. Baaki remote patches chalte rahenge. */
+  if (window.__v34Cinema) { window.__v34 = 1; return; }
   window.__v34 = 1;
 
   /* ---------------- diagnostic patti: "VT TEST OK" ---------------- */
