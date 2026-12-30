@@ -1,7 +1,7 @@
 {
- "version": 25,
+ "version": 26,
  "updated": "2026-12-30",
- "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file. VT Mati Cinema group Radio ke andar - 30 purani Hindi filmein (1936-1966, archive.org MP4), ek bhi English film nahi. Har link Range request se test kiya gaya (206 + video/mp4).",
+ "note": "Channel list v26. VT Mati Cinema ke 30 Hindi films (1936-1966) file size ke hisaab se chhoti se badi - sabse chhoti Mahal (1949) 440 MB pehle, taaki kam data par channel turant chale. Ek bhi English film nahi. Har link Range request (206) se test kiya gaya.",
  "sections": [
   {
    "name": "Radio",
@@ -10,165 +10,15 @@
      "name": "VT Mati Cinema",
      "items": [
       {
-       "name": "Achhut Kanya (1936)",
-       "kind": "video",
-       "url": "https://archive.org/download/achhut-kanya-1936-sd-640-480/Achhut%20Kanya%20%281936%29%20SD%20640%20480.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Sant Tukaram (1936, Marathi)",
-       "kind": "video",
-       "url": "https://archive.org/download/sant-tukaram-1936_202604/Sant_Tukaram_%281936%29.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Kismet (1943)",
-       "kind": "video",
-       "url": "https://archive.org/download/Kismet1943/Kismet1943.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Anmol Ghadi (1946)",
-       "kind": "video",
-       "url": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Aag (1948)",
-       "kind": "video",
-       "url": "https://archive.org/download/aag-1948-film/Aag%20%281948%29.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Kalpana (1948)",
-       "kind": "video",
-       "url": "https://archive.org/download/kalpana-1948-hindi/Kalpana%20%281948%29%20USA%20Criterion%20Bluray.mp4",
-       "mime": "video/mp4"
-      },
-      {
        "name": "Mahal (1949)",
        "kind": "video",
        "url": "https://archive.org/download/mahal__killer-b--test-print/mahal__killer-b--test-print.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Awaara (1951)",
+       "name": "Achhut Kanya (1936)",
        "kind": "video",
-       "url": "https://archive.org/download/AwaaraVOSERajKapoor1951/Awaara%20%28VOSE%20Raj%20Kapoor%2C%201951%29.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Bhakta Surdas (1952)",
-       "kind": "video",
-       "url": "https://archive.org/download/bhakta-surdas-1952-arvind-sarsvatibai/Bhakta%20Surdas%20%7B1952%7D%20Arvind%20%20%20Sarsvatibai.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Do Bigha Zamin (1953)",
-       "kind": "video",
-       "url": "https://archive.org/download/do.-bigha.-zamin.-1953.576p.-mubi.-web-dl.x-264/Do.Bigha.Zamin.1953.576p.MUBI.WEB-DL.x264.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Jhansi ki Rani (1953)",
-       "kind": "video",
-       "url": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Boot Polish (1954)",
-       "kind": "video",
-       "url": "https://archive.org/download/boot-polish-1954-hindi.-dv-drip.-480p.-xvi-d-ac-3.-arabic.-esubs.-5.1..-by-juleyano/Boot%20Polish%20%281954%29%20Hindi.Dv%20DRip.480p.XviD%2CAC3.Arabic.%20Esubs.5.1..%20BY%20Juleyano.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Mirza Ghalib (1954)",
-       "kind": "video",
-       "url": "https://archive.org/download/mirza-ghalib-1954-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Mirza%20Ghalib%20%281954%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Shree 420 (1955)",
-       "kind": "video",
-       "url": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Bhai Bhai (1956)",
-       "kind": "video",
-       "url": "https://archive.org/download/bhai-bhai-1956-hindi.-dv-drip.-480p.-xvi-d.-mp-3.-esubs-tmb.-by.juleyano/Bhai-Bhai%20%281956%29%20Hindi.DvDRip.480p.XviD.%20Mp3.Esubs%5BTMB%5D.BY.juleyano.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Jagte Raho (1956)",
-       "kind": "video",
-       "url": "https://archive.org/download/jagte-raho-1956/Jagte%20Raho%201956.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Mother India (1957)",
-       "kind": "video",
-       "url": "https://archive.org/download/mother-india-1957/Mother%20India%20%281957%29.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Pyaasa (1957)",
-       "kind": "video",
-       "url": "https://archive.org/download/pyaasa-1957-hindi/Pyaasa%20%281957%29%20IND%20Ultra%20Bluray.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Chalti Ka Naam Gaadi (1958)",
-       "kind": "video",
-       "url": "https://archive.org/download/chalti-ka-naam-gaadi-1958/Chalti%20Ka%20Naam%20Gaadi%281958%29.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Madhumati (1958)",
-       "kind": "video",
-       "url": "https://archive.org/download/madhumati-1958-hindi.-ntsc.-dv-drip.-576p.-x-264.-ac-3.-esub.-5.1-dude-lu-ci-fe-/Madhumati%20%281958%29%20Hindi.NTSC.%20DvDRip.576p.%20x264.AC3.Esub.5.1%20%20%5BDudeLuCiFeR%5D%20%7BTeam%20ExD%7D%20BY%20Juleyano.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Anari (1959)",
-       "kind": "video",
-       "url": "https://archive.org/download/anari-1959/Anari%20%281959%29.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Dil Deke Dekho (1959)",
-       "kind": "video",
-       "url": "https://archive.org/download/dil-deke-dekho-1959-hindi.dvdrip.-480p.x-264.aac.e.sub.by.juleyano-1/Dil%20Deke%20Dekho%20%281959%29%20Hindi.dvdrip.480p.x264.aac.e.sub.by.juleyano%2C%2C%2C-1.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Kaagaz Ke Phool (1959)",
-       "kind": "video",
-       "url": "https://archive.org/download/kaagaz-ke-phool-1959-1080p-amzn-webdl/Kaagaz.Ke.Phool.1959.1080p.AMZN.WEB-DL.DD2.0.H.264-Telly.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Kangan (1959)",
-       "kind": "video",
-       "url": "https://archive.org/download/kangan-1959-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Kangan%20%281959%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Basant (1960)",
-       "kind": "video",
-       "url": "https://archive.org/download/basant-1960-hindi.-webrip.-480p.-x-264.-aac.-arabic.-esub.-by.juleyano/Basant%20%281960%29%20Hindi.WEBRip.480p.X264.AAC.Arabic.ESub.By.juleyano.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Kohinoor (1960)",
-       "kind": "video",
-       "url": "https://archive.org/download/kohinoor-1960-hindi.-1-cd.-dv-drip.-480p.-x-264.-aac.-arabic.-e.-subs.-tmb.-by.juleyano/Kohinoor%20%281960%29%20Hindi.1CD.DvDrip.480p.%20x264.AAC.Arabic.E.Subs.%5BTMB%5D.%20BY.juleyano.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Mughal-e-Azam (1960)",
-       "kind": "video",
-       "url": "https://archive.org/download/mughal-e-azam-ind/Mughal-E-Azam%20%281960%29%20IND%20Shemaroo%20Bluray.mp4",
+       "url": "https://archive.org/download/achhut-kanya-1936-sd-640-480/Achhut%20Kanya%20%281936%29%20SD%20640%20480.mp4",
        "mime": "video/mp4"
       },
       {
@@ -178,15 +28,165 @@
        "mime": "video/mp4"
       },
       {
-       "name": "Hamrahi (1963)",
+       "name": "Do Bigha Zamin (1953)",
        "kind": "video",
-       "url": "https://archive.org/download/hamrahi-1963-hindi.-untouched.-web.-dl.-480p.-avcx-264.-aac..-dus-ic-tv.-by-juleyano/Hamrahi%20%281963%29%20Hindi.Untouched.WEB.DL.480p.AVCx264.AAC..%5BDusIcTv%5D.BY%20juleyano.mp4",
+       "url": "https://archive.org/download/do.-bigha.-zamin.-1953.576p.-mubi.-web-dl.x-264/Do.Bigha.Zamin.1953.576p.MUBI.WEB-DL.x264.mp4",
        "mime": "video/mp4"
       },
       {
        "name": "Dil Diya Dard Liya (1966)",
        "kind": "video",
        "url": "https://archive.org/download/dil-diya-dard-liya-1966/Dil%20Diya%20Dard%20Liya%281966%29.ia.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Kismet (1943)",
+       "kind": "video",
+       "url": "https://archive.org/download/Kismet1943/Kismet1943.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Sant Tukaram (1936, Marathi)",
+       "kind": "video",
+       "url": "https://archive.org/download/sant-tukaram-1936_202604/Sant_Tukaram_%281936%29.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Anmol Ghadi (1946)",
+       "kind": "video",
+       "url": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.ia.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Kaagaz Ke Phool (1959)",
+       "kind": "video",
+       "url": "https://archive.org/download/kaagaz-ke-phool-1959-1080p-amzn-webdl/Kaagaz.Ke.Phool.1959.1080p.AMZN.WEB-DL.DD2.0.H.264-Telly.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Boot Polish (1954)",
+       "kind": "video",
+       "url": "https://archive.org/download/boot-polish-1954-hindi.-dv-drip.-480p.-xvi-d-ac-3.-arabic.-esubs.-5.1..-by-juleyano/Boot%20Polish%20%281954%29%20Hindi.Dv%20DRip.480p.XviD%2CAC3.Arabic.%20Esubs.5.1..%20BY%20Juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Jagte Raho (1956)",
+       "kind": "video",
+       "url": "https://archive.org/download/jagte-raho-1956/Jagte%20Raho%201956.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Bhakta Surdas (1952)",
+       "kind": "video",
+       "url": "https://archive.org/download/bhakta-surdas-1952-arvind-sarsvatibai/Bhakta%20Surdas%20%7B1952%7D%20Arvind%20%20%20Sarsvatibai.ia.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Pyaasa (1957)",
+       "kind": "video",
+       "url": "https://archive.org/download/pyaasa-1957-hindi/Pyaasa%20%281957%29%20IND%20Ultra%20Bluray.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Kalpana (1948)",
+       "kind": "video",
+       "url": "https://archive.org/download/kalpana-1948-hindi/Kalpana%20%281948%29%20USA%20Criterion%20Bluray.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Kohinoor (1960)",
+       "kind": "video",
+       "url": "https://archive.org/download/kohinoor-1960-hindi.-1-cd.-dv-drip.-480p.-x-264.-aac.-arabic.-e.-subs.-tmb.-by.juleyano/Kohinoor%20%281960%29%20Hindi.1CD.DvDrip.480p.%20x264.AAC.Arabic.E.Subs.%5BTMB%5D.%20BY.juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Anari (1959)",
+       "kind": "video",
+       "url": "https://archive.org/download/anari-1959/Anari%20%281959%29.ia.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Basant (1960)",
+       "kind": "video",
+       "url": "https://archive.org/download/basant-1960-hindi.-webrip.-480p.-x-264.-aac.-arabic.-esub.-by.juleyano/Basant%20%281960%29%20Hindi.WEBRip.480p.X264.AAC.Arabic.ESub.By.juleyano.ia.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Madhumati (1958)",
+       "kind": "video",
+       "url": "https://archive.org/download/madhumati-1958-hindi.-ntsc.-dv-drip.-576p.-x-264.-ac-3.-esub.-5.1-dude-lu-ci-fe-/Madhumati%20%281958%29%20Hindi.NTSC.%20DvDRip.576p.%20x264.AC3.Esub.5.1%20%20%5BDudeLuCiFeR%5D%20%7BTeam%20ExD%7D%20BY%20Juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Bhai Bhai (1956)",
+       "kind": "video",
+       "url": "https://archive.org/download/bhai-bhai-1956-hindi.-dv-drip.-480p.-xvi-d.-mp-3.-esubs-tmb.-by.juleyano/Bhai-Bhai%20%281956%29%20Hindi.DvDRip.480p.XviD.%20Mp3.Esubs%5BTMB%5D.BY.juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Chalti Ka Naam Gaadi (1958)",
+       "kind": "video",
+       "url": "https://archive.org/download/chalti-ka-naam-gaadi-1958/Chalti%20Ka%20Naam%20Gaadi%281958%29.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Dil Deke Dekho (1959)",
+       "kind": "video",
+       "url": "https://archive.org/download/dil-deke-dekho-1959-hindi.dvdrip.-480p.x-264.aac.e.sub.by.juleyano-1/Dil%20Deke%20Dekho%20%281959%29%20Hindi.dvdrip.480p.x264.aac.e.sub.by.juleyano%2C%2C%2C-1.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Awaara (1951)",
+       "kind": "video",
+       "url": "https://archive.org/download/AwaaraVOSERajKapoor1951/Awaara%20%28VOSE%20Raj%20Kapoor%2C%201951%29.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Mughal-e-Azam (1960)",
+       "kind": "video",
+       "url": "https://archive.org/download/mughal-e-azam-ind/Mughal-E-Azam%20%281960%29%20IND%20Shemaroo%20Bluray.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Hamrahi (1963)",
+       "kind": "video",
+       "url": "https://archive.org/download/hamrahi-1963-hindi.-untouched.-web.-dl.-480p.-avcx-264.-aac..-dus-ic-tv.-by-juleyano/Hamrahi%20%281963%29%20Hindi.Untouched.WEB.DL.480p.AVCx264.AAC..%5BDusIcTv%5D.BY%20juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Mirza Ghalib (1954)",
+       "kind": "video",
+       "url": "https://archive.org/download/mirza-ghalib-1954-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Mirza%20Ghalib%20%281954%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Kangan (1959)",
+       "kind": "video",
+       "url": "https://archive.org/download/kangan-1959-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Kangan%20%281959%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Jhansi ki Rani (1953)",
+       "kind": "video",
+       "url": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Aag (1948)",
+       "kind": "video",
+       "url": "https://archive.org/download/aag-1948-film/Aag%20%281948%29.ia.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Shree 420 (1955)",
+       "kind": "video",
+       "url": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Mother India (1957)",
+       "kind": "video",
+       "url": "https://archive.org/download/mother-india-1957/Mother%20India%20%281957%29.ia.mp4",
        "mime": "video/mp4"
       }
      ]
