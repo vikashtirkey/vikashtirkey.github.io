@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v11 - 30 Dec 2026, 15:57 IST - 12 jyotishi + 15 prarthna + kundli + live + call (VT Mati Cinema: sirf Hindi filmein, 24x7)
+   ui.js v12 - 30 Dec 2026, 15:55 IST - 12 jyotishi + 15 prarthna + kundli + live + call (VT Mati Cinema: sirf Hindi filmein, 24x7)
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -1420,67 +1420,4 @@ function kundli(y, mo, d, h, mi) {
     }
   } catch (e) { }
   try { remoteStart(); } catch (e) { }
-})();
-
-/* ============================================================
-   YouTube filmein - official channels (Rajshri, Shemaroo, Goldmines, Ultra Movie Parlour).
-   Har video ka channel YouTube ke oembed se check kiya gaya (author_name = official channel).
-   Tap karne par YouTube app/browser me khulta hai - app ke andar embed abhi band hai (CSP).
-   v10 - 30 Dec 2026
-   ============================================================ */
-(function () {
-  'use strict';
-  if (window.__ytGroup) return;
-  window.__ytGroup = 1;
-  var ITEMS = [
-{"name": "Nadiya Ke Paar (1982)", "kind": "external", "url": "https://www.youtube.com/watch?v=D4dsSqRuQsg"},
-{"name": "Amar Akbar Anthony (1977)", "kind": "external", "url": "https://www.youtube.com/watch?v=aO-F8JsXG2g"},
-{"name": "Deewaar (1975)", "kind": "external", "url": "https://www.youtube.com/watch?v=xuOQqWU2UQA"},
-{"name": "Abhimaan (1973)", "kind": "external", "url": "https://www.youtube.com/watch?v=_OJXuIuyyfs"},
-{"name": "Naseeb (1981)", "kind": "external", "url": "https://www.youtube.com/watch?v=dBeS7fGI57U"},
-{"name": "Sooryavansham (1999)", "kind": "external", "url": "https://www.youtube.com/watch?v=vB2m1uRF30c"},
-{"name": "Koi Mil Gaya (2003)", "kind": "external", "url": "https://www.youtube.com/watch?v=Mhb4OOLk9W0"},
-{"name": "Dabangg (2010)", "kind": "external", "url": "https://www.youtube.com/watch?v=7AbRB4QgxJ8"},
-{"name": "Guide (1965)", "kind": "external", "url": "https://www.youtube.com/watch?v=lQ-OEq0k75c"},
-{"name": "Anupama (1966)", "kind": "external", "url": "https://www.youtube.com/watch?v=_7BoOozJ0a4"},
-{"name": "Teen Devian (1965)", "kind": "external", "url": "https://www.youtube.com/watch?v=QO3lT1OxweU"},
-{"name": "Beti Bete (1964)", "kind": "external", "url": "https://www.youtube.com/watch?v=L2_DluYBg8U"},
-{"name": "Dil Tera Deewana (1962)", "kind": "external", "url": "https://www.youtube.com/watch?v=qZ5rE0G1I_Y"},
-{"name": "Joroo Ka Ghulam (1972)", "kind": "external", "url": "https://www.youtube.com/watch?v=qnTQWMtQ8uE"},
-{"name": "Maha Badmash (1977)", "kind": "external", "url": "https://www.youtube.com/watch?v=TCbqeesGjP4"},
-{"name": "Kaalia (1981)", "kind": "external", "url": "https://www.youtube.com/watch?v=ExT8FwP3HwQ"},
-{"name": "Angoor (1982)", "kind": "external", "url": "https://www.youtube.com/watch?v=tmehQk4HT3A"},
-{"name": "Bidaai (1974)", "kind": "external", "url": "https://www.youtube.com/watch?v=dn9XCuaalzM"},
-{"name": "Kanoon Apna Apna (1989)", "kind": "external", "url": "https://www.youtube.com/watch?v=Xsq-TgU4BVM"},
-{"name": "Bol Radha Bol (1992)", "kind": "external", "url": "https://www.youtube.com/watch?v=r3UJ7Ec-h9s"},
-{"name": "Vishwatma (1992)", "kind": "external", "url": "https://www.youtube.com/watch?v=N5ocp5a5XK8"},
-{"name": "Waqt Ki Awaz (1988)", "kind": "external", "url": "https://www.youtube.com/watch?v=6zWErKTcMw8"},
-{"name": "Jaanwar (1999)", "kind": "external", "url": "https://www.youtube.com/watch?v=K8b30OxpGAI"},
-{"name": "Bhagam Bhag (2006)", "kind": "external", "url": "https://www.youtube.com/watch?v=6FqUN9MO0zc"},
-{"name": "English Vinglish (2012)", "kind": "external", "url": "https://www.youtube.com/watch?v=eevIK0_FEpM"}
-  ];
-  var GROUP = { name: 'YouTube filmein', items: ITEMS };
-  function insert(list) {
-    if (!Array.isArray(list)) return list;
-    for (var i = 0; i < list.length; i++) {
-      var s = list[i];
-      if (!s || s.name !== 'Radio') continue;
-      var gs = s.groups || (s.groups = []);
-      for (var j = 0; j < gs.length; j++) if (gs[j] && gs[j].name === 'YouTube filmein') { gs[j].items = ITEMS; return list; }
-      var at = 0;
-      for (var k = 0; k < gs.length; k++) if (gs[k] && gs[k].name === 'VT Mati Cinema') at = k + 1;
-      gs.splice(at, 0, GROUP);
-      return list;
-    }
-    return list;
-  }
-  try {
-    if (typeof window.arrange === 'function' && !window.arrange.__yt) {
-      var _a = window.arrange;
-      var _w = function (list) { var out = _a(list); try { insert(out); } catch (e) { } return out; };
-      _w.__yt = 1;
-      window.arrange = _w;
-    }
-  } catch (e) { }
-  try { if (typeof sections !== 'undefined' && Array.isArray(sections)) { insert(sections); if (typeof buildHome === 'function') buildHome(); } } catch (e) { }
 })();
