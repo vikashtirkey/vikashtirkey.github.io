@@ -1,1 +1,16 @@
-{"episodes":{"1":{"url":"https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-the-last-post-v1/the-last-post-001.mp3","duration_sec":555.92,"bytes":4448109,"voice":"vikash-achird"}}}
+{
+ "episodes": {
+  "1": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-the-last-post-v1/the-last-post-001.mp3",
+   "duration_sec": 555.92,
+   "bytes": 4448109,
+   "voice": "vikash-achird"
+  },
+  "2": {
+   "url": "https://github.com/vikashtirkey/vikashtirkey.github.io/releases/download/audio-the-last-post-v1/story_lp-7e556984.mp3",
+   "duration_sec": 581.64,
+   "bytes": 4653601,
+   "voice": "algenib"
+  }
+ }
+}
