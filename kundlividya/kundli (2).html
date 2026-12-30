@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मुफ़्त जन्म कुंडली बनाएँ — राशि, नक्षत्र, लग्न, दशा | कुंडली विद्या</title>
+<meta name="description" content="जन्म तिथि, समय और जगह भरकर तुरंत मुफ़्त कुंडली: राशि, नक्षत्र और चरण, लग्न, नवांश, ग्रहों के अंश और विंशोत्तरी दशा। गणना आपके ब्राउज़र में।">
+<link rel="canonical" href="https://vikashtirkey.github.io/kundlividya/kundli.html">
+<meta property="og:title" content="मुफ़्त जन्म कुंडली बनाएँ — राशि, नक्षत्र, लग्न, दशा | कुंडली विद्या">
+<meta property="og:description" content="जन्म तिथि, समय और जगह भरकर तुरंत मुफ़्त कुंडली: राशि, नक्षत्र और चरण, लग्न, नवांश, ग्रहों के अंश और विंशोत्तरी दशा। गणना आपके ब्राउज़र में।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vikashtirkey.github.io/kundlividya/kundli.html">
+<meta property="og:locale" content="hi_IN">
+<meta name="theme-color" content="#8c2f0d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">सीधे मुख्य सामग्री पर जाएँ</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">कुंडली <span>विद्या</span></a>
+    <nav class="site-nav" aria-label="मुख्य मेन्यू">
+      <ul>
+        <li><a href="index.html">होम</a></li>
+        <li><a href="kundli.html" aria-current="page">कुंडली</a></li>
+        <li><a href="rashifal.html">राशिफल</a></li>
+        <li><a href="report.html">₹99 रिपोर्ट</a></li>
+        <li><a href="trust.html">भरोसा</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<h1>मुफ़्त जन्म कुंडली</h1>
+<p class="lead">जन्म तिथि, समय और जगह भरें। गणना आपके फ़ोन या कंप्यूटर पर ही होती है — जन्म विवरण कहीं नहीं भेजा जाता।</p>
+
+<noscript>
+  <div class="callout"><p><strong>ध्यान दें:</strong> कुंडली की गणना के लिए ब्राउज़र में JavaScript ज़रूरी है। कृपया इसे चालू करके पेज फिर खोलें।</p></div>
+</noscript>
+
+<form class="kundli-form" id="kundli-form" novalidate>
+  <fieldset>
+    <legend>जन्म विवरण</legend>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="birth-date">जन्म तिथि</label>
+        <span class="hint" id="date-hint">जैसे 15-08-1995</span>
+        <input type="date" id="birth-date" name="birth-date" required min="1801-01-01" max="2398-12-31" aria-describedby="date-hint">
+      </div>
+      <div class="field">
+        <label for="birth-time">जन्म समय</label>
+        <span class="hint" id="time-hint">24 घंटे में, जैसे 14:35। अगर समय पता न हो तो कृपया पढ़ें <a href="trust.html#time">यह नोट</a>।</span>
+        <input type="time" id="birth-time" name="birth-time" required aria-describedby="time-hint">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="place">जन्म स्थान</label>
+      <span class="hint" id="place-hint">जहाँ जन्म हुआ वह शहर चुनें। सूची में न हो तो नीचे "अन्य जगह" चुनें।</span>
+      <select id="place" name="place" required aria-describedby="place-hint"></select>
+    </div>
+
+    <details class="advanced" id="manual-location">
+      <summary>अपनी जगह के अक्षांश-देशांतर भरें</summary>
+      <div class="grid-2">
+        <div class="field">
+          <label for="place-name">जगह का नाम</label>
+          <input type="text" id="place-name" name="place-name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tz-offset">UTC से अंतर (मिनटों में)</label>
+          <span class="hint" id="tz-hint">भारत के लिए 330</span>
+          <input type="number" id="tz-offset" name="tz-offset" value="330" step="1" aria-describedby="tz-hint">
+        </div>
+        <div class="field">
+          <label for="lat">अक्षांश (latitude)</label>
+          <span class="hint" id="lat-hint">उत्तर धनात्मक, दक्षिण ऋणात्मक। जैसे दिल्ली 28.61</span>
+          <input type="number" id="lat" name="lat" step="0.0001" aria-describedby="lat-hint">
+        </div>
+        <div class="field">
+          <label for="lon">देशांतर (longitude)</label>
+          <span class="hint" id="lon-hint">पूर्व धनात्मक, पश्चिम ऋणात्मक। जैसे दिल्ली 77.21</span>
+          <input type="number" id="lon" name="lon" step="0.0001" aria-describedby="lon-hint">
+        </div>
+      </div>
+    </details>
+
+    <div class="error-msg" id="form-error" role="alert" tabindex="-1"></div>
+
+    <p>
+      <button class="btn" type="submit" id="submit-btn">कुंडली बनाएँ</button>
+      <button class="btn secondary" type="button" id="print-btn" hidden>प्रिंट / PDF सेव करें</button>
+    </p>
+    <p class="status" id="engine-status" role="status" aria-live="polite"></p>
+  </fieldset>
+</form>
+
+<div id="result" aria-live="polite" hidden></div>
+
+<section class="card" aria-labelledby="after-title">
+  <h2 id="after-title">इसके बाद</h2>
+  <p>कुंडली बनने के बाद आप ₹99 की विस्तृत रिपोर्ट WhatsApp पर मँगा सकते हैं — जन्म विवरण दोबारा भरने की ज़रूरत नहीं, बटन आपकी जानकारी के साथ संदेश तैयार कर देता है।</p>
+  <p><a class="btn secondary" id="order-link" data-phone="918797030805" href="https://wa.me/918797030805?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Kundli%20Vidya%20%E0%A4%95%E0%A5%80%20%E2%82%B999%20%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%B5%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%83%E0%A4%A4%20%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4">WhatsApp पर रिपोर्ट मँगाएँ</a></p>
+</section>
+
+<div class="callout">
+  <p><strong>जन्म समय ज़रूरी क्यों है:</strong> लग्न और भाव जन्म समय पर टिके हैं। चार मिनट के अंतर से लग्न का अंश बदलता है, और लगभग दो घंटे में लग्न राशि ही बदल जाती है। राशि और नक्षत्र चंद्रमा से बनते हैं, इसलिए वे ज़्यादातर समय सही रहते हैं।</p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <ul>
+      <li><a href="kundli.html">कुंडली बनाएँ</a></li>
+      <li><a href="rashifal.html">आज का राशिफल</a></li>
+      <li><a href="report.html">₹99 रिपोर्ट</a></li>
+      <li><a href="sample.html">नमूना रिपोर्ट</a></li>
+      <li><a href="trust.html">क्या मुफ़्त, क्या पैसे का</a></li>
+      <li><a href="trust.html#refund">रिफंड नीति</a></li>
+      <li><a href="trust.html#contact">संपर्क</a></li>
+    </ul>
+    <p class="small">गणना: Swiss Ephemeris, लाहिरी अयनांश, पूर्ण राशि भाव। ज्योतिष एक परंपरा है — हम गणना की सटीकता की ज़िम्मेदारी लेते हैं, भविष्य की गारंटी नहीं देते।</p>
+    <p class="promise">कुंडली असली गणित से बनती है, अंदाज़े से नहीं।</p>
+    <p class="small">© 2026 कुंडली विद्या</p>
+  </div>
+</footer>
+<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/analytics.js"></script>
+</body>
+</html>
