@@ -1,7 +1,7 @@
 {
- "version": 24,
+ "version": 25,
  "updated": "2026-12-30",
- "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file. VT Mati Cinema group Radio ke andar (31 public domain filmein, archive.org).",
+ "note": "Channel list. Replace this file to add, remove or re-point channels without a new app. My Channel, Nagpuri, Apan Duniya, Khel, Jyotishi, My Live and Gita and Ramayan are never taken from this file. VT Mati Cinema group Radio ke andar - 30 purani Hindi filmein (1936-1966, archive.org MP4), ek bhi English film nahi. Har link Range request se test kiya gaya (206 + video/mp4).",
  "sections": [
   {
    "name": "Radio",
@@ -10,27 +10,15 @@
      "name": "VT Mati Cinema",
      "items": [
       {
-       "name": "Shree 420 (1955)",
+       "name": "Achhut Kanya (1936)",
        "kind": "video",
-       "url": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
+       "url": "https://archive.org/download/achhut-kanya-1936-sd-640-480/Achhut%20Kanya%20%281936%29%20SD%20640%20480.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Jhansi ki Rani (1953)",
+       "name": "Sant Tukaram (1936, Marathi)",
        "kind": "video",
-       "url": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Mahal (1949)",
-       "kind": "video",
-       "url": "https://archive.org/download/mahal__killer-b--test-print/mahal__killer-b--test-print.ia.mp4",
-       "mime": "video/mp4"
-      },
-      {
-       "name": "Anmol Ghadi (1946)",
-       "kind": "video",
-       "url": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.mp4",
+       "url": "https://archive.org/download/sant-tukaram-1936_202604/Sant_Tukaram_%281936%29.mp4",
        "mime": "video/mp4"
       },
       {
@@ -40,159 +28,165 @@
        "mime": "video/mp4"
       },
       {
-       "name": "Sant Tukaram (1936)",
+       "name": "Anmol Ghadi (1946)",
        "kind": "video",
-       "url": "https://archive.org/download/sant-tukaram-1936_202604/Sant_Tukaram_%281936%29.mp4",
+       "url": "https://archive.org/download/anmol-ghari-1946/Anmol%20Ghari.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Things Happen at Night (1947)",
+       "name": "Aag (1948)",
        "kind": "video",
-       "url": "https://archive.org/download/ThingsHappenatNight/ThingsHappenatNight.mp4",
+       "url": "https://archive.org/download/aag-1948-film/Aag%20%281948%29.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Horace Takes Over (1942)",
+       "name": "Kalpana (1948)",
        "kind": "video",
-       "url": "https://archive.org/download/horace_takes_over/horace_takes_over.mp4",
+       "url": "https://archive.org/download/kalpana-1948-hindi/Kalpana%20%281948%29%20USA%20Criterion%20Bluray.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Front Page (1931)",
+       "name": "Mahal (1949)",
        "kind": "video",
-       "url": "https://archive.org/download/the-front-page-1931_20250709/The%20Front%20Page%20%281931%29.mp4",
+       "url": "https://archive.org/download/mahal__killer-b--test-print/mahal__killer-b--test-print.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Let Us Be Gay (1930)",
+       "name": "Awaara (1951)",
        "kind": "video",
-       "url": "https://archive.org/download/let-us-be-gay_1930/let-us-be-gay_1930.mp4",
+       "url": "https://archive.org/download/AwaaraVOSERajKapoor1951/Awaara%20%28VOSE%20Raj%20Kapoor%2C%201951%29.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Monster (1925)",
+       "name": "Bhakta Surdas (1952)",
        "kind": "video",
-       "url": "https://archive.org/download/TheMonster1925/THE_MONSTER_1925.mp4",
+       "url": "https://archive.org/download/bhakta-surdas-1952-arvind-sarsvatibai/Bhakta%20Surdas%20%7B1952%7D%20Arvind%20%20%20Sarsvatibai.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Fit For A King",
+       "name": "Do Bigha Zamin (1953)",
        "kind": "video",
-       "url": "https://archive.org/download/FitForAKingcomplete/Fit_For_A_King_complete.mp4",
+       "url": "https://archive.org/download/do.-bigha.-zamin.-1953.576p.-mubi.-web-dl.x-264/Do.Bigha.Zamin.1953.576p.MUBI.WEB-DL.x264.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Jack's the Boy",
+       "name": "Jhansi ki Rani (1953)",
        "kind": "video",
-       "url": "https://archive.org/download/JacksTheBoy/Jack%27s%20the%20Boy.mp4",
+       "url": "https://archive.org/download/jhansi-ki-rani-1953-by-sohrab-modi/Jhansi.Ki.Rani.1953.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "My Dear Secretary",
+       "name": "Boot Polish (1954)",
        "kind": "video",
-       "url": "https://archive.org/download/my-dear-secretary-1948_202405/My%20Dear%20Secretary%20%281948%29.mp4",
+       "url": "https://archive.org/download/boot-polish-1954-hindi.-dv-drip.-480p.-xvi-d-ac-3.-arabic.-esubs.-5.1..-by-juleyano/Boot%20Polish%20%281954%29%20Hindi.Dv%20DRip.480p.XviD%2CAC3.Arabic.%20Esubs.5.1..%20BY%20Juleyano.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Parlor, Bedroom And Bath",
+       "name": "Mirza Ghalib (1954)",
        "kind": "video",
-       "url": "https://archive.org/download/ParlorBedroomAndBathImageQualityUpgrade/ParlorBedroomAndBathImageQualityUpgrade.mp4",
+       "url": "https://archive.org/download/mirza-ghalib-1954-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Mirza%20Ghalib%20%281954%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Flying Deuces",
+       "name": "Shree 420 (1955)",
        "kind": "video",
-       "url": "https://archive.org/download/TheFlyingDeucesVideoQualityUpgrade/TheFlyingDeucesVideoQualityUpgrade.mp4",
+       "url": "https://archive.org/download/shree-420-1955-raj-kapoor/Shree.420.1955.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Phantom Planet (1961)",
+       "name": "Bhai Bhai (1956)",
        "kind": "video",
-       "url": "https://archive.org/download/PlanetaFantasma/The_Phantom_Planet_1961.mp4",
+       "url": "https://archive.org/download/bhai-bhai-1956-hindi.-dv-drip.-480p.-xvi-d.-mp-3.-esubs-tmb.-by.juleyano/Bhai-Bhai%20%281956%29%20Hindi.DvDRip.480p.XviD.%20Mp3.Esubs%5BTMB%5D.BY.juleyano.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Devils Caveliers (1959)",
+       "name": "Jagte Raho (1956)",
        "kind": "video",
-       "url": "https://archive.org/download/TheDevilsCaveliers/TheDevilsCaveliers.mp4",
+       "url": "https://archive.org/download/jagte-raho-1956/Jagte%20Raho%201956.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Sea Fury (1958)",
+       "name": "Mother India (1957)",
        "kind": "video",
-       "url": "https://archive.org/download/SeaFury/SeaFury.mp4",
+       "url": "https://archive.org/download/mother-india-1957/Mother%20India%20%281957%29.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Hell Ship Mutiny (1957)",
+       "name": "Pyaasa (1957)",
        "kind": "video",
-       "url": "https://archive.org/download/HellshipMutiny_246/Hell_Ship_Mutiny_1957.mp4",
+       "url": "https://archive.org/download/pyaasa-1957-hindi/Pyaasa%20%281957%29%20IND%20Ultra%20Bluray.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Naked Hills (1956)",
+       "name": "Chalti Ka Naam Gaadi (1958)",
        "kind": "video",
-       "url": "https://archive.org/download/TheNakedHills/TheNakedHills.mp4",
+       "url": "https://archive.org/download/chalti-ka-naam-gaadi-1958/Chalti%20Ka%20Naam%20Gaadi%281958%29.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Road House (1948)",
+       "name": "Madhumati (1958)",
        "kind": "video",
-       "url": "https://archive.org/download/1948roadhouseelparadordelcaminojeannegulesco/1948%20-%20Road%20House%20-%20El%20parador%20del%20camino%20-%20Jean%20Negulesco%20-%20VOSE.mp4",
+       "url": "https://archive.org/download/madhumati-1958-hindi.-ntsc.-dv-drip.-576p.-x-264.-ac-3.-esub.-5.1-dude-lu-ci-fe-/Madhumati%20%281958%29%20Hindi.NTSC.%20DvDRip.576p.%20x264.AC3.Esub.5.1%20%20%5BDudeLuCiFeR%5D%20%7BTeam%20ExD%7D%20BY%20Juleyano.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Escape From Hong Kong (1942)",
+       "name": "Anari (1959)",
        "kind": "video",
-       "url": "https://archive.org/download/escape-from-hong-kong-1942/Escape%20from%20Hong%20Kong%20%281942%29.mp4",
+       "url": "https://archive.org/download/anari-1959/Anari%20%281959%29.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Wake Island (1942)",
+       "name": "Dil Deke Dekho (1959)",
        "kind": "video",
-       "url": "https://archive.org/download/wake-island-1942_202503/Wake%20Island%20%281942%29.mp4",
+       "url": "https://archive.org/download/dil-deke-dekho-1959-hindi.dvdrip.-480p.x-264.aac.e.sub.by.juleyano-1/Dil%20Deke%20Dekho%20%281959%29%20Hindi.dvdrip.480p.x264.aac.e.sub.by.juleyano%2C%2C%2C-1.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Bold Caballero (1936)",
+       "name": "Kaagaz Ke Phool (1959)",
        "kind": "video",
-       "url": "https://archive.org/download/The_Bold_Caballero/TheBoldCaballero.mp4",
+       "url": "https://archive.org/download/kaagaz-ke-phool-1959-1080p-amzn-webdl/Kaagaz.Ke.Phool.1959.1080p.AMZN.WEB-DL.DD2.0.H.264-Telly.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Dark Hour (1936)",
+       "name": "Kangan (1959)",
        "kind": "video",
-       "url": "https://archive.org/download/TheDarkHour1936-02-18/1936TheDarkHour.mp4",
+       "url": "https://archive.org/download/kangan-1959-hindi.-untouched.-web.-dl-480p.-avcx-264.-aac.-esub.-dus-ic-tv.-by-juleyano/Kangan%20%281959%29%20Hindi.Untouched.WEB.DL480p.AVCx264.AAC.ESub.%5BDusIcTv%5D.BY%20juleyano.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Chinatown Nights (1929)",
+       "name": "Basant (1960)",
        "kind": "video",
-       "url": "https://archive.org/download/ChinatownNights/Chinatown%20Nights%20%281929%29.mp4",
+       "url": "https://archive.org/download/basant-1960-hindi.-webrip.-480p.-x-264.-aac.-arabic.-esub.-by.juleyano/Basant%20%281960%29%20Hindi.WEBRip.480p.X264.AAC.Arabic.ESub.By.juleyano.ia.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Tarzan The Tiger (1929)",
+       "name": "Kohinoor (1960)",
        "kind": "video",
-       "url": "https://archive.org/download/tarzan-the-tiger-1929-action-adventure-silent-serial-chapters-1-13/Tarzan%20the%20Tiger%20%281929%29%20Part%202%20-%20Action%2C%20Adventure%2C%20Silent-%20Chapters%208%20-%2015%20%28720p_25fps_H264-128kbit_AAC%29.ia.mp4",
+       "url": "https://archive.org/download/kohinoor-1960-hindi.-1-cd.-dv-drip.-480p.-x-264.-aac.-arabic.-e.-subs.-tmb.-by.juleyano/Kohinoor%20%281960%29%20Hindi.1CD.DvDrip.480p.%20x264.AAC.Arabic.E.Subs.%5BTMB%5D.%20BY.juleyano.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "Don Juan (1926)",
+       "name": "Mughal-e-Azam (1960)",
        "kind": "video",
-       "url": "https://archive.org/download/don-juan-1926-dvd-mkv/Don%20Juan%20%281926%29%20%7Btmdb-89059%7D%20%5BDVD%5D%5BAC3%202.0%5D%5BMPEG2%5D.mp4",
+       "url": "https://archive.org/download/mughal-e-azam-ind/Mughal-E-Azam%20%281960%29%20IND%20Shemaroo%20Bluray.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Sheik (1921)",
+       "name": "Gunga Jumna (1961)",
        "kind": "video",
-       "url": "https://archive.org/download/TheSheik/TheSheik.mp4",
+       "url": "https://archive.org/download/gunga-jumna-1961/Gunga%20Jumna%20%281961%29.mp4",
        "mime": "video/mp4"
       },
       {
-       "name": "The Navigator",
+       "name": "Hamrahi (1963)",
        "kind": "video",
-       "url": "https://archive.org/download/the-navigator-1924_202502/The%20Navigator%201924.mp4",
+       "url": "https://archive.org/download/hamrahi-1963-hindi.-untouched.-web.-dl.-480p.-avcx-264.-aac..-dus-ic-tv.-by-juleyano/Hamrahi%20%281963%29%20Hindi.Untouched.WEB.DL.480p.AVCx264.AAC..%5BDusIcTv%5D.BY%20juleyano.mp4",
+       "mime": "video/mp4"
+      },
+      {
+       "name": "Dil Diya Dard Liya (1966)",
+       "kind": "video",
+       "url": "https://archive.org/download/dil-diya-dard-liya-1966/Dil%20Diya%20Dard%20Liya%281966%29.ia.mp4",
        "mime": "video/mp4"
       }
      ]
