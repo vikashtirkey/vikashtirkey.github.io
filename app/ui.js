@@ -1298,8 +1298,8 @@ function kundli(y, mo, d, h, mi) {
     } catch (e) { end(false); return; }
     setTimeout(function () { end(false); }, 20000);
   }
-  function adBreak() {
-    if (!AUTO.on || AD.busy) return;
+  function adBreak(done) {
+    if (!AUTO.on || AD.busy) { if (done) done(); return; }
     AD.busy = true;
     var total = 5 + (promoCount % 6);      /* 5 se 10 */
     var played = 0, fails = 0;
@@ -1309,6 +1309,7 @@ function kundli(y, mo, d, h, mi) {
     function finish() {
       adOverlayHide();
       AD.busy = false;
+      if (done) { done(); return; }
       if (!AUTO.on) return;
       try { if (window.VikashPlayer && VikashPlayer.resume) VikashPlayer.resume(0); } catch (e) { }
       say('Film chalu.');
@@ -1354,13 +1355,109 @@ function kundli(y, mo, d, h, mi) {
     var next = FILMS[(a.i + 1) % FILMS.length];
     return 'Now: ' + FILMS[a.i].n + (FILMS[a.i].y ? ' (' + FILMS[a.i].y + ')' : '') + '. Next: ' + next.n + (next.y ? ' (' + next.y + ')' : '') + '.';
   }
+  /* ---------------- samachar: do filmon ke beech ---------------- */
+  var NEWS_URL = 'https://vikashtirkey.github.io/app/news.json';
+  var NEWS_BASE = 'https://vikashtirkey.github.io/';
+  var newsWrap = null, newsAudio = null;
+
+  function newsHide() {
+    try { if (newsAudio) { newsAudio.onended = null; newsAudio.onerror = null; newsAudio.pause(); } } catch (e) { }
+    try { if (newsWrap && newsWrap.parentNode) newsWrap.parentNode.removeChild(newsWrap); } catch (e) { }
+    newsWrap = null; newsAudio = null;
+  }
+  function newsCard(d, done) {
+    var lines = (d && d.headlines) ? d.headlines.slice(0, 6) : [];
+    if (!lines.length) { done(); return; }
+    newsWrap = document.createElement('div');
+    newsWrap.id = 'v34News';
+    newsWrap.setAttribute('style', 'position:fixed;left:0;top:0;right:0;bottom:0;background:#0a1230;color:#fff;z-index:99998;overflow:auto;padding:16px');
+    var h = document.createElement('h2');
+    h.setAttribute('style', 'margin:4px 0 14px;font-size:30px;color:#ffd27a;text-align:center');
+    h.textContent = 'Radio Vikash Samachar';
+    newsWrap.appendChild(h);
+    var ul = document.createElement('ul');
+    ul.setAttribute('style', 'margin:0;padding-left:22px');
+    for (var i = 0; i < lines.length; i++) {
+      var li = document.createElement('li');
+      li.setAttribute('style', 'font-size:24px;line-height:1.45;margin:0 0 12px');
+      li.textContent = String(lines[i]);
+      ul.appendChild(li);
+    }
+    newsWrap.appendChild(ul);
+    try { document.body.appendChild(newsWrap); } catch (e) { newsWrap = null; done(); return; }
+
+    var fin = false;
+    function end(ok) {
+      if (fin) return;
+      fin = true;
+      newsHide();
+      done();
+    }
+    try {
+      newsAudio = document.createElement('audio');
+      var src = String(d.audio || 'app/news.mp3');
+      if (src.indexOf('http') !== 0) src = NEWS_BASE + src.replace(/^\/+/, '');
+      newsAudio.src = src;
+      newsAudio.autoplay = true;
+      newsAudio.onended = function () { end(true); };
+      newsAudio.onerror = function () { end(false); };   /* news na chale to break skip, film chalti rahe */
+      var pr = newsAudio.play();
+      if (pr && pr.catch) pr.catch(function () { end(false); });
+    } catch (e) { end(false); return; }
+    setTimeout(function () { end(false); }, 300000);     /* 5 minute se lamba news card na rahe */
+  }
+  function newsBreak(done) {
+    if (!AUTO.on) { done(); return; }
+    var url = NEWS_URL + '?t=' + Date.now();
+    function handle(txt) {
+      var d = null;
+      try { d = JSON.parse(txt); } catch (e) { d = null; }
+      if (!d || !d.headlines || !d.headlines.length) { done(); return; }
+      newsCard(d, done);
+    }
+    try {
+      if (typeof fetch === 'function') {
+        fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(handle).catch(function () { done(); });
+        return;
+      }
+    } catch (e) { }
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, true);
+      x.onreadystatechange = function () { if (x.readyState === 4) { if (x.status === 200) handle(x.responseText); else done(); } };
+      x.send();
+    } catch (e) { done(); }
+  }
+  /* do filmon ke beech: samachar -> 5-10 vigyapan -> agli film */
+  function betweenFilms(done) {
+    newsBreak(function () {
+      if (!AUTO.on) { done(); return; }
+      adBreak(done);
+    });
+  }
+
+  function scheduleNext() {
+    if (!AUTO.on) return;
+    var a = autoNow();
+    if (AUTO.timer) clearTimeout(AUTO.timer);
+    AUTO.timer = setTimeout(function () {
+      if (!AUTO.on) return;
+      var b = autoNow();
+      AUTO.idx = b.i;
+      betweenFilms(function () {
+        if (!AUTO.on) return;
+        playFilm(FILMS[b.i]);
+        adScheduleStart();
+        scheduleNext();
+      });
+    }, Math.max(30, a.left * 60) * 1000);
+  }
   function autoPlay(fromTimer) {
     var a = autoNow();
     AUTO.idx = a.i;
     if (!fromTimer || !CUR || idxOf(CUR) !== a.i) playFilm(FILMS[a.i]);
-    if (AUTO.timer) clearTimeout(AUTO.timer);
-    AUTO.timer = setTimeout(function () { autoPlay(true); }, Math.max(30, a.left * 60) * 1000);
     adScheduleStart();
+    scheduleNext();
   }
   function autoStart() {
     AUTO.on = true; AUTO.mode = 'auto';
@@ -1483,7 +1580,7 @@ function kundli(y, mo, d, h, mi) {
     say('All Movies. ' + FILMS.length + ' movies.');
   }
 
-  window.__v34Cinema = { home: channelScreen, cat: catScreen, all: allScreen, films: FILMS, autoLine: autoLine, autoStart: autoStart, autoStop: autoStop, now: autoNow, find: findFilm };
+  window.__v34Cinema = { home: channelScreen, cat: catScreen, all: allScreen, films: FILMS, autoLine: autoLine, autoStart: autoStart, autoStop: autoStop, now: autoNow, find: findFilm, news: newsBreak, between: betweenFilms };
 
   /* app ke home list me "VT Mati Cinema" jodo */
   function addSection(list) {
