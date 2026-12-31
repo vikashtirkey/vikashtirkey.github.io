@@ -19,6 +19,11 @@ const UPI_URI = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${
 const SLUGS = ['mesh', 'vrishabh', 'mithun', 'kark', 'simha', 'kanya', 'tula', 'vrishchik', 'dhanu', 'makar', 'kumbh', 'meen'];
 
 const waLink = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const WA_ARIA = 'WhatsApp पर बात करें - 87970 30805';
+const CONTACT_MSG = 'नमस्ते, मुझे Kundli Vidya के बारे में पूछना है।';
+// Jo jagah par number dikhta hai, wahan number hi WhatsApp ka link hota hai (call nahi).
+// report.html par order wala message, trust.html (sampark) par general message.
+const waNumberLink = (msg = ORDER_MSG) => `<a href="${waLink(msg)}" aria-label="${WA_ARIA}" rel="noopener">${WA_DISPLAY}</a>`;
 const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹99 वाली विस्तृत रिपोर्ट चाहिए।';
 
 function upiBlock(prefix = '') {
@@ -329,7 +334,8 @@ const reportBody = `
     <li>24 घंटे के भीतर आपकी कुंडली की रिपोर्ट बनाकर WhatsApp पर PDF भेज दी जाती है।</li>
   </ol>
   <p class="small">रिपोर्ट तैयार होने में लगने वाला समय ऑर्डर के समय WhatsApp पर बता दिया जाता है। कार्ड या OTP की जानकारी यहाँ न माँगें और न भेजें — हम सिर्फ़ UPI लिंक भेजते हैं।</p>
-  <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर संदेश भेजें (${WA_DISPLAY})</a></p>
+  <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर संदेश भेजें</a></p>
+  <p class="small">या सीधे WhatsApp पर बात करें: ${waNumberLink()}</p>
 </section>
 
 <section class="card" aria-labelledby="refund-title">
@@ -459,7 +465,7 @@ const trustBody = `
 
 <section class="card" aria-labelledby="contact">
   <h2 id="contact">संपर्क</h2>
-  <p>WhatsApp: <a href="${waLink('नमस्ते, मुझे Kundli Vidya के बारे में पूछना है।')}" rel="noopener">${WA_DISPLAY}</a></p>
+  <p>WhatsApp: ${waNumberLink(CONTACT_MSG)}</p>
   <p class="small">संपर्क सिर्फ़ WhatsApp पर है। कार्ड नंबर, CVV, OTP या पासवर्ड कभी न माँगे जाएँगे — कोई ऐसा माँगे तो वह हम नहीं हैं।</p>
 </section>
 `;
