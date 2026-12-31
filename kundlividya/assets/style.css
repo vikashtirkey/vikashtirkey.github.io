@@ -569,3 +569,10 @@ ul.crosslist li::before { content: "✕"; color: #b23a10; }
 }
 .upi-steps { margin: 0 0 10px; }
 @media print { .upi-qr img { width: 140px; height: 140px; } }
+
+/* ---------- site identity line + form embed ---------- */
+.site-id { margin: 10px 0 6px; font-size: 0.9rem; color: var(--muted); }
+.site-id strong { color: var(--ink); }
+.form-embed { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.form-embed iframe { display: block; width: 100%; border: 0; height: 980px; }
+@media (max-width: 480px) { .form-embed iframe { height: 1100px; } }
