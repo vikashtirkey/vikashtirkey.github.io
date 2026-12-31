@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v9 - 31 Dec 2026, 15:00 IST (Radio Vikash FM entry) - 12 jyotishi + 15 prarthna + kundli + live + call (duplicate section fix)
+   ui.js v10 - 31 Dec 2026, 15:55 IST (Radio Vikash FM + Kundli Vidya entry) - 12 jyotishi + 15 prarthna + kundli + live + call (duplicate section fix)
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -1620,6 +1620,8 @@ function kundli(y, mo, d, h, mi) {
   var LIVE_ITEM = { name: 'VT Mati Cinema - Live TV', id: 'v34live', kind: 'v34live' };
   /* Radio Vikash FM - wahi live stream, alag naam se list me sabse upar. */
   var FM_ITEM = { name: 'Radio Vikash FM', kind: 'audio', url: 'https://usa6.fastcast4u.com/proxy/vikashradio/stream', backupUrl: 'http://usa6.fastcast4u.com:3366/stream', mime: '', share: 'https://vikashtirkey.github.io/radio/' };
+  /* Kundli Vidya - app ke andar se kundli site (wrapper page me back button ke saath). */
+  var KV_ITEM = { name: 'Kundli Vidya - kundli aur rashifal', kind: 'kundliv', url: 'https://vikashtirkey.github.io/kundli/' };
   function insertIntoRadio(list) {
     if (!Array.isArray(list)) return list;
     for (var i = 0; i < list.length; i++) {
@@ -1636,6 +1638,9 @@ function kundli(y, mo, d, h, mi) {
       var hasFM = false;
       for (var k = 0; k < g.items.length; k++) if (g.items[k] && g.items[k].name === 'Radio Vikash FM') hasFM = true;
       if (!hasFM) g.items.unshift(FM_ITEM);
+      var hasKV = false;
+      for (var q = 0; q < g.items.length; q++) if (g.items[q] && String(g.items[q].name).indexOf('Kundli Vidya') === 0) hasKV = true;
+      if (!hasKV) g.items.unshift(KV_ITEM);
       window.__v34Radio = s;
       return list;
     }
@@ -1649,6 +1654,7 @@ function kundli(y, mo, d, h, mi) {
       if (!el) return;
       var t = String(el.textContent || '').replace(/\s+/g, ' ').trim();
       if (t.indexOf('VT Mati Cinema') === 0) { ev.preventDefault(); ev.stopPropagation(); if (!CH.started) channelStart(); else channelScreen(); return; }
+      if (t.indexOf('Kundli Vidya') === 0) { ev.preventDefault(); ev.stopPropagation(); location.href = 'https://vikashtirkey.github.io/kundli/'; return; }
       for (var i = 0; i < FILMS.length; i++) {
         if (t.indexOf(line(FILMS[i])) === 0) { ev.preventDefault(); ev.stopPropagation(); playFilm(FILMS[i]); return; }
       }
