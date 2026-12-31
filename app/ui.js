@@ -1,5 +1,5 @@
 /* ============================================================
-   ui.js v7 - 29 Dec 2026, 20:00 IST - 12 jyotishi + 15 prarthna + kundli + live + call (duplicate section fix)
+   ui.js v9 - 31 Dec 2026, 15:00 IST (Radio Vikash FM entry) - 12 jyotishi + 15 prarthna + kundli + live + call (duplicate section fix)
    ------------------------------------------------------------
    Ye file app ke built-in UI ko BADALTI nahi, sirf JODTI hai:
    - do naye section: "chaar jyotishi" aur "prarthna aur mantr"
@@ -1618,6 +1618,8 @@ function kundli(y, mo, d, h, mi) {
   /* entry seedha "Radio" section ke andar jaati hai - station list me sabse upar.
      Home ki list me koi naya section nahi jodta. */
   var LIVE_ITEM = { name: 'VT Mati Cinema - Live TV', id: 'v34live', kind: 'v34live' };
+  /* Radio Vikash FM - wahi live stream, alag naam se list me sabse upar. */
+  var FM_ITEM = { name: 'Radio Vikash FM', kind: 'audio', url: 'https://usa6.fastcast4u.com/proxy/vikashradio/stream', backupUrl: 'http://usa6.fastcast4u.com:3366/stream', mime: '', share: 'https://vikashtirkey.github.io/radio/' };
   function insertIntoRadio(list) {
     if (!Array.isArray(list)) return list;
     for (var i = 0; i < list.length; i++) {
@@ -1631,6 +1633,9 @@ function kundli(y, mo, d, h, mi) {
       var has = false;
       for (var j = 0; j < g.items.length; j++) if (g.items[j] && g.items[j].id === 'v34live') has = true;
       if (!has) g.items.unshift(LIVE_ITEM);
+      var hasFM = false;
+      for (var k = 0; k < g.items.length; k++) if (g.items[k] && g.items[k].name === 'Radio Vikash FM') hasFM = true;
+      if (!hasFM) g.items.unshift(FM_ITEM);
       window.__v34Radio = s;
       return list;
     }
