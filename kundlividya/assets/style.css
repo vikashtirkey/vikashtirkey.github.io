@@ -576,3 +576,16 @@ ul.crosslist li::before { content: "✕"; color: #b23a10; }
 .form-embed { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
 .form-embed iframe { display: block; width: 100%; border: 0; height: 980px; }
 @media (max-width: 480px) { .form-embed iframe { height: 1100px; } }
+
+/* Guarantee badge - home page (Vikash ki guarantee) */
+.guarantee-badge {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: var(--hl);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.guarantee-badge strong { display: block; margin-bottom: 4px; }
