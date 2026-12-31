@@ -15,7 +15,7 @@ const PROMISE = 'कुंडली असली गणित से बनत�
 const UPI_ID = 'tirkeyvikas687@okaxis';
 const UPI_NAME = 'Vikash Tirkey';
 const PRICE = 199;            // kundli report ka daam (gateway wali price se match)
-const CONSULT_PRICE = 50;     // jyotish paramarsh ka daam
+const CONSULT_PRICE = 51;     // jyotish paramarsh ka daam
 const UPI_AMOUNT = PRICE;
 const UPI_URI = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${UPI_AMOUNT}&cu=INR`;
 const RADIO_URL = 'https://vikashtirkey.github.io/radio/';
@@ -31,11 +31,11 @@ const CONTACT_MSG = 'नमस्ते, मुझे Kundli Vidya के बा
 // report.html par order wala message, trust.html (sampark) par general message.
 const waNumberLink = (msg = ORDER_MSG) => `<a href="${waLink(msg)}" aria-label="${WA_ARIA}" rel="noopener">${WA_DISPLAY}</a>`;
 const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹199 वाली विस्तृत रिपोर्ट चाहिए।';
-const CONSULT_MSG = 'नमस्ते, मुझे Kundli Vidya के ज्योतिष परामर्श (₹50) के बारे में पूछना है।';
+const CONSULT_MSG = 'नमस्ते, मुझे Kundli Vidya के ज्योतिष परामर्श (₹51) के बारे में पूछना है।';
 // Do service alag hain - ye teen lines site par ek hi jagah se aati hain
 const REPORT_LINE = 'पूरी कुंडली रिपोर्ट PDF — 5-10 मिनट में ईमेल और WhatsApp पर';
-const CONSULT_LINE = 'एक सवाल का जवाब — WhatsApp चैट में लिखकर, कुंडली देखकर, समय के साथ। पूरी रिपोर्ट नहीं।';
-const BOTH_LINE = 'दोनों अलग हैं — सवाल का जवाब ₹50, पूरी रिपोर्ट ₹199। सवाल वाला ग्राहक बाद में रिपोर्ट भी ले सकता है, वह ₹199 अलग।';
+const CONSULT_LINE = 'तीन सवालों के जवाब — WhatsApp चैट में लिखकर, कुंडली देखकर, समय के साथ। पूरी रिपोर्ट नहीं।';
+const BOTH_LINE = 'दोनों अलग हैं — तीन सवालों के जवाब ₹51, पूरी रिपोर्ट ₹199। सवाल वाला ग्राहक बाद में रिपोर्ट भी ले सकता है, वह ₹199 अलग।';
 // Business details - Terms aur Refund page par
 const BIZ_NAME = 'Vikash Tirkey';
 const BIZ_EMAIL = 'tirkeyvikas687@gmail.com';
@@ -214,7 +214,7 @@ const homeBody = `
 </section>
 
 <section class="card" aria-labelledby="consult-title">
-  <h2 id="consult-title">एक सवाल का जवाब — ₹${CONSULT_PRICE}</h2>
+  <h2 id="consult-title">तीन सवालों के जवाब — ₹${CONSULT_PRICE}</h2>
   <p><strong>${CONSULT_LINE}</strong></p>
   <p>WhatsApp पर संदेश भेज दें — समय WhatsApp पर तय होता है।</p>
   <p><a class="btn secondary" href="${waLink(CONSULT_MSG)}" rel="noopener">सवाल पूछें (₹${CONSULT_PRICE})</a></p>
@@ -570,7 +570,7 @@ const formBody = `
     <li><strong>जन्म स्थान</strong> (शहर/गाँव, ज़िला, राज्य) — ज़रूरी</li>
     <li><strong>मोबाइल नंबर</strong> (WhatsApp) — ज़रूरी</li>
     <li><strong>ईमेल</strong> — ज़रूरी, रिपोर्ट यहीं भेजी जाएगी</li>
-    <li><strong>आपको क्या चाहिए?</strong> — पूरी रिपोर्ट (₹199) या सिर्फ़ एक सवाल का जवाब (₹50)</li>
+    <li><strong>आपको क्या चाहिए?</strong> — पूरी रिपोर्ट (₹199) या सिर्फ़ तीन सवालों के जवाब (₹51)</li>
     <li><strong>आप क्या जानना चाहते हैं?</strong> — वैकल्पिक</li>
   </ul>
   <p>जन्म विवरण इसलिए चाहिए कि रिपोर्ट उसी से बनती है — 5-10 मिनट में PDF बनकर आपके ईमेल और WhatsApp पर पहुँच जाती है। हर entry के साथ तारीख और समय अपने आप जुड़ जाता है।</p>
@@ -579,7 +579,7 @@ const formBody = `
 <section class="card" aria-labelledby="which-title">
   <h2 id="which-title">रिपोर्ट या सवाल — क्या चुनें</h2>
   <p><strong>₹199 — ${REPORT_LINE}</strong></p>
-  <p><strong>₹50 — ${CONSULT_LINE}</strong></p>
+  <p><strong>₹51 — ${CONSULT_LINE}</strong></p>
   <p class="small"><strong>${BOTH_LINE}</strong></p>
 </section>
 
@@ -627,7 +627,7 @@ const termsBody = `
   <h2 id="price">दाम</h2>
   <ul class="plain-list">
     <li><strong>पूरी कुंडली रिपोर्ट — ₹${PRICE}</strong> — ${REPORT_LINE}</li>
-    <li><strong>एक सवाल का जवाब — ₹${CONSULT_PRICE}</strong> — ${CONSULT_LINE}</li>
+    <li><strong>तीन सवालों के जवाब — ₹${CONSULT_PRICE}</strong> — ${CONSULT_LINE}</li>
   </ul>
   <p class="small"><strong>${BOTH_LINE}</strong></p>
   <p>कोई छिपा शुल्क नहीं। वेबसाइट पर जो दाम लिखा है, वही देना होता है। दाम बदले तो वेबसाइट पर पहले दिखेगा, पुराने ऑर्डर पर लागू नहीं होगा।</p>
@@ -768,7 +768,7 @@ const pages = [
   {
     file: 'terms.html', active: '',
     title: 'नियम और शर्तें | कुंडली विद्या',
-    desc: 'कुंडली विद्या की सेवा, दाम (रिपोर्ट ₹199, परामर्श ₹50), डिलीवरी 7 दिन में, सही जन्म विवरण की ज़िम्मेदारी और ज्योतिष की सीमाएँ।',
+    desc: 'कुंडली विद्या की सेवा, दाम (रिपोर्ट ₹199, परामर्श ₹51), डिलीवरी 7 दिन में, सही जन्म विवरण की ज़िम्मेदारी और ज्योतिष की सीमाएँ।',
     body: termsBody,
   },
   {
