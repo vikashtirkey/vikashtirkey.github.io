@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Radio Vikash FM — 24 ghante live</title>
+<meta name="description" content="Radio Vikash FM — 24 ghante Hindi gaane, kahaniyan aur prachar. Seedha browser me suno, koi app nahi chahiye.">
+<style>
+  :root { --gold:#f0c45c; --bg:#0b1020; --panel:#151c33; --text:#f4f6fb; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:24px 18px 40px; text-align:center; }
+  h1 { font-size:30px; margin:8px 0 6px; letter-spacing:.3px; }
+  .tag { color:#b9c2d8; font-size:17px; margin:0 0 22px; line-height:1.5; }
+  .live { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:700;
+    color:#ff8a8a; background:#2a1113; border:1px solid #582025; border-radius:999px; padding:6px 14px; margin-bottom:22px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#ff4d4d; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+  button { font:inherit; cursor:pointer; }
+  #play { display:block; width:100%; min-height:88px; font-size:26px; font-weight:800; border-radius:20px;
+    border:2px solid var(--gold); background:linear-gradient(180deg,#f6d07a,#e0ab35); color:#1a1300;
+    margin:0 0 14px; }
+  #play:active { transform:scale(.99); }
+  #play.on { background:linear-gradient(180deg,#2a3350,#1b2340); color:var(--text); border-color:#3a466b; }
+  .small { min-height:60px; font-size:17px; font-weight:700; border-radius:16px; border:2px solid #2f3a5c;
+    background:var(--panel); color:var(--text); }
+  #status { min-height:28px; font-size:17px; color:var(--gold); margin:6px 0 18px; }
+  .vol { display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid #232c48;
+    border-radius:16px; padding:14px 16px; margin-bottom:18px; }
+  .vol label { font-size:16px; color:#b9c2d8; white-space:nowrap; }
+  input[type=range] { flex:1; accent-color:var(--gold); height:34px; }
+  .card { background:var(--panel); border:1px solid #232c48; border-radius:16px; padding:16px; text-align:left;
+    font-size:16px; line-height:1.6; color:#cfd6e8; margin-bottom:16px; }
+  .card b { color:#fff; }
+  a.link { color:var(--gold); }
+  footer { color:#8b95ad; font-size:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Radio Vikash FM</h1>
+  <p class="tag">24 ghante Hindi gaane, kahaniyan aur prachar.<br>Seedha yahin suno — koi app nahi chahiye.</p>
+  <p class="live"><span class="dot" aria-hidden="true"></span> LIVE</p>
+
+  <button id="play" type="button" aria-pressed="false">▶ Sunna shuru karo</button>
+  <p id="status" role="status" aria-live="polite">Taiyar hai. Button dabao.</p>
+
+  <div class="vol">
+    <label for="vol">Awaaz</label>
+    <input id="vol" type="range" min="0" max="100" value="100" aria-label="Awaaz ka level">
+  </div>
+
+
+
+  <button id="sh" type="button" aria-label="Share download link" style="display:block;width:100%;min-height:64px;font-size:19px;font-weight:800;border-radius:16px;border:2px solid #2f3a5c;background:#151c33;color:#f4f6fb;margin:0 0 14px">Share</button>
+
+  <div class="card">
+    <b>Sunne ka doosra tarika:</b> agar yahan awaaz na aaye to
+    <a class="link" href="http://usa6.fastcast4u.com:3366/stream">seedha stream link</a> kholo (phone ke music player me khul jayega).
+    <br><br>
+    <b>App chahiye?</b> <a class="link" href="https://vikashtirkey.github.io/app/">Radio Vikash app download karo</a> —
+    usme 700+ channel, filmein, kahaniyan aur bhakti bhi hai.
+  </div>
+
+  <footer>
+    Radio Vikash FM · live stream 96 kbps · <span id="conn">—</span>
+  </footer>
+
+  <audio id="a" preload="none"
+         src="https://usa6.fastcast4u.com/proxy/vikashradio/stream"></audio>
+</main>
+<script>
+(function () {
+  var a = document.getElementById('a');
+  var btn = document.getElementById('play');
+  var st = document.getElementById('status');
+  var vol = document.getElementById('vol');
+  var conn = document.getElementById('conn');
+  var playing = false;
+
+  function say(t) { st.textContent = t; }
+  function setConn() {
+    conn.textContent = navigator.onLine ? 'online' : 'offline';
+  }
+  setConn();
+  window.addEventListener('online', setConn);
+  window.addEventListener('offline', setConn);
+
+  a.volume = 1;
+
+  function play() {
+    say('Jod rahe hain…');
+    a.load();
+    var p = a.play();
+    if (p && p.catch) {
+      p.then(function () {
+        playing = true;
+        btn.textContent = '⏸ Band karo';
+        btn.classList.add('on');
+        btn.setAttribute('aria-pressed', 'true');
+        say('Chal raha hai — Radio Vikash FM live.');
+      }).catch(function (e) {
+        playing = false;
+        say('Nahi chala (' + (e && e.name ? e.name : 'error') + '). Neeche seedha stream link kholo.');
+      });
+    }
+  }
+
+  function stop() {
+    a.pause();
+    try { a.src = a.src; } catch (e) {}
+    playing = false;
+    btn.textContent = '▶ Sunna shuru karo';
+    btn.classList.remove('on');
+    btn.setAttribute('aria-pressed', 'false');
+    say('Band hai.');
+  }
+
+  btn.addEventListener('click', function () { playing ? stop() : play(); });
+
+  a.addEventListener('playing', function () {
+    playing = true;
+    btn.textContent = '⏸ Band karo';
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed', 'true');
+    say('Chal raha hai — Radio Vikash FM live.');
+  });
+  a.addEventListener('waiting', function () { say('Buffer ho raha hai…'); });
+  a.addEventListener('error', function () {
+    playing = false;
+    btn.textContent = '▶ Sunna shuru karo';
+    btn.classList.remove('on');
+    btn.setAttribute('aria-pressed', 'false');
+    say('Stream se connection nahi bana. Neeche seedha stream link kholo.');
+  });
+  a.addEventListener('stalled', function () { say('Ruk gaya — dobara jod rahe hain…'); });
+
+  vol.addEventListener('input', function () {
+    a.volume = Math.max(0, Math.min(1, vol.value / 100));
+  });
+
+})();
+</script>
+<script>
+(function(){var b=document.getElementById("sh");if(!b)return;var TXT="Radio Vikash FM install karo aur suno - https://vikashtirkey.github.io/app/latest.apk";var LNK="https://vikashtirkey.github.io/app/latest.apk";b.addEventListener("click",function(){if(navigator.share){navigator.share({title:"Radio Vikash FM",text:TXT,url:LNK}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(TXT).then(function(){var s=document.getElementById("status");if(s)s.textContent="Link copy ho gaya.";}).catch(function(){});}else{var s=document.getElementById("status");if(s)s.textContent=TXT;}});})();
+</script>
+</body>
+</html>
