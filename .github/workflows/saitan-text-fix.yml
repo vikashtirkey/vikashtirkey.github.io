@@ -16,29 +16,48 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Write corrected chapters from the corpus
+      - name: Write corrected chapters from _fix/saitan-fix.zip
         run: |
           git config user.name "kahani-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 - <<'PY'
-          import json, os
-          corpus = '_corpus/kahani-corpus-saitan-ka-raja.json'
-          data = json.load(open(corpus, encoding='utf-8'))
+          import json, os, zipfile
+          zpath = '_fix/saitan-fix.zip'
           outdir = os.path.join('kahani', 'saitan-ka-raja')
           os.makedirs(outdir, exist_ok=True)
-          wrote = 0
-          for ep in data['episodes']:
-              n = int(ep['number'])
-              if not 1 <= n <= 469:
+          z = zipfile.ZipFile(zpath)
+          texts = {}
+          for name in z.namelist():
+              base = os.path.basename(name)
+              if not base.endswith('.txt'):
                   continue
-              text = ep['text'].strip()
-              path = os.path.join(outdir, f'{n:03d}.txt')
-              with open(path, 'w', encoding='utf-8') as fh:
+              stem = base[:-4]
+              if not stem.isdigit():
+                  continue
+              n = int(stem)
+              if not (1 <= n <= 469):
+                  continue
+              text = z.read(name).decode('utf-8-sig').strip()
+              if not text:
+                  continue
+              texts[n] = text
+              with open(os.path.join(outdir, '%03d.txt' % n), 'w', encoding='utf-8') as fh:
                   fh.write(text + '\n')
-              wrote += 1
-          print(f'wrote {wrote} chapter files from the corpus')
+          print('wrote %d chapter files' % len(texts))
+          cpath = os.path.join('_corpus', 'kahani-corpus-saitan-ka-raja.json')
+          data = json.load(open(cpath, encoding='utf-8'))
+          changed = 0
+          for ep in data.get('episodes', []):
+              n = int(ep.get('number', 0))
+              if n in texts and ep.get('text') != texts[n]:
+                  ep['text'] = texts[n]
+                  changed += 1
+          with open(cpath, 'w', encoding='utf-8') as fh:
+              json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+          print('updated %d corpus episodes' % changed)
+          print('check 011 words', len(texts.get(11, '').split()), '147 words', len(texts.get(147, '').split()))
           PY
-          git add kahani/saitan-ka-raja
+          git add kahani/saitan-ka-raja _corpus/kahani-corpus-saitan-ka-raja.json
           if git diff --cached --quiet; then
             echo "no changes"
           else
