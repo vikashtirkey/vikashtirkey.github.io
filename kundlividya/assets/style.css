@@ -610,3 +610,26 @@ ul.crosslist li::before { content: "✕"; color: #b23a10; }
   line-height: 1.55;
 }
 .guarantee-badge strong { display: block; margin-bottom: 4px; }
+
+
+/* ---------- pay page (UPI QR) ---------- */
+.pay-card { text-align: center; }
+.pay-amount { font-size: 1.7rem; font-weight: 800; color: var(--brand); margin: 0 0 10px; }
+.pay-card .qr {
+  width: 260px;
+  height: auto;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  display: block;
+  margin: 0 auto 12px;
+}
+.pay-card .upi-tap { margin: 10px 0 8px; }
+.steps-list { padding-left: 22px; margin: 8px 0 14px; }
+.steps-list li { margin: 10px 0; font-size: 1.02rem; line-height: 1.6; }
+@media (max-width: 430px) {
+  .pay-card .qr { width: 240px; }
+  .pay-amount { font-size: 1.5rem; }
+}
