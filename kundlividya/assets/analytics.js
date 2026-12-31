@@ -50,6 +50,13 @@ if (COUNTER.enabled) {
   else window.addEventListener('load', countPageView, { once: true });
 }
 
+// WhatsApp order button - kisi bhi page par (report.html, kundli.html, home).
+// Analytics.js har page par load hota hai, isliye yeh listener sab jagah chalta hai.
+document.addEventListener('click', (ev) => {
+  const link = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"]') : null;
+  if (link) counterHit('kundlividya-whatsapp-click');
+}, { passive: true });
+
 /* ---------------- optional page analytics ---------------- */
 
 const CONFIG = {

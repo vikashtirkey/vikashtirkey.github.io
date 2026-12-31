@@ -193,9 +193,5 @@ form.addEventListener('submit', (ev) => {
 const printBtn = document.getElementById('print-btn');
 if (printBtn) printBtn.addEventListener('click', () => window.print());
 
-document.addEventListener('click', (ev) => {
-  const a = ev.target.closest('a[href*="wa.me"]');
-  if (a) track('whatsapp_click', { page: location.pathname });
-});
 
 boot();
