@@ -32,6 +32,10 @@ const CONTACT_MSG = 'नमस्ते, मुझे Kundli Vidya के बा
 const waNumberLink = (msg = ORDER_MSG) => `<a href="${waLink(msg)}" aria-label="${WA_ARIA}" rel="noopener">${WA_DISPLAY}</a>`;
 const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹199 वाली विस्तृत रिपोर्ट चाहिए।';
 const CONSULT_MSG = 'नमस्ते, मुझे Kundli Vidya के ज्योतिष परामर्श (₹50) के बारे में पूछना है।';
+// Do service alag hain - ye teen lines site par ek hi jagah se aati hain
+const REPORT_LINE = 'पूरी कुंडली रिपोर्ट PDF — 5-10 मिनट में ईमेल और WhatsApp पर';
+const CONSULT_LINE = 'एक सवाल का जवाब — WhatsApp चैट में लिखकर, कुंडली देखकर, समय के साथ। पूरी रिपोर्ट नहीं।';
+const BOTH_LINE = 'दोनों अलग हैं — सवाल का जवाब ₹50, पूरी रिपोर्ट ₹199। सवाल वाला ग्राहक बाद में रिपोर्ट भी ले सकता है, वह ₹199 अलग।';
 // Business details - Terms aur Refund page par
 const BIZ_NAME = 'Vikash Tirkey';
 const BIZ_EMAIL = 'tirkeyvikas687@gmail.com';
@@ -210,10 +214,12 @@ const homeBody = `
 </section>
 
 <section class="card" aria-labelledby="consult-title">
-  <h2 id="consult-title">ज्योतिष परामर्श — ₹${CONSULT_PRICE}</h2>
-  <p>अपनी कुंडली के बारे में सीधे बात करनी हो तो WhatsApp पर संदेश भेज दें। परामर्श शुल्क ₹${CONSULT_PRICE} है — समय WhatsApp पर तय होता है।</p>
-  <p><a class="btn secondary" href="${waLink(CONSULT_MSG)}" rel="noopener">परामर्श के लिए लिखें</a></p>
+  <h2 id="consult-title">एक सवाल का जवाब — ₹${CONSULT_PRICE}</h2>
+  <p><strong>${CONSULT_LINE}</strong></p>
+  <p>WhatsApp पर संदेश भेज दें — समय WhatsApp पर तय होता है।</p>
+  <p><a class="btn secondary" href="${waLink(CONSULT_MSG)}" rel="noopener">सवाल पूछें (₹${CONSULT_PRICE})</a></p>
   <p class="small">₹${CONSULT_PRICE} UPI से: ${UPI_ID} (रकम खुद डालें — QR रिपोर्ट की रकम का है)।</p>
+  <p class="small"><strong>${BOTH_LINE}</strong></p>
 </section>
 
 <section class="card" aria-labelledby="lead-title">
@@ -316,9 +322,11 @@ const reportBody = `
 
 <div class="card price-card">
   <p class="price">₹199 <small>एक रिपोर्ट</small></p>
+  <p><strong>${REPORT_LINE}</strong></p>
   <p class="small">PDF, हिंदी में, मोबाइल पर पढ़ने लायक</p>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर ऑर्डर करें</a></p>
   <p class="small">कार्ड या नेटबैंकिंग (Razorpay) बाद में जुड़ेगा। अभी भुगतान UPI से होता है।</p>
+  <p class="small"><strong>${BOTH_LINE}</strong></p>
 </div>
 
 <section class="card" aria-labelledby="pay-title">
@@ -544,10 +552,10 @@ ${renderKundli(sampleKundli)}
 
 const formBody = `
 <h1>संपर्क फ़ॉर्म</h1>
-<p class="lead">अपना नाम और मोबाइल नंबर छोड़ दें। विकाश खुद आपसे बात करेंगे। कोई लॉगिन नहीं, कोई पैसा नहीं।</p>
+<p class="lead">नाम, जन्म तारीख, जन्म समय, जन्म स्थान, मोबाइल और ईमेल भरें — रिपोर्ट इन्हीं से बनती है और 5-10 मिनट में आपके ईमेल और WhatsApp पर पहुँचती है। कोई लॉगिन नहीं।</p>
 
 <div class="callout">
-  <p><strong>आपका नंबर सिर्फ़ बात करने के लिए है।</strong> किसी और को नहीं दिया जाएगा, किसी लिस्ट में नहीं बेचा जाएगा। नंबर के बिना भी आप सीधे WhatsApp पर लिख सकते हैं।</p>
+  <p><strong>जन्म का सही समय न हो तो 12:00 बजे डालें</strong> — कुंडली उसी से बनेगी। राशि और नक्षत्र अक्सर सही आते हैं; लग्न और भाव समय पर टिके हैं, इसलिए सही समय हो तो बेहतर।</p>
 </div>
 
 <p><a class="btn" href="${FORM_URL}" rel="noopener">फ़ॉर्म नए पेज में खोलें</a></p>
@@ -557,10 +565,22 @@ const formBody = `
   <h2 id="what-title">फ़ॉर्म में क्या पूछा जाएगा</h2>
   <ul class="plain-list">
     <li><strong>आपका नाम</strong> — ज़रूरी</li>
-    <li><strong>मोबाइल नंबर</strong> — ज़रूरी</li>
-    <li><strong>क्या पूछना है?</strong> — वैकल्पिक, अगर कुछ लिखना हो</li>
+    <li><strong>जन्म तारीख</strong> (DD/MM/YYYY) — ज़रूरी</li>
+    <li><strong>जन्म समय</strong> (HH:MM, 24 घंटे) — ज़रूरी। <em>जन्म का सही समय न हो तो 12:00 बजे डालें — कुंडली उसी से बनेगी।</em></li>
+    <li><strong>जन्म स्थान</strong> (शहर/गाँव, ज़िला, राज्य) — ज़रूरी</li>
+    <li><strong>मोबाइल नंबर</strong> (WhatsApp) — ज़रूरी</li>
+    <li><strong>ईमेल</strong> — ज़रूरी, रिपोर्ट यहीं भेजी जाएगी</li>
+    <li><strong>आपको क्या चाहिए?</strong> — पूरी रिपोर्ट (₹199) या सिर्फ़ एक सवाल का जवाब (₹50)</li>
+    <li><strong>आप क्या जानना चाहते हैं?</strong> — वैकल्पिक</li>
   </ul>
-  <p>बस तीन चीज़ें। भरने में एक मिनट लगेगा। हर entry के साथ तारीख और समय अपने आप जुड़ जाता है।</p>
+  <p>जन्म विवरण इसलिए चाहिए कि रिपोर्ट उसी से बनती है — 5-10 मिनट में PDF बनकर आपके ईमेल और WhatsApp पर पहुँच जाती है। हर entry के साथ तारीख और समय अपने आप जुड़ जाता है।</p>
+</section>
+
+<section class="card" aria-labelledby="which-title">
+  <h2 id="which-title">रिपोर्ट या सवाल — क्या चुनें</h2>
+  <p><strong>₹199 — ${REPORT_LINE}</strong></p>
+  <p><strong>₹50 — ${CONSULT_LINE}</strong></p>
+  <p class="small"><strong>${BOTH_LINE}</strong></p>
 </section>
 
 <section class="card" aria-labelledby="wa-title">
@@ -606,9 +626,10 @@ const termsBody = `
 <section class="card" aria-labelledby="price">
   <h2 id="price">दाम</h2>
   <ul class="plain-list">
-    <li><strong>कुंडली रिपोर्ट — ₹${PRICE}</strong> (एक रिपोर्ट का)</li>
-    <li><strong>ज्योतिष परामर्श — ₹${CONSULT_PRICE}</strong></li>
+    <li><strong>पूरी कुंडली रिपोर्ट — ₹${PRICE}</strong> — ${REPORT_LINE}</li>
+    <li><strong>एक सवाल का जवाब — ₹${CONSULT_PRICE}</strong> — ${CONSULT_LINE}</li>
   </ul>
+  <p class="small"><strong>${BOTH_LINE}</strong></p>
   <p>कोई छिपा शुल्क नहीं। वेबसाइट पर जो दाम लिखा है, वही देना होता है। दाम बदले तो वेबसाइट पर पहले दिखेगा, पुराने ऑर्डर पर लागू नहीं होगा।</p>
 </section>
 
