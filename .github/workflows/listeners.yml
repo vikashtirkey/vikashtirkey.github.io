@@ -1,0 +1,50 @@
+name: Listener headline
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: listener-headline
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update first headline with live stats
+        run: |
+          python3 - <<'PY'
+          import json, sys, urllib.request
+          url = "http://usa6.fastcast4u.com:3366/stats?sid=1&json=1"
+          try:
+              with urllib.request.urlopen(url, timeout=15) as r:
+                  s = json.loads(r.read().decode("utf-8", "replace"))
+          except Exception as e:
+              print("stats fetch failed:", e)
+              sys.exit(0)
+          line = "Listeners right now: %s | Peak today: %s | Max: %s" % (
+              s.get("currentlisteners"), s.get("peaklisteners"), s.get("maxlisteners"))
+          p = "app/news.json"
+          d = json.load(open(p, encoding="utf-8"))
+          h = d.get("headlines") or []
+          if h and h[0] == line:
+              print("unchanged")
+              sys.exit(0)
+          d["headlines"] = [line] + [x for x in h if not str(x).startswith("Listeners right now:")]
+          with open(p, "w", encoding="utf-8") as f:
+              json.dump(d, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("updated:", line)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "listener-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/news.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "listener headline update"
+            git push
+          fi
