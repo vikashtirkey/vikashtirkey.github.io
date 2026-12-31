@@ -1640,7 +1640,7 @@ function kundli(y, mo, d, h, mi) {
       if (!hasFM) g.items.unshift(FM_ITEM);
       var hasKV = false;
       for (var q = 0; q < g.items.length; q++) if (g.items[q] && String(g.items[q].name).indexOf('Kundli Vidya') === 0) hasKV = true;
-      if (!hasKV) g.items.unshift(KV_ITEM);
+      if (!hasKV) g.items.splice(Math.min(2, g.items.length), 0, KV_ITEM);
       window.__v34Radio = s;
       return list;
     }
