@@ -1,15 +1,56 @@
-// analytics.js - halka, cookie-free visitor counter.
+// analytics.js - visitor counter + optional page analytics.
 //
-// Kuch bhi bhejne se pehle CONFIG bharna zaroori hai. Jab tak CONFIG.site khali
-// hai, yeh file kuch nahi bhejti - site par koi request nahi jaati.
+// 1) COUNTER (hamesha chalu): Abacus ka free counter. Koi account nahi, koi key
+//    nahi, koi cookie nahi. Sirf ek GET request jati hai jismein sirf counter ka
+//    naam hota hai — na IP bhejte hain, na koi ID, na page ka URL.
+//    Test: GET https://abacus.jasoncameron.dev/get/vikashtirkey/kundlividya-visits
+//    Badhana: GET .../hit/vikashtirkey/kundlividya-visits
 //
-// Cloudflare Web Analytics (muft, cookie nahi, login/popup nahi):
-//   1. dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site
-//   2. hostname: vikashtirkey.github.io
-//   3. jo "token" mile use neeche CONFIG.site me daalein
-//   4. node tools/build.mjs chala kar site phir banayein
-//
-// Plausible / GoatCounter bhi isi tarah lag sakte hain (neeche dekhein).
+// 2) PAGE ANALYTICS (optional): Cloudflare Web Analytics / Plausible / GoatCounter.
+//    Jab tak CONFIG.site khali hai, yeh kuch nahi bhejta.
+
+/* ---------------- counter ---------------- */
+
+const COUNTER = {
+  enabled: true,
+  base: 'https://abacus.jasoncameron.dev',
+  namespace: 'vikashtirkey',
+  siteKey: 'kundlividya-visits',
+  // page → apna counter, taaki pata chale kaunse page par log aate hain
+  pageKeys: [
+    ['/kundli.html', 'kundlividya-kundli'],
+    ['/report.html', 'kundlividya-report'],
+    ['/rashifal.html', 'kundlividya-rashifal'],
+  ],
+};
+
+function counterHit(key) {
+  if (!COUNTER.enabled || !key) return;
+  // Do Not Track ka aadar karein
+  if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1') return;
+  const url = `${COUNTER.base}/hit/${COUNTER.namespace}/${encodeURIComponent(key)}`;
+  try {
+    // fire-and-forget: kabhi await nahi, kabhi error nahi dikhata
+    fetch(url, { mode: 'cors', cache: 'no-store', keepalive: true, referrerPolicy: 'no-referrer' })
+      .catch(() => {});
+  } catch (e) { /* counter kabhi site na tode */ }
+}
+
+function countPageView() {
+  counterHit(COUNTER.siteKey);
+  const path = location.pathname;
+  for (const [suffix, key] of COUNTER.pageKeys) {
+    if (path.endsWith(suffix)) { counterHit(key); break; }
+  }
+}
+
+if (COUNTER.enabled) {
+  // Page load poora hone ke baad bhejein, taaki speed par koi asar na pade.
+  if (document.readyState === 'complete') countPageView();
+  else window.addEventListener('load', countPageView, { once: true });
+}
+
+/* ---------------- optional page analytics ---------------- */
 
 const CONFIG = {
   provider: 'cloudflare', // 'cloudflare' | 'plausible' | 'goatcounter' | ''
@@ -40,16 +81,18 @@ function loadGoatcounter(code) {
   document.head.appendChild(s);
 }
 
-// Ek hi jagah se event bhejna: kundli bani, WhatsApp button daba, PDF save hua.
+// Events: kundli bani, WhatsApp button daba, PDF save hua.
+// Abacus par bhi alag counter banta hai, taaki number bina kisi account ke mile.
 export function track(event, props = {}) {
+  counterHit('kundlividya-' + String(event).replace(/_/g, '-'));
   if (!CONFIG.site) return;
   try {
     if (CONFIG.provider === 'plausible' && window.plausible) window.plausible(event, { props });
     if (CONFIG.provider === 'goatcounter' && window.goatcounter?.count) {
       window.goatcounter.count({ path: event, title: event, event: true });
     }
-    // Cloudflare Web Analytics sirf page views ginta hai (beacon khud bhejta hai).
-    // Custom events ke liye plausible ya goatcounter chunein.
+    // Cloudflare Web Analytics page views khud ginta hai; custom events ke liye
+    // plausible ya goatcounter chunein.
   } catch (e) { /* counting kabhi site na tode */ }
 }
 
