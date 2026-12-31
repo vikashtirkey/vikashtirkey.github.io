@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Vikash FM</title>
+<style>
+  html,body{margin:0;padding:0;background:#000;color:#fff;
+    font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+  main{padding:24px 18px;max-width:640px;margin:0 auto;text-align:center}
+  h1{font-size:44px;line-height:1.15;margin:12px 0 8px;font-weight:900;color:#ffd54f}
+  p.sub{font-size:22px;margin:0 0 26px;color:#fff;font-weight:600}
+  #btn{display:block;width:100%;min-height:150px;font-size:52px;font-weight:900;
+    color:#000;background:#ffd54f;border:6px solid #fff;border-radius:24px;margin:0 0 18px}
+  #btn.on{background:#263238;color:#fff;border-color:#ffd54f}
+  #status{font-size:24px;font-weight:800;min-height:64px;margin:0 0 18px;color:#fff}
+  .hint{font-size:18px;color:#bdbdbd;line-height:1.5}
+  .hint b{color:#ffd54f}
+</style>
+</head>
+<body>
+<main>
+  <h1>Radio Vikash FM</h1>
+  <p class="sub">24 ghante live — Hindi gaane, kahaniyan, prachar</p>
+
+  <button id="btn" type="button" aria-label="Radio sunna shuru karo" aria-pressed="false">सुनो</button>
+  <p id="status" role="status" aria-live="polite">Taiyar hai. Sunne ke liye button dabaiye.</p>
+
+  <p class="hint">
+    <b>Button dabao</b> — awaaz shuru ho jayegi.<br>
+    Dobara dabane par band ho jayegi.<br>
+    Awaaz kam-jyada phone ke volume button se karein.
+  </p>
+
+  <audio id="a" preload="none" src="http://usa6.fastcast4u.com:3366/stream"></audio>
+</main>
+<script>
+(function () {
+  var a = document.getElementById('a');
+  var btn = document.getElementById('btn');
+  var st = document.getElementById('status');
+  var playing = false, nativeMode = false;
+
+  function setUI(on, text) {
+    playing = !!on;
+    btn.textContent = on ? 'बंद करो' : 'सुनो';
+    btn.classList.toggle('on', !!on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Radio band karo' : 'Radio sunna shuru karo');
+    if (text) st.textContent = text;
+  }
+
+  function nativePlay() {
+    try {
+      if (window.Android && window.Android.playNative) {
+        nativeMode = true;
+        window.Android.playNative();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function play() {
+    if (!navigator.onLine) { setUI(false, 'Internet nahi hai. Data ya Wi-Fi chalu karke dobara dabaiye.'); return; }
+    setUI(true, 'Jod rahe hain…');
+    try { a.load(); } catch (e) {}
+    var p = a.play();
+    if (p && p.catch) {
+      p.catch(function (err) {
+        if (nativePlay()) { setUI(true, 'Chal raha hai (phone ke player se).'); }
+        else { setUI(false, 'Awaaz nahi chali. Internet check karke dobara dabaiye.'); }
+      });
+    }
+  }
+
+  function stop() {
+    try { a.pause(); } catch (e) {}
+    try { if (nativeMode && window.Android && window.Android.stopNative) window.Android.stopNative(); } catch (e) {}
+    nativeMode = false;
+    setUI(false, 'Band hai.');
+  }
+
+  btn.addEventListener('click', function () { playing ? stop() : play(); });
+
+  a.addEventListener('playing', function () { setUI(true, 'Chal raha hai — Radio Vikash FM live.'); });
+  a.addEventListener('waiting', function () { if (playing) st.textContent = 'Buffer ho raha hai…'; });
+  a.addEventListener('stalled', function () { if (playing) st.textContent = 'Ruk gaya, dobara jod rahe hain…'; });
+  a.addEventListener('error', function () {
+    if (nativePlay()) { setUI(true, 'Chal raha hai (phone ke player se).'); }
+    else { setUI(false, 'Stream se connection nahi bana. Internet check karke dobara dabaiye.'); }
+  });
+
+  window.addEventListener('offline', function () { st.textContent = 'Internet chala gaya.'; });
+  window.addEventListener('online', function () { st.textContent = 'Internet wapas aa gaya. Button dabaiye.'; });
+
+  window.__radioStatus = function (msg) { st.textContent = msg; };
+})();
+</script>
+</body>
+</html>
