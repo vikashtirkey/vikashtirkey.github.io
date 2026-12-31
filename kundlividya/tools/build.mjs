@@ -125,7 +125,8 @@ ${body}
       <li><a href="${prefix}terms.html">नियम और शर्तें</a></li>
       <li><a href="${prefix}trust.html#contact">संपर्क</a></li>
     </ul>
-    <p class="small">गणना: Swiss Ephemeris, लाहिरी अयनांश, पूर्ण राशि भाव। ज्योतिष एक परंपरा है — हम गणना की सटीकता की ज़िम्मेदारी लेते हैं, भविष्य की गारंटी नहीं देते।</p>
+    <p class="small">गणना: Swiss Ephemeris, लाहिरी अयनांश, पूर्ण राशि भाव।</p>
+    <p class="small"><strong>हमारी गारंटी — 100% शुद्ध कुंडली।</strong> गणना में गड़बड़ी मिले तो मुफ़्त सुधार और पूरा पैसा वापस।</p>
     <p class="promise">${PROMISE}</p>
     <p class="site-id"><strong>विकाश तिर्केय</strong> — कुंडली विद्या · WhatsApp: ${waNumberLink(CONTACT_MSG)}</p>
     <p class="small">© 2026 कुंडली विद्या</p>
