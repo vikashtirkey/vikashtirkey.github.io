@@ -1,0 +1,53 @@
+name: saitan text fix
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_fix/trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write corrected chapters from the corpus
+        run: |
+          git config user.name "kahani-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import json, os
+          corpus = '_corpus/kahani-corpus-saitan-ka-raja.json'
+          data = json.load(open(corpus, encoding='utf-8'))
+          outdir = os.path.join('kahani', 'saitan-ka-raja')
+          os.makedirs(outdir, exist_ok=True)
+          wrote = 0
+          for ep in data['episodes']:
+              n = int(ep['number'])
+              if not 1 <= n <= 469:
+                  continue
+              text = ep['text'].strip()
+              path = os.path.join(outdir, f'{n:03d}.txt')
+              with open(path, 'w', encoding='utf-8') as fh:
+                  fh.write(text + '\n')
+              wrote += 1
+          print(f'wrote {wrote} chapter files from the corpus')
+          PY
+          git add kahani/saitan-ka-raja
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "kahani: publish corrected saitan-ka-raja chapters 001-469"
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash origin main && git push; then
+                break
+              fi
+              echo "push attempt $i failed, retrying in 5s"
+              sleep 5
+            done
+          fi
