@@ -568,6 +568,27 @@ ul.crosslist li::before { content: "✕"; color: #b23a10; }
   padding: 6px;
 }
 .upi-steps { margin: 0 0 10px; }
+
+/* ---------- payment note (bhejo -> screenshot -> kundli) ---------- */
+.pay-note {
+  margin: 14px 0 10px;
+  padding: 14px 16px;
+  background: var(--hl);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+}
+.pay-note .pay-line {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--brand);
+}
+.pay-note .pay-help { margin: 0; font-size: 0.92rem; color: var(--muted); }
+@media (max-width: 430px) {
+  .pay-note { padding: 12px; }
+  .pay-note .pay-line { font-size: 1rem; }
+}
 @media print { .upi-qr img { width: 140px; height: 140px; } }
 
 /* ---------- site identity line + form embed ---------- */
