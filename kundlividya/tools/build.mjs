@@ -21,6 +21,10 @@ const PRICE = 199;            // kundli report ka daam (gateway wali price se ma
 const CONSULT_PRICE = 51;     // jyotish paramarsh ka daam
 const UPI_AMOUNT = PRICE;
 const UPI_URI = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${UPI_AMOUNT}&cu=INR`;
+// Tap-to-pay links - bilkul yahi URL, koi extra text nahi
+const UPI_TAP_REPORT = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${PRICE}&cu=INR&tn=Kundli%20Report`;
+const UPI_TAP_CONSULT = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${CONSULT_PRICE}&cu=INR&tn=Teen%20Sawaal`;
+const TAP_NOTE = `फ़ोन पर यह बटन सीधे UPI ऐप खोलता है। कंप्यूटर पर UPI ID कॉपी करें: <code>${UPI_ID}</code>`;
 const RADIO_URL = 'https://vikashtirkey.github.io/radio/';
 const APP_URL = 'https://vikashtirkey.github.io/app/';
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdReZ8KDofd4vC5CfwNSLC8CIMtDCDOgDxetKO6fMYt96TMyA/viewform';
@@ -70,6 +74,8 @@ function upiBlock(prefix = '') {
   <div class="upi-qr">
     <img src="${prefix}assets/upi-qr.svg" width="200" height="200" alt="UPI QR कोड — ₹${UPI_AMOUNT} का भुगतान ${UPI_ID} पर">
     <p class="small">या QR स्कैन करें</p>
+    <p class="upi-tap"><a class="btn" href="${UPI_TAP_REPORT}">UPI से ₹${PRICE} भरें</a></p>
+    <p class="small">${TAP_NOTE}</p>
   </div>
 </div>
 <p class="upi-steps"><strong>भुगतान के बाद स्क्रीनशॉट WhatsApp पर भेजें — रिपोर्ट 5-10 मिनट में मिल जाती है; देर हो तो भी 7 दिन के अंदर हर हाल में।</strong></p>
@@ -224,7 +230,8 @@ const homeBody = `
   <p><strong>${CONSULT_LINE}</strong></p>
   <p>WhatsApp पर संदेश भेज दें — समय WhatsApp पर तय होता है।</p>
   <p><a class="btn secondary" href="${waLink(CONSULT_MSG)}" rel="noopener">सवाल पूछें (₹${CONSULT_PRICE})</a></p>
-  <p class="small">₹${CONSULT_PRICE} UPI से: ${UPI_ID} (रकम खुद डालें — QR रिपोर्ट की रकम का है)।</p>
+  <p class="upi-tap"><a class="btn secondary" href="${UPI_TAP_CONSULT}">UPI से ₹${CONSULT_PRICE} भरें</a></p>
+  <p class="small">${TAP_NOTE}</p>
   <p class="small"><strong>${BOTH_LINE}</strong></p>
 </section>
 
@@ -590,6 +597,8 @@ const formBody = `
   <h2 id="which-title">रिपोर्ट या सवाल — क्या चुनें</h2>
   <p><strong>${REPORT_FULL}</strong></p>
   <p><strong>₹51 — ${CONSULT_LINE}</strong></p>
+  <p class="upi-tap"><a class="btn secondary" href="${UPI_TAP_CONSULT}">UPI से ₹${CONSULT_PRICE} भरें</a></p>
+  <p class="small">${TAP_NOTE}</p>
   <p class="small"><strong>${BOTH_LINE}</strong></p>
 </section>
 
