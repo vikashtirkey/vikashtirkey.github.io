@@ -34,6 +34,9 @@ const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹199 �
 const CONSULT_MSG = 'नमस्ते, मुझे Kundli Vidya के ज्योतिष परामर्श (₹51) के बारे में पूछना है।';
 // Do service alag hain - ye teen lines site par ek hi jagah se aati hain
 const REPORT_LINE = 'पूरी कुंडली रिपोर्ट PDF — 5-10 मिनट में ईमेल और WhatsApp पर';
+// ₹199 report me teen cheezein (Vikash ne di)
+const REPORT_WHAT = 'दो PDF: (1) आपकी पूरी कुंडली रिपोर्ट (ग्रह, भाव, दशा), (2) पूरे साल का राशिफल और उपाय (12 महीने)';
+const REPORT_FULL = 'पूरी कुंडली रिपोर्ट (₹199) में दो PDF मिलती हैं: (1) आपकी पूरी कुंडली रिपोर्ट (ग्रह, भाव, दशा), (2) पूरे साल का राशिफल और उपाय (12 महीने)। दोनों एक साथ, 5-10 मिनट में ईमेल और WhatsApp पर।';
 const CONSULT_LINE = 'तीन सवालों के जवाब — WhatsApp चैट में लिखकर, कुंडली देखकर, समय के साथ। पूरी रिपोर्ट नहीं।';
 const BOTH_LINE = 'दोनों अलग हैं — तीन सवालों के जवाब ₹51, पूरी रिपोर्ट ₹199। सवाल वाला ग्राहक बाद में रिपोर्ट भी ले सकता है, वह ₹199 अलग।';
 // Business details - Terms aur Refund page par
@@ -208,7 +211,7 @@ const homeBody = `
 
 <section class="card" aria-labelledby="paid-title">
   <h2 id="paid-title">₹199 की विस्तृत रिपोर्ट</h2>
-  <p>वेबसाइट पर जो दिखता है वह कुंडली की <em>गणना</em> है। उसका विस्तृत <em>फलादेश</em> — 12 भाव, करियर, पैसा, रिश्ते, आगे की दशाएँ और गोचर — ₹199 की रिपोर्ट में है।</p>
+  <p>वेबसाइट पर जो दिखता है वह कुंडली की <em>गणना</em> है। रिपोर्ट में <strong>दो PDF</strong> मिलती हैं: <strong>(1) आपकी पूरी कुंडली रिपोर्ट (ग्रह, भाव, दशा), (2) पूरे साल का राशिफल और उपाय (12 महीने)</strong>।</p>
   <p><a class="btn secondary" href="report.html">रिपोर्ट में क्या मिलता है</a> <a class="btn secondary" href="sample.html">नमूना देखें</a></p>
   <p class="small">भुगतान UPI से (₹${PRICE}) — QR और UPI ID रिपोर्ट पेज पर। कार्ड/नेटबैंकिंग बाद में।</p>
 </section>
@@ -322,7 +325,7 @@ const reportBody = `
 
 <div class="card price-card">
   <p class="price">₹199 <small>एक रिपोर्ट</small></p>
-  <p><strong>${REPORT_LINE}</strong></p>
+  <p><strong>${REPORT_FULL}</strong></p>
   <p class="small">PDF, हिंदी में, मोबाइल पर पढ़ने लायक</p>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर ऑर्डर करें</a></p>
   <p class="small">कार्ड या नेटबैंकिंग (Razorpay) बाद में जुड़ेगा। अभी भुगतान UPI से होता है।</p>
@@ -446,7 +449,7 @@ const trustBody = `
 <section class="card" aria-labelledby="freepaid">
   <h2 id="freepaid">क्या मुफ़्त, क्या पैसे का</h2>
   <p><strong>मुफ़्त:</strong> पूरी कुंडली की गणना — राशि, नक्षत्र, चरण, लग्न, नवांश, नौ ग्रहों के अंश, भाव कुंडली, विंशोत्तरी दशा। साथ में रोज़ का राशिफल। इसके लिए न लॉगिन, न ईमेल, न फ़ोन नंबर।</p>
-  <p><strong>₹199 का:</strong> विस्तृत लिखित रिपोर्ट — बारहों भावों का फल, करियर/पैसा/रिश्तों पर हिस्से, आगे की दशाएँ, अगले 12 महीनों का गोचर, परंपरागत उपाय, PDF में। विवरण <a href="report.html">रिपोर्ट पेज</a> पर।</p>
+  <p><strong>₹199 का:</strong> ${REPORT_FULL} विवरण <a href="report.html">रिपोर्ट पेज</a> पर।</p>
   <p class="small">कोई छिपा शुल्क नहीं। वेबसाइट पर कुछ भी खरीदने से पहले आपको पता रहता है कि कितना देना है।</p>
 </section>
 
@@ -578,7 +581,7 @@ const formBody = `
 
 <section class="card" aria-labelledby="which-title">
   <h2 id="which-title">रिपोर्ट या सवाल — क्या चुनें</h2>
-  <p><strong>₹199 — ${REPORT_LINE}</strong></p>
+  <p><strong>${REPORT_FULL}</strong></p>
   <p><strong>₹51 — ${CONSULT_LINE}</strong></p>
   <p class="small"><strong>${BOTH_LINE}</strong></p>
 </section>
@@ -626,7 +629,7 @@ const termsBody = `
 <section class="card" aria-labelledby="price">
   <h2 id="price">दाम</h2>
   <ul class="plain-list">
-    <li><strong>पूरी कुंडली रिपोर्ट — ₹${PRICE}</strong> — ${REPORT_LINE}</li>
+    <li><strong>₹${PRICE}</strong> — ${REPORT_FULL}</li>
     <li><strong>तीन सवालों के जवाब — ₹${CONSULT_PRICE}</strong> — ${CONSULT_LINE}</li>
   </ul>
   <p class="small"><strong>${BOTH_LINE}</strong></p>
