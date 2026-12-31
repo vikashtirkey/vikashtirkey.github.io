@@ -12,10 +12,33 @@ const WA = '918797030805'; // Vikash ka WhatsApp - badalna ho to sirf yahan badl
 const WA_DISPLAY = '+91 87970 30805';
 const BASE_URL = 'https://vikashtirkey.github.io/kundlividya';
 const PROMISE = 'कुंडली असली गणित से बनती है, अंदाज़े से नहीं।';
+const UPI_ID = 'tirkeyvikas687@okaxis';
+const UPI_NAME = 'Vikash Tirkey';
+const UPI_AMOUNT = 99;
+const UPI_URI = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${UPI_AMOUNT}&cu=INR`;
 const SLUGS = ['mesh', 'vrishabh', 'mithun', 'kark', 'simha', 'kanya', 'tula', 'vrishchik', 'dhanu', 'makar', 'kumbh', 'meen'];
 
 const waLink = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹99 वाली विस्तृत रिपोर्ट चाहिए।';
+
+function upiBlock(prefix = '') {
+  return `
+<div class="upi-box">
+  <div class="upi-main">
+    <p class="upi-label">₹${UPI_AMOUNT} इस UPI पर भेजें</p>
+    <p class="upi-id"><code id="upi-id">${UPI_ID}</code></p>
+    <p><button class="btn secondary" type="button" data-copy="${UPI_ID}" data-out="upi-copied">UPI ID कॉपी करें</button></p>
+    <p class="small" id="upi-copied" role="status" aria-live="polite"></p>
+    <p class="small">Google Pay, PhonePe, Paytm या किसी भी UPI ऐप में यह ID डालकर ₹${UPI_AMOUNT} भेजें। QR में रकम पहले से भरी है।</p>
+  </div>
+  <div class="upi-qr">
+    <img src="${prefix}assets/upi-qr.svg" width="200" height="200" alt="UPI QR कोड — ₹${UPI_AMOUNT} का भुगतान ${UPI_ID} पर">
+    <p class="small">या QR स्कैन करें</p>
+  </div>
+</div>
+<p class="upi-steps"><strong>भुगतान के बाद स्क्रीनशॉट WhatsApp पर भेजें — रिपोर्ट 24 घंटे में मिलेगी।</strong></p>
+`;
+}
 
 const NAV = [
   ['index.html', 'होम'],
@@ -234,6 +257,8 @@ const kundliBody = `
   <h2 id="after-title">इसके बाद</h2>
   <p>कुंडली बनने के बाद आप ₹99 की विस्तृत रिपोर्ट WhatsApp पर मँगा सकते हैं — जन्म विवरण दोबारा भरने की ज़रूरत नहीं, बटन आपकी जानकारी के साथ संदेश तैयार कर देता है।</p>
   <p><a class="btn secondary" id="order-link" data-phone="${WA}" href="${waLink(ORDER_MSG)}">WhatsApp पर रिपोर्ट मँगाएँ</a></p>
+  <h3>₹${UPI_AMOUNT} का भुगतान</h3>
+  ${upiBlock()}
 </section>
 
 <div class="callout">
@@ -249,8 +274,14 @@ const reportBody = `
   <p class="price">₹99 <small>एक रिपोर्ट</small></p>
   <p class="small">PDF, हिंदी में, मोबाइल पर पढ़ने लायक</p>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर ऑर्डर करें</a></p>
-  <p class="small">पेमेंट गेटवे (Razorpay) पर काम चल रहा है। तब तक ऑर्डर WhatsApp पर लिया जाता है।</p>
+  <p class="small">कार्ड या नेटबैंकिंग (Razorpay) बाद में जुड़ेगा। अभी भुगतान UPI से होता है।</p>
 </div>
+
+<section class="card" aria-labelledby="pay-title">
+  <h2 id="pay-title">₹99 का भुगतान कैसे करें</h2>
+  ${upiBlock()}
+  <p class="small">भुगतान से पहले WhatsApp पर जन्म तिथि, समय और जगह भेज दें, ताकि रिपोर्ट उसी कुंडली से बने। कार्ड नंबर, CVV, OTP या UPI PIN कभी न माँगेंगे और न भेजें — हमें सिर्फ़ भुगतान का स्क्रीनशॉट चाहिए।</p>
+</section>
 
 <section class="card" aria-labelledby="inside-title">
   <h2 id="inside-title">रिपोर्ट में क्या होता है</h2>
@@ -293,8 +324,9 @@ const reportBody = `
   <h2 id="how-title">ऑर्डर कैसे होता है</h2>
   <ol class="plain-list">
     <li>WhatsApp पर संदेश भेजें। जन्म तिथि, जन्म समय और जगह लिखें।</li>
-    <li>हम भुगतान का लिंक (UPI) भेजते हैं। ₹99 का भुगतान आप खुद अपने ऐप से करते हैं।</li>
-    <li>भुगतान के बाद आपकी कुंडली की रिपोर्ट बनाकर WhatsApp पर PDF भेजी जाती है।</li>
+    <li>₹${UPI_AMOUNT} इस UPI पर भेजें: <strong>${UPI_ID}</strong> (या ऊपर दिया QR स्कैन करें)।</li>
+    <li>भुगतान का स्क्रीनशॉट WhatsApp पर भेजें।</li>
+    <li>24 घंटे के भीतर आपकी कुंडली की रिपोर्ट बनाकर WhatsApp पर PDF भेज दी जाती है।</li>
   </ol>
   <p class="small">रिपोर्ट तैयार होने में लगने वाला समय ऑर्डर के समय WhatsApp पर बता दिया जाता है। कार्ड या OTP की जानकारी यहाँ न माँगें और न भेजें — हम सिर्फ़ UPI लिंक भेजते हैं।</p>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर संदेश भेजें (${WA_DISPLAY})</a></p>
@@ -494,13 +526,14 @@ const pages = [
     title: 'मुफ़्त जन्म कुंडली बनाएँ — राशि, नक्षत्र, लग्न, दशा | कुंडली विद्या',
     desc: 'जन्म तिथि, समय और जगह भरकर तुरंत मुफ़्त कुंडली: राशि, नक्षत्र और चरण, लग्न, नवांश, ग्रहों के अंश और विंशोत्तरी दशा। गणना आपके ब्राउज़र में।',
     body: kundliBody,
-    scripts: '<script type="module" src="assets/app.js"></script>',
+    scripts: '<script type="module" src="assets/app.js"></script>\n<script src="assets/upi.js"></script>',
   },
   {
     file: 'report.html', active: 'report.html',
     title: '₹99 विस्तृत कुंडली रिपोर्ट — क्या मिलता है | कुंडली विद्या',
     desc: '₹99 में विस्तृत कुंडली रिपोर्ट: बारहों भावों का फल, करियर, पैसा, रिश्ते, आगे की दशाएँ और गोचर, PDF में। मुफ़्त और सशुल्क में साफ़ फ़र्क़।',
     body: reportBody,
+    scripts: '<script src="assets/upi.js"></script>',
   },
   {
     file: 'sample.html', active: 'report.html',
