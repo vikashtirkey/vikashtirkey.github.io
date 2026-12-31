@@ -8,7 +8,7 @@ Deploy steps: **[DEPLOY.md](DEPLOY.md)**
 ```
 index.html          होम
 kundli.html         मुफ़्त कुंडली (फ़ॉर्म + नतीजा)
-report.html         ₹99 रिपोर्ट का पेज
+report.html         ₹199 रिपोर्ट का पेज
 sample.html         नमूना रिपोर्ट (असली गणना से बना)
 rashifal.html       आज का राशिफल (12 राशियाँ)
 rashi/*.html        12 राशियों के अलग पेज

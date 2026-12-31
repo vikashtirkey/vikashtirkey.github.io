@@ -14,8 +14,14 @@ const BASE_URL = 'https://vikashtirkey.github.io/kundlividya';
 const PROMISE = 'कुंडली असली गणित से बनती है, अंदाज़े से नहीं।';
 const UPI_ID = 'tirkeyvikas687@okaxis';
 const UPI_NAME = 'Vikash Tirkey';
-const UPI_AMOUNT = 99;
+const PRICE = 199;            // kundli report ka daam (gateway wali price se match)
+const CONSULT_PRICE = 50;     // jyotish paramarsh ka daam
+const UPI_AMOUNT = PRICE;
 const UPI_URI = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${UPI_AMOUNT}&cu=INR`;
+const RADIO_URL = 'https://vikashtirkey.github.io/radio/';
+const APP_URL = 'https://vikashtirkey.github.io/app/';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdReZ8KDofd4vC5CfwNSLC8CIMtDCDOgDxetKO6fMYt96TMyA/viewform';
+const FORM_EMBED = `${FORM_URL}?embedded=true`;
 const SLUGS = ['mesh', 'vrishabh', 'mithun', 'kark', 'simha', 'kanya', 'tula', 'vrishchik', 'dhanu', 'makar', 'kumbh', 'meen'];
 
 const waLink = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
@@ -24,7 +30,22 @@ const CONTACT_MSG = 'नमस्ते, मुझे Kundli Vidya के बा
 // Jo jagah par number dikhta hai, wahan number hi WhatsApp ka link hota hai (call nahi).
 // report.html par order wala message, trust.html (sampark) par general message.
 const waNumberLink = (msg = ORDER_MSG) => `<a href="${waLink(msg)}" aria-label="${WA_ARIA}" rel="noopener">${WA_DISPLAY}</a>`;
-const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹99 वाली विस्तृत रिपोर्ट चाहिए।';
+const ORDER_MSG = 'नमस्ते, मुझे Kundli Vidya की ₹199 वाली विस्तृत रिपोर्ट चाहिए।';
+const CONSULT_MSG = 'नमस्ते, मुझे Kundli Vidya के ज्योतिष परामर्श (₹50) के बारे में पूछना है।';
+// Business details - Terms aur Refund page par
+const BIZ_NAME = 'Vikash Tirkey';
+const BIZ_EMAIL = 'tirkeyvikas687@gmail.com';
+const BIZ_ADDRESS = '357 Diuya Jyoti Niwas, Mangolpur Khurd, Mangolpuri N Block, North West Delhi 110083';
+
+// Delivery aur refund ke niyam - Terms aur Refund dono page par EK HI bhasha (Vikash ne di).
+const DELIVERY_PARA = 'ऑर्डर के बाद आपकी कुंडली रिपोर्ट 5-10 मिनट में बनकर आपके ईमेल और WhatsApp पर भेज दी जाती है। अगर किसी कारण देर हो, तो वह 7 दिन के अंदर हर हाल में पहुंचेगी।';
+const REFUND_RULES = `<ol class="plain-list">
+    <li>रिपोर्ट 7 दिन के अंदर deliver होगी और ग्राहक को पूरी संतुष्टि दी जाएगी।</li>
+    <li>रिफंड सिर्फ़ तब मिलेगा जब रिफंड की request (या शिकायत) 7 दिन के अंदर आए — पूरा रिफंड।</li>
+    <li>7 दिन के बाद रिफंड नहीं — request कितनी भी हो, कोई रिफंड नहीं।</li>
+    <li>रिपोर्ट deliver होने के बाद रिफंड नहीं — पहला ऑर्डर हो या दूसरा।</li>
+    <li>गलत जन्म विवरण पर रिफंड नहीं, पर <strong>एक बार</strong> सुधार के रिपोर्ट दोबारा बनेगी।</li>
+  </ol>`;
 
 function upiBlock(prefix = '') {
   return `
@@ -41,7 +62,7 @@ function upiBlock(prefix = '') {
     <p class="small">या QR स्कैन करें</p>
   </div>
 </div>
-<p class="upi-steps"><strong>भुगतान के बाद स्क्रीनशॉट WhatsApp पर भेजें — रिपोर्ट 24 घंटे में मिलेगी।</strong></p>
+<p class="upi-steps"><strong>भुगतान के बाद स्क्रीनशॉट WhatsApp पर भेजें — रिपोर्ट 5-10 मिनट में मिल जाती है; देर हो तो भी 7 दिन के अंदर हर हाल में।</strong></p>
 `;
 }
 
@@ -49,7 +70,8 @@ const NAV = [
   ['index.html', 'होम'],
   ['kundli.html', 'कुंडली'],
   ['rashifal.html', 'राशिफल'],
-  ['report.html', '₹99 रिपोर्ट'],
+  ['report.html', '₹199 रिपोर्ट'],
+  ['form.html', 'फ़ॉर्म'],
   ['trust.html', 'भरोसा'],
 ];
 
@@ -96,14 +118,16 @@ ${body}
     <ul>
       <li><a href="${prefix}kundli.html">कुंडली बनाएँ</a></li>
       <li><a href="${prefix}rashifal.html">आज का राशिफल</a></li>
-      <li><a href="${prefix}report.html">₹99 रिपोर्ट</a></li>
+      <li><a href="${prefix}report.html">₹199 रिपोर्ट</a></li>
       <li><a href="${prefix}sample.html">नमूना रिपोर्ट</a></li>
       <li><a href="${prefix}trust.html">क्या मुफ़्त, क्या पैसे का</a></li>
-      <li><a href="${prefix}trust.html#refund">रिफंड नीति</a></li>
+      <li><a href="${prefix}refund.html">रिफंड नीति</a></li>
+      <li><a href="${prefix}terms.html">नियम और शर्तें</a></li>
       <li><a href="${prefix}trust.html#contact">संपर्क</a></li>
     </ul>
     <p class="small">गणना: Swiss Ephemeris, लाहिरी अयनांश, पूर्ण राशि भाव। ज्योतिष एक परंपरा है — हम गणना की सटीकता की ज़िम्मेदारी लेते हैं, भविष्य की गारंटी नहीं देते।</p>
     <p class="promise">${PROMISE}</p>
+    <p class="site-id"><strong>विकाश तिर्केय</strong> — कुंडली विद्या · WhatsApp: ${waNumberLink(CONTACT_MSG)}</p>
     <p class="small">© 2026 कुंडली विद्या</p>
   </div>
 </footer>
@@ -177,10 +201,23 @@ const homeBody = `
 </section>
 
 <section class="card" aria-labelledby="paid-title">
-  <h2 id="paid-title">₹99 की विस्तृत रिपोर्ट</h2>
-  <p>वेबसाइट पर जो दिखता है वह कुंडली की <em>गणना</em> है। उसका विस्तृत <em>फलादेश</em> — 12 भाव, करियर, पैसा, रिश्ते, आगे की दशाएँ और गोचर — ₹99 की रिपोर्ट में है।</p>
+  <h2 id="paid-title">₹199 की विस्तृत रिपोर्ट</h2>
+  <p>वेबसाइट पर जो दिखता है वह कुंडली की <em>गणना</em> है। उसका विस्तृत <em>फलादेश</em> — 12 भाव, करियर, पैसा, रिश्ते, आगे की दशाएँ और गोचर — ₹199 की रिपोर्ट में है।</p>
   <p><a class="btn secondary" href="report.html">रिपोर्ट में क्या मिलता है</a> <a class="btn secondary" href="sample.html">नमूना देखें</a></p>
-  <p class="small">पेमेंट गेटवे अभी नहीं है। फिलहाल ऑर्डर WhatsApp पर लिया जाता है।</p>
+  <p class="small">भुगतान UPI से (₹${PRICE}) — QR और UPI ID रिपोर्ट पेज पर। कार्ड/नेटबैंकिंग बाद में।</p>
+</section>
+
+<section class="card" aria-labelledby="consult-title">
+  <h2 id="consult-title">ज्योतिष परामर्श — ₹${CONSULT_PRICE}</h2>
+  <p>अपनी कुंडली के बारे में सीधे बात करनी हो तो WhatsApp पर संदेश भेज दें। परामर्श शुल्क ₹${CONSULT_PRICE} है — समय WhatsApp पर तय होता है।</p>
+  <p><a class="btn secondary" href="${waLink(CONSULT_MSG)}" rel="noopener">परामर्श के लिए लिखें</a></p>
+  <p class="small">₹${CONSULT_PRICE} UPI से: ${UPI_ID} (रकम खुद डालें — QR रिपोर्ट की रकम का है)।</p>
+</section>
+
+<section class="card" aria-labelledby="lead-title">
+  <h2 id="lead-title">कोई सवाल है? अपना नंबर छोड़ जाइए</h2>
+  <p>नाम और मोबाइल नंबर भर दें — विकाश खुद बात करेंगे। नंबर सिर्फ़ बात करने के लिए है, कहीं और नहीं जाएगा।</p>
+  <p><a class="btn" href="form.html">फ़ॉर्म भरें</a></p>
 </section>
 
 <section class="card" aria-labelledby="rashifal-title">
@@ -260,7 +297,7 @@ const kundliBody = `
 
 <section class="card" aria-labelledby="after-title">
   <h2 id="after-title">इसके बाद</h2>
-  <p>कुंडली बनने के बाद आप ₹99 की विस्तृत रिपोर्ट WhatsApp पर मँगा सकते हैं — जन्म विवरण दोबारा भरने की ज़रूरत नहीं, बटन आपकी जानकारी के साथ संदेश तैयार कर देता है।</p>
+  <p>कुंडली बनने के बाद आप ₹199 की विस्तृत रिपोर्ट WhatsApp पर मँगा सकते हैं — जन्म विवरण दोबारा भरने की ज़रूरत नहीं, बटन आपकी जानकारी के साथ संदेश तैयार कर देता है।</p>
   <p><a class="btn secondary" id="order-link" data-phone="${WA}" href="${waLink(ORDER_MSG)}">WhatsApp पर रिपोर्ट मँगाएँ</a></p>
   <h3>₹${UPI_AMOUNT} का भुगतान</h3>
   ${upiBlock()}
@@ -272,18 +309,18 @@ const kundliBody = `
 `;
 
 const reportBody = `
-<h1>₹99 की विस्तृत कुंडली रिपोर्ट</h1>
+<h1>₹199 की विस्तृत कुंडली रिपोर्ट</h1>
 <p class="lead">वेबसाइट पर कुंडली की गणना मुफ़्त है। रिपोर्ट में उसी कुंडली का विस्तृत फलादेश और आगे की दशाएँ होती हैं।</p>
 
 <div class="card price-card">
-  <p class="price">₹99 <small>एक रिपोर्ट</small></p>
+  <p class="price">₹199 <small>एक रिपोर्ट</small></p>
   <p class="small">PDF, हिंदी में, मोबाइल पर पढ़ने लायक</p>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर ऑर्डर करें</a></p>
   <p class="small">कार्ड या नेटबैंकिंग (Razorpay) बाद में जुड़ेगा। अभी भुगतान UPI से होता है।</p>
 </div>
 
 <section class="card" aria-labelledby="pay-title">
-  <h2 id="pay-title">₹99 का भुगतान कैसे करें</h2>
+  <h2 id="pay-title">₹199 का भुगतान कैसे करें</h2>
   ${upiBlock()}
   <p class="small">भुगतान से पहले WhatsApp पर जन्म तिथि, समय और जगह भेज दें, ताकि रिपोर्ट उसी कुंडली से बने। कार्ड नंबर, CVV, OTP या UPI PIN कभी न माँगेंगे और न भेजें — हमें सिर्फ़ भुगतान का स्क्रीनशॉट चाहिए।</p>
 </section>
@@ -303,12 +340,12 @@ const reportBody = `
 </section>
 
 <section class="card" aria-labelledby="compare-title">
-  <h2 id="compare-title">क्या मुफ़्त है, क्या ₹99 का</h2>
+  <h2 id="compare-title">क्या मुफ़्त है, क्या ₹199 का</h2>
   <div class="table-wrap">
   <table>
     <caption class="sr-only">मुफ़्त और सशुल्क सुविधाओं की तुलना</caption>
     <thead>
-      <tr><th scope="col">सुविधा</th><th scope="col">वेबसाइट पर (मुफ़्त)</th><th scope="col">₹99 रिपोर्ट</th></tr>
+      <tr><th scope="col">सुविधा</th><th scope="col">वेबसाइट पर (मुफ़्त)</th><th scope="col">₹199 रिपोर्ट</th></tr>
     </thead>
     <tbody>
       <tr><th scope="row">राशि, नक्षत्र, चरण</th><td>हाँ</td><td>हाँ</td></tr>
@@ -331,7 +368,7 @@ const reportBody = `
     <li>WhatsApp पर संदेश भेजें। जन्म तिथि, जन्म समय और जगह लिखें।</li>
     <li>₹${UPI_AMOUNT} इस UPI पर भेजें: <strong>${UPI_ID}</strong> (या ऊपर दिया QR स्कैन करें)।</li>
     <li>भुगतान का स्क्रीनशॉट WhatsApp पर भेजें।</li>
-    <li>24 घंटे के भीतर आपकी कुंडली की रिपोर्ट बनाकर WhatsApp पर PDF भेज दी जाती है।</li>
+    <li>5-10 मिनट में आपकी कुंडली की रिपोर्ट बनकर WhatsApp और ईमेल पर PDF भेज दी जाती है। किसी कारण देर हो तो 7 दिन के अंदर हर हाल में पहुँचती है।</li>
   </ol>
   <p class="small">रिपोर्ट तैयार होने में लगने वाला समय ऑर्डर के समय WhatsApp पर बता दिया जाता है। कार्ड या OTP की जानकारी यहाँ न माँगें और न भेजें — हम सिर्फ़ UPI लिंक भेजते हैं।</p>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर संदेश भेजें</a></p>
@@ -340,12 +377,8 @@ const reportBody = `
 
 <section class="card" aria-labelledby="refund-title">
   <h2 id="refund-title">रिफंड</h2>
-  <p>डिजिटल रिपोर्ट एक बार भेजे जाने के बाद उसका पैसा वापस नहीं होता। लेकिन दो हालत में पूरा ₹99 वापस मिलता है:</p>
-  <ul class="plain-list">
-    <li>भुगतान के बाद तय समय में रिपोर्ट न मिले, और हम उसे न भेज पाएँ;</li>
-    <li>रिपोर्ट में आपकी दी हुई जन्म तिथि, समय या जगह की गलती से कुंडली किसी और की बन जाए।</li>
-  </ul>
-  <p>वापसी की माँग भुगतान के 7 दिन के भीतर WhatsApp पर करें। पूरी नीति <a href="trust.html#refund">भरोसा और नियम</a> पेज पर है।</p>
+  ${REFUND_RULES}
+  <p>पूरी नीति: <a href="refund.html">रिफंड नीति</a> · नियम: <a href="terms.html">नियम और शर्तें</a></p>
 </section>
 
 <div class="callout">
@@ -403,7 +436,7 @@ const trustBody = `
 <section class="card" aria-labelledby="freepaid">
   <h2 id="freepaid">क्या मुफ़्त, क्या पैसे का</h2>
   <p><strong>मुफ़्त:</strong> पूरी कुंडली की गणना — राशि, नक्षत्र, चरण, लग्न, नवांश, नौ ग्रहों के अंश, भाव कुंडली, विंशोत्तरी दशा। साथ में रोज़ का राशिफल। इसके लिए न लॉगिन, न ईमेल, न फ़ोन नंबर।</p>
-  <p><strong>₹99 का:</strong> विस्तृत लिखित रिपोर्ट — बारहों भावों का फल, करियर/पैसा/रिश्तों पर हिस्से, आगे की दशाएँ, अगले 12 महीनों का गोचर, परंपरागत उपाय, PDF में। विवरण <a href="report.html">रिपोर्ट पेज</a> पर।</p>
+  <p><strong>₹199 का:</strong> विस्तृत लिखित रिपोर्ट — बारहों भावों का फल, करियर/पैसा/रिश्तों पर हिस्से, आगे की दशाएँ, अगले 12 महीनों का गोचर, परंपरागत उपाय, PDF में। विवरण <a href="report.html">रिपोर्ट पेज</a> पर।</p>
   <p class="small">कोई छिपा शुल्क नहीं। वेबसाइट पर कुछ भी खरीदने से पहले आपको पता रहता है कि कितना देना है।</p>
 </section>
 
@@ -454,13 +487,9 @@ const trustBody = `
 
 <section class="card" aria-labelledby="refund">
   <h2 id="refund">रिफंड नीति</h2>
-  <p>₹99 की रिपोर्ट एक डिजिटल सेवा है।</p>
-  <ul class="plain-list">
-    <li>रिपोर्ट भेजे जाने के बाद पैसा वापस नहीं होता।</li>
-    <li>पूरा रिफंड मिलेगा अगर: (क) भुगतान के बाद तय समय में रिपोर्ट न मिले और हम उसे न भेज पाएँ; (ख) हमारी गलती से रिपोर्ट में आपकी दी हुई जन्म तिथि/समय/जगह न हो।</li>
-    <li>माँग भुगतान के 7 दिन के भीतर WhatsApp पर करें। भुगतान जिस UPI से आया था, उसी पर 5 कार्यदिवस में वापसी।</li>
-    <li>रिपोर्ट शुरू होने से पहले (भुगतान के बाद, रिपोर्ट बनने से पहले) माँगें तो पूरा पैसा वापस मिलेगा।</li>
-  </ul>
+  <p>कुंडली रिपोर्ट एक डिजिटल सेवा है। नियम छोटे में:</p>
+  ${REFUND_RULES}
+  <p>पूरी नीति और रिफंड माँगने का तरीका: <a href="refund.html">रिफंड नीति</a>।</p>
 </section>
 
 <section class="card" aria-labelledby="contact">
@@ -495,8 +524,8 @@ ${renderKundli(sampleKundli)}
 </div>
 
 <section class="card" aria-labelledby="paid-part">
-  <h2 id="paid-part">₹99 रिपोर्ट में इसके आगे क्या आता है</h2>
-  <p>ऊपर जो दिखा वह कुंडली की गणना है — यह मुफ़्त मिलती है। ₹99 की रिपोर्ट में उसी कुंडली का लिखा हुआ हिस्सा जुड़ता है:</p>
+  <h2 id="paid-part">₹199 रिपोर्ट में इसके आगे क्या आता है</h2>
+  <p>ऊपर जो दिखा वह कुंडली की गणना है — यह मुफ़्त मिलती है। ₹199 की रिपोर्ट में उसी कुंडली का लिखा हुआ हिस्सा जुड़ता है:</p>
   <ul class="checklist">
     <li>बारहों भावों का फल, एक-एक करके, आपके ग्रहों के हिसाब से</li>
     <li>करियर और काम, पैसा, पढ़ाई, परिवार, स्वास्थ्य, रिश्ते — अलग-अलग हिस्से</li>
@@ -510,6 +539,40 @@ ${renderKundli(sampleKundli)}
 </section>
 `;
 
+
+const formBody = `
+<h1>संपर्क फ़ॉर्म</h1>
+<p class="lead">अपना नाम और मोबाइल नंबर छोड़ दें। विकाश खुद आपसे बात करेंगे। कोई लॉगिन नहीं, कोई पैसा नहीं।</p>
+
+<div class="callout">
+  <p><strong>आपका नंबर सिर्फ़ बात करने के लिए है।</strong> किसी और को नहीं दिया जाएगा, किसी लिस्ट में नहीं बेचा जाएगा। नंबर के बिना भी आप सीधे WhatsApp पर लिख सकते हैं।</p>
+</div>
+
+<p><a class="btn" href="${FORM_URL}" rel="noopener">फ़ॉर्म नए पेज में खोलें</a></p>
+<p class="small">फ़ॉर्म नए पेज में खुलेगा — बड़े बटन और बड़े अक्षर, मोबाइल पर भरना आसान रहेगा।</p>
+
+<section class="card" aria-labelledby="what-title">
+  <h2 id="what-title">फ़ॉर्म में क्या पूछा जाएगा</h2>
+  <ul class="plain-list">
+    <li><strong>आपका नाम</strong> — ज़रूरी</li>
+    <li><strong>मोबाइल नंबर</strong> — ज़रूरी</li>
+    <li><strong>क्या पूछना है?</strong> — वैकल्पिक, अगर कुछ लिखना हो</li>
+  </ul>
+  <p>बस तीन चीज़ें। भरने में एक मिनट लगेगा। हर entry के साथ तारीख और समय अपने आप जुड़ जाता है।</p>
+</section>
+
+<section class="card" aria-labelledby="wa-title">
+  <h2 id="wa-title">या सीधे WhatsApp पर</h2>
+  <p>फ़ॉर्म भरने का मन न हो तो सीधे WhatsApp पर लिख दें: ${waNumberLink(CONTACT_MSG)}</p>
+  <p><a class="btn secondary" href="${waLink(CONTACT_MSG)}" rel="noopener">WhatsApp पर लिखें</a></p>
+</section>
+
+<section class="card" aria-labelledby="where-title">
+  <h2 id="where-title">जवाब कहाँ जाते हैं</h2>
+  <p>फ़ॉर्म की entries विकाश के Google खाते में जाती हैं (Google Forms + Sheet)। हर entry के साथ तारीख और समय अपने आप जुड़ जाता है। कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं।</p>
+</section>
+`;
+
 const notFoundBody = `
 <h1>यह पेज नहीं मिला</h1>
 <p class="lead">जिस पते पर आप आए हैं वह मौजूद नहीं है।</p>
@@ -519,6 +582,119 @@ const notFoundBody = `
 /* ------------------------------------------------------------------ */
 /* Write                                                              */
 /* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Terms & Refund pages                                               */
+/* ------------------------------------------------------------------ */
+
+const termsBody = `
+<h1>नियम और शर्तें</h1>
+<p class="lead">यह पेज बताता है कि कुंडली विद्या की सेवा क्या है, दाम कितने हैं, डिलीवरी कैसे होती है और किन बातों का ध्यान रखना है। छोटा और साफ़ रखा गया है।</p>
+
+<section class="card" aria-labelledby="service">
+  <h2 id="service">सेवा क्या है</h2>
+  <p>कुंडली विद्या एक डिजिटल ज्योतिष सेवा है। इसमें दो चीज़ें मिलती हैं:</p>
+  <ul class="plain-list">
+    <li><strong>विस्तृत कुंडली रिपोर्ट</strong> — आपकी जन्म कुंडली का लिखा हुआ फलादेश, PDF में।</li>
+    <li><strong>ज्योतिष परामर्श</strong> — अपनी कुंडली के बारे में सीधे बातचीत।</li>
+  </ul>
+  <p>दोनों सेवाएँ पूरी तरह डिजिटल हैं — WhatsApp या ईमेल पर मिलती हैं, कोई सामान डाक से नहीं भेजा जाता। वेबसाइट पर कुंडली बनाना हमेशा मुफ़्त है, उसके लिए लॉगिन की ज़रूरत नहीं।</p>
+</section>
+
+<section class="card" aria-labelledby="price">
+  <h2 id="price">दाम</h2>
+  <ul class="plain-list">
+    <li><strong>कुंडली रिपोर्ट — ₹${PRICE}</strong> (एक रिपोर्ट का)</li>
+    <li><strong>ज्योतिष परामर्श — ₹${CONSULT_PRICE}</strong></li>
+  </ul>
+  <p>कोई छिपा शुल्क नहीं। वेबसाइट पर जो दाम लिखा है, वही देना होता है। दाम बदले तो वेबसाइट पर पहले दिखेगा, पुराने ऑर्डर पर लागू नहीं होगा।</p>
+</section>
+
+<section class="card" aria-labelledby="delivery">
+  <h2 id="delivery">डिलीवरी</h2>
+  <p>${DELIVERY_PARA}</p>
+  <ul class="plain-list">
+    <li>रिपोर्ट PDF में — आप जो ईमेल/WhatsApp ऑर्डर में देते हैं, वहीं भेजी जाती है।</li>
+    <li>आम तौर पर 5-10 मिनट; देर हो तो भी 7 दिन के अंदर हर हाल में।</li>
+    <li>परामर्श का समय WhatsApp पर तय होता है।</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="duty">
+  <h2 id="duty">आपकी ज़िम्मेदारी — सही जन्म विवरण</h2>
+  <p>कुंडली आपकी दी हुई जन्म तिथि, जन्म समय और जन्म जगह से बनती है। इनमें गलती हो तो कुंडली किसी और की बन जाएगी, इसलिए भेजने से पहले एक बार जाँच लें।</p>
+  <p>गलत जन्म विवरण देने पर रिपोर्ट दोबारा नहीं बनती और पैसा वापस नहीं मिलता — लेकिन <strong>एक बार</strong> सही विवरण देने पर रिपोर्ट दोबारा बना दी जाती है।</p>
+</section>
+
+<section class="card" aria-labelledby="astro">
+  <h2 id="astro">ज्योतिष क्या है, क्या नहीं</h2>
+  <p>ज्योतिष एक परंपरा है — मार्गदर्शन, भविष्य की गारंटी नहीं। हम गणना की सटीकता की ज़िम्मेदारी लेते हैं (Swiss Ephemeris, लाहिरी अयनांश); फलादेश परंपरा पर आधारित है।</p>
+  <ul class="plain-list">
+    <li>यह चिकित्सा, कानूनी या पैसे के निवेश के फैसलों का आधार नहीं है।</li>
+    <li>हम "100% सही भविष्यवाणी" या "गारंटीशुदा भाग्य" जैसा कोई दावा नहीं करते।</li>
+    <li>बड़े फैसले अपने विवेक से लें, और ज़रूरत पड़े तो योग्य पेशेवर की सलाह लें।</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="refund-link">
+  <h2 id="refund-link">रद्द करना और रिफंड</h2>
+  ${REFUND_RULES}
+  <p>रिफंड मंज़ूर होने पर रकम 5 कार्यदिवस में उसी UPI पर वापस भेजी जाती है। रिफंड request का तरीका <a href="refund.html">रिफंड नीति</a> पेज पर है।</p>
+</section>
+
+<section class="card" aria-labelledby="law">
+  <h2 id="law">लागू कानून</h2>
+  <p>इन शर्तों पर भारत का कानून लागू होता है। कोई बात उलझे तो पहले WhatsApp या ईमेल पर बात करके सुलझाने की कोशिश की जाएगी।</p>
+</section>
+
+<section class="card" aria-labelledby="biz">
+  <h2 id="biz">व्यवसाय और संपर्क</h2>
+  <p><strong>${BIZ_NAME}</strong><br>
+  ईमेल: <a href="mailto:${BIZ_EMAIL}">${BIZ_EMAIL}</a><br>
+  पता: ${BIZ_ADDRESS}<br>
+  WhatsApp: ${waNumberLink(CONTACT_MSG)}</p>
+  <p class="small">यह पेज आखिरी बार 31 दिसंबर 2026 को अपडेट हुआ।</p>
+</section>
+`;
+
+const refundBody = `
+<h1>रिफंड नीति</h1>
+<p class="lead">कुंडली रिपोर्ट (₹${PRICE}) और ज्योतिष परामर्श (₹${CONSULT_PRICE}) — दोनों डिजिटल सेवाएँ हैं। रिफंड के नियम नीचे पूरे लिखे हैं, कुछ छिपा नहीं।</p>
+
+<section class="card" aria-labelledby="rules">
+  <h2 id="rules">डिलीवरी</h2>
+  <p>${DELIVERY_PARA}</p>
+</section>
+
+<section class="card" aria-labelledby="rules2">
+  <h2 id="rules2">रिफंड के नियम</h2>
+  ${REFUND_RULES}
+</section>
+
+<section class="card" aria-labelledby="how">
+  <h2 id="how">रिफंड कैसे माँगें</h2>
+  <p>ईमेल करें: <a href="mailto:${BIZ_EMAIL}?subject=Refund%20request">${BIZ_EMAIL}</a> — विषय में "Refund" लिखें। साथ में अपना नाम, ऑर्डर की तारीख और भुगतान का UTR/संदर्भ संख्या भेजें।</p>
+  <p>रिफंड मंज़ूर होने पर <strong>रिफंड 5 कार्यदिवस में उसी UPI पर वापस भेजा जाता है</strong> जिससे भुगतान आया था।</p>
+</section>
+
+<section class="card" aria-labelledby="not">
+  <h2 id="not">किन हालत में रिफंड नहीं</h2>
+  <ul class="plain-list">
+    <li>रिपोर्ट deliver हो चुकी है (PDF भेज दी गई है)।</li>
+    <li>7 दिन बीत चुके हैं।</li>
+    <li>जन्म विवरण गलत दिया गया था — ऐसे में एक बार सुधार कर रिपोर्ट दोबारा बन जाएगी, पैसा वापस नहीं होगा।</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="biz2">
+  <h2 id="biz2">व्यवसाय और संपर्क</h2>
+  <p><strong>${BIZ_NAME}</strong><br>
+  ईमेल: <a href="mailto:${BIZ_EMAIL}">${BIZ_EMAIL}</a><br>
+  पता: ${BIZ_ADDRESS}<br>
+  WhatsApp: ${waNumberLink(CONTACT_MSG)}</p>
+  <p class="small">पूरे नियम <a href="terms.html">नियम और शर्तें</a> पेज पर भी हैं। आखिरी अपडेट: 31 दिसंबर 2026।</p>
+</section>
+`;
 
 const pages = [
   {
@@ -536,8 +712,8 @@ const pages = [
   },
   {
     file: 'report.html', active: 'report.html',
-    title: '₹99 विस्तृत कुंडली रिपोर्ट — क्या मिलता है | कुंडली विद्या',
-    desc: '₹99 में विस्तृत कुंडली रिपोर्ट: बारहों भावों का फल, करियर, पैसा, रिश्ते, आगे की दशाएँ और गोचर, PDF में। मुफ़्त और सशुल्क में साफ़ फ़र्क़।',
+    title: '₹199 विस्तृत कुंडली रिपोर्ट — क्या मिलता है | कुंडली विद्या',
+    desc: '₹199 में विस्तृत कुंडली रिपोर्ट: बारहों भावों का फल, करियर, पैसा, रिश्ते, आगे की दशाएँ और गोचर, PDF में। मुफ़्त और सशुल्क में साफ़ फ़र्क़।',
     body: reportBody,
     scripts: '<script src="assets/upi.js"></script>',
   },
@@ -555,10 +731,28 @@ const pages = [
     scripts: '<script type="module" src="assets/rashifal.js"></script>',
   },
   {
+    file: 'form.html', active: 'form.html',
+    title: 'संपर्क फ़ॉर्म — नाम और नंबर छोड़ें | कुंडली विद्या',
+    desc: 'कुंडली विद्या से बात करनी है? नाम और मोबाइल नंबर छोड़ें — विकाश खुद बात करेंगे। नंबर सिर्फ़ बात करने के लिए है।',
+    body: formBody,
+  },
+  {
     file: 'trust.html', active: 'trust.html',
     title: 'भरोसा और नियम — क्या मुफ़्त, क्या पैसे का, रिफंड | कुंडली विद्या',
-    desc: 'कुंडली विद्या पर क्या मुफ़्त है और क्या ₹99 का, गणना का तरीका, जाँच के नतीजे, आपका डेटा और रिफंड नीति।',
+    desc: 'कुंडली विद्या पर क्या मुफ़्त है और क्या ₹199 का, गणना का तरीका, जाँच के नतीजे, आपका डेटा और रिफंड नीति।',
     body: trustBody,
+  },
+  {
+    file: 'terms.html', active: '',
+    title: 'नियम और शर्तें | कुंडली विद्या',
+    desc: 'कुंडली विद्या की सेवा, दाम (रिपोर्ट ₹199, परामर्श ₹50), डिलीवरी 7 दिन में, सही जन्म विवरण की ज़िम्मेदारी और ज्योतिष की सीमाएँ।',
+    body: termsBody,
+  },
+  {
+    file: 'refund.html', active: '',
+    title: 'रिफंड नीति | कुंडली विद्या',
+    desc: 'रिफंड नीति: रिपोर्ट 7 दिन में, न मिले तो 7 दिन के अंदर पूरा रिफंड; deliver होने के बाद रिफंड नहीं; गलत जन्म विवरण पर एक बार सुधार।',
+    body: refundBody,
   },
   {
     file: '404.html', active: '',
@@ -589,6 +783,7 @@ for (let i = 0; i < 12; i += 1) {
 
 // sitemap
 const urls = ['index.html', 'kundli.html', 'report.html', 'sample.html', 'rashifal.html', 'trust.html',
+  'form.html', 'terms.html', 'refund.html',
   ...SLUGS.map((s) => `rashi/${s}.html`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
