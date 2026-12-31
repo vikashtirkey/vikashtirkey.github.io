@@ -1,0 +1,61 @@
+name: kundlividya deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_deploy/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip site into kundlividya and commit
+        run: |
+          git config user.name "kahani-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, zipfile, shutil, glob
+          zips = sorted(glob.glob('_deploy/*.zip'))
+          if not zips:
+              raise SystemExit('no zip in _deploy/')
+          src = zips[0]
+          print('using ' + src)
+          dest = 'kundlividya'
+          os.makedirs(dest, exist_ok=True)
+          z = zipfile.ZipFile(src)
+          n = 0
+          for name in z.namelist():
+              if name.endswith('/'):
+                  continue
+              rel = name
+              if rel.startswith('kundlividya/'):
+                  rel = rel[len('kundlividya/'):]
+              if not rel or rel.startswith('/') or '..' in rel.split('/'):
+                  continue
+              target = os.path.join(dest, rel)
+              parent = os.path.dirname(target)
+              if parent:
+                  os.makedirs(parent, exist_ok=True)
+              with z.open(name) as fh, open(target, 'wb') as out:
+                  shutil.copyfileobj(fh, out)
+              n += 1
+          print('wrote %d files' % n)
+          PY
+          git rm -q _deploy/*.zip .github/workflows/kundlividya-deploy.yml
+          git add kundlividya
+          git status --short | head -40
+          git commit -m "kundlividya: new guarantee line on report and trust"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then
+              break
+            fi
+            echo "push attempt $i failed, retrying in 5s"
+            sleep 5
+          done
