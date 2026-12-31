@@ -529,3 +529,43 @@ ul.crosslist li::before { content: "✕"; color: #b23a10; }
   a { color: #000; text-decoration: none; }
   .result-summary { border-width: 2px; }
 }
+
+/* ---------- UPI payment block ---------- */
+.upi-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 14px 0 10px;
+  background: var(--surface);
+}
+@media (min-width: 560px) {
+  .upi-box { grid-template-columns: 1.35fr 1fr; align-items: center; }
+}
+.upi-label { font-weight: 800; margin: 0 0 4px; font-size: 1.05rem; }
+.upi-id { margin: 0 0 10px; }
+.upi-id code {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: var(--hl);
+  border: 1px dashed var(--brand);
+  border-radius: 8px;
+  padding: 8px 12px;
+  letter-spacing: 0.3px;
+  word-break: break-all;
+}
+.upi-qr { text-align: center; }
+.upi-qr img {
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+}
+.upi-steps { margin: 0 0 10px; }
+@media print { .upi-qr img { width: 140px; height: 140px; } }
