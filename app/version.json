@@ -1,1 +1,9 @@
-{"versionCode":82,"versionName":"1.73","url":"https://vikashtirkey.github.io/app/Radio-Vikash-FM-1.73.apk","sha256":"5d0d673925d970d7602430db94a0a7a6f4327a23ca922357a57844349bb38bc1","size_bytes":4596055,"package":"com.radiovikash.fm41","notes":"Radio Vikash 1.73 - 12 jyotishi, 15 prarthna, janm kundli, live jyotishi aur call. Remote ui.js wapas."}
+{
+ "versionCode": 85,
+ "versionName": "1.78",
+ "url": "https://vikashtirkey.github.io/app/Radio-Vikash-FM-1.78.apk",
+ "sha256": "b36a2eb4c4c27c81e17df3d24572ac1103fb72c21bf5b66d21cb12e415cbbeee",
+ "size_bytes": 4583767,
+ "package": "com.radiovikash.fm41",
+ "notes": "Radio Vikash 1.78 - YouTube 24x7 channel pehla, archive cinema fallback (Mahal 440 MB se, chhoti se badi), 20 vigyapan (9 minute break, 2-3 per break), list 20-20 karke (Aur dikhao), remote ui.js chalta hai."
+}
