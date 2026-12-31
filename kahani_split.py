@@ -178,6 +178,45 @@ for sid, name in SERIES:
             "duration_sec": duration,
             "date": TODAY,
         })
+    # Episodes the writer published straight as text files (no corpus entry)
+    # still belong in the index: merge any numbered text file the corpus does
+    # not cover, so a later corpus push cannot silently drop them again.
+    have = {e["number"] for e in episodes}
+    sdir = os.path.join(OUT, sid)
+    extra = 0
+    if os.path.isdir(sdir):
+        prev_titles = {e["number"]: e.get("title") for e in prev_series.get(sid, {}).get("episodes", [])}
+        for f in sorted(os.listdir(sdir)):
+            if not (f.endswith(".txt") and f[:-4].isdigit()):
+                continue
+            n = int(f[:-4])
+            if n in have:
+                continue
+            a = audio.get(str(n))
+            audio_url = a["url"] if a and a.get("url") else None
+            duration = (a.get("duration_sec", 0) or 0) if audio_url else 0
+            if audio_url:
+                audio_count += 1
+            try:
+                head = open(os.path.join(sdir, f), encoding="utf-8").read().split("\n")[:2]
+            except Exception:
+                head = []
+            file_title = None
+            if (len(head) == 2 and head[0].strip() and head[1].strip() == ""
+                    and len(head[0].split()) <= 12 and not head[0].strip().endswith(("\u0964", ".", "!", "?"))):
+                file_title = head[0].strip()
+            title = file_title or prev_titles.get(n)
+            episodes.append({
+                "number": n,
+                "title": title or f"{name} - Episode {n}",
+                "text_url": f"{BASE}/{sid}/{f}",
+                "audio_url": audio_url,
+                "duration_sec": duration,
+                "date": TODAY,
+            })
+            extra += 1
+    if extra:
+        print(f"{sid}: merged {extra} text-file episodes not in the corpus")
     episodes.sort(key=lambda e: e["number"])
     index["series"].append({"id": sid, "name": name, "episodes": episodes})
     have = {e["number"] for e in episodes}
