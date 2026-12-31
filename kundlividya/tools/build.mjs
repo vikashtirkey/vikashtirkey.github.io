@@ -12,6 +12,9 @@ const WA = '918797030805'; // Vikash ka WhatsApp - badalna ho to sirf yahan badl
 const WA_DISPLAY = '+91 87970 30805';
 const BASE_URL = 'https://vikashtirkey.github.io/kundlividya';
 const PROMISE = 'कुंडली असली गणित से बनती है, अंदाज़े से नहीं।';
+// Guarantee - site par ek hi bhasha (Vikash ka wording)
+const GUARANTEE = 'हम 100% शुद्ध कुंडली देते हैं — नकली नहीं, कॉपी-पेस्ट नहीं। हर कुंडली आपके अपने जन्म विवरण से, शास्त्र के नियमों के अनुसार, असली गणित से बनती है। कहीं गड़बड़ी मिले तो मुफ़्त में सुधार करेंगे, और गलती हमारी हो तो पूरा पैसा वापस।';
+const GUARANTEE_SHORT = 'हमारी गारंटी — 100% शुद्ध कुंडली, नकली नहीं। गड़बड़ी मिले तो मुफ़्त सुधार और पूरा पैसा वापस।';
 const UPI_ID = 'tirkeyvikas687@okaxis';
 const UPI_NAME = 'Vikash Tirkey';
 const PRICE = 199;            // kundli report ka daam (gateway wali price se match)
@@ -133,7 +136,7 @@ ${body}
       <li><a href="${prefix}trust.html#contact">संपर्क</a></li>
     </ul>
     <p class="small">गणना: Swiss Ephemeris, लाहिरी अयनांश, पूर्ण राशि भाव।</p>
-    <p class="small"><strong>हमारी गारंटी — 100% शुद्ध कुंडली।</strong> गणना में गड़बड़ी मिले तो मुफ़्त सुधार और पूरा पैसा वापस।</p>
+    <p class="small"><strong>${GUARANTEE_SHORT}</strong></p>
     <p class="promise">${PROMISE}</p>
     <p class="site-id"><strong>विकाश तिर्केय</strong> — कुंडली विद्या · WhatsApp: ${waNumberLink(CONTACT_MSG)}</p>
     <p class="small">© 2026 कुंडली विद्या</p>
@@ -155,7 +158,7 @@ const homeBody = `
   <h1>अपनी जन्म कुंडली — असली ग्रह-गणित से</h1>
   <p class="lead">जन्म तिथि, समय और जगह डालिए। राशि, नक्षत्र, चरण, लग्न, नवांश और विंशोत्तरी दशा तुरंत मिलेगी। बिना लॉगिन, बिना पैसे।</p>
   <p><a class="btn" href="kundli.html">मुफ़्त कुंडली बनाएँ</a></p>
-  <p class="guarantee-badge"><strong>हमारी गारंटी — 100% शुद्ध कुंडली</strong><br>गणना शास्त्र के नियमों के अनुसार होती है। अगर कहीं गड़बड़ी मिले तो हम मुफ़्त में सुधार करेंगे, और गलती हमारी हो तो पूरा पैसा वापस।</p>
+  <p class="guarantee-badge"><strong>हमारी गारंटी</strong><br>${GUARANTEE}</p>
   <ul class="trust-strip">
     <li>बिना लॉगिन</li>
     <li>Swiss Ephemeris गणना</li>
@@ -395,7 +398,7 @@ const reportBody = `
 </section>
 
 <div class="callout">
-  <p><strong>हमारी गारंटी:</strong> हम 100% शुद्ध कुंडली देते हैं — नकली नहीं, कॉपी-पेस्ट नहीं। हर कुंडली आपके अपने जन्म विवरण से, शास्त्र के नियमों के अनुसार, असली गणित से बनती है। कहीं गड़बड़ी मिले तो मुफ़्त में सुधार करेंगे, और गलती हमारी हो तो पूरा पैसा वापस।</p>
+  <p><strong>हमारी गारंटी:</strong> ${GUARANTEE}</p>
 </div>
 `;
 
@@ -489,7 +492,7 @@ const trustBody = `
 
 <section class="card" id="guarantee" aria-labelledby="guarantee-title">
   <h2 id="guarantee-title">हमारी गारंटी</h2>
-  <p><strong>हम 100% शुद्ध कुंडली देते हैं — नकली नहीं, कॉपी-पेस्ट नहीं। हर कुंडली आपके अपने जन्म विवरण से, शास्त्र के नियमों के अनुसार, असली गणित से बनती है। कहीं गड़बड़ी मिले तो मुफ़्त में सुधार करेंगे, और गलती हमारी हो तो पूरा पैसा वापस।</strong></p>
+  <p><strong>${GUARANTEE}</strong></p>
 </section>
 
 <section class="card" aria-labelledby="privacy">
@@ -552,7 +555,7 @@ ${renderKundli(sampleKundli)}
     <li>परंपरागत उपाय, सुझाव के तौर पर</li>
   </ul>
   <p><a class="btn" href="${waLink(ORDER_MSG)}" rel="noopener">WhatsApp पर ऑर्डर करें</a> <a class="btn secondary" href="kundli.html">अपनी कुंडली बनाएँ</a></p>
-  <p class="small"><strong>हमारी गारंटी — 100% शुद्ध कुंडली।</strong> गणना शास्त्र के नियमों के अनुसार होती है। कहीं गड़बड़ी मिले तो मुफ़्त में सुधार करेंगे, और गलती हमारी हो तो पूरा पैसा वापस। पूरी बात <a href="trust.html#limits">भरोसा और नियम</a> पेज पर।</p>
+  <p class="small"><strong>${GUARANTEE}</strong> पूरी बात <a href="trust.html#limits">भरोसा और नियम</a> पेज पर।</p>
 </section>
 `;
 
@@ -658,7 +661,7 @@ const termsBody = `
 
 <section class="card" aria-labelledby="guarantee">
   <h2 id="guarantee">हमारी गारंटी — 100% शुद्ध कुंडली</h2>
-  <p><strong>गणना शास्त्र के नियमों के अनुसार होती है। अगर कहीं गड़बड़ी मिले तो हम मुफ़्त में सुधार करेंगे, और गलती हमारी हो तो पूरा पैसा वापस।</strong></p>
+  <p><strong>${GUARANTEE}</strong></p>
   <ul class="plain-list">
     <li>गणना Swiss Ephemeris से, लाहिरी अयनांश पर — वही गणित जो पेशेवर ज्योतिष सॉफ़्टवेयर में चलता है।</li>
     <li>राशि, नक्षत्र, लग्न, नवांश और दशा — सब गणना से बनते हैं, अंदाज़े से नहीं।</li>
