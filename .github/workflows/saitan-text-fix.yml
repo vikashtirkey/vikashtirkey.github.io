@@ -1,0 +1,57 @@
+name: saitan text fix
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_fix/trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply corrected chapters to the corpus
+        run: |
+          git config user.name "kahani-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/fix && mkdir -p /tmp/fix
+          unzip -o -q saitan-fix.zip -d /tmp/fix
+          python3 - <<'PY'
+          import glob, json, os
+          corpus = '_corpus/kahani-corpus-saitan-ka-raja.json'
+          fix = {}
+          for f in glob.glob('/tmp/fix/saitan-ka-raja/*.txt'):
+              base = os.path.basename(f)
+              if not base.endswith('.txt') or not base[:3].isdigit():
+                  continue
+              n = int(base[:3])
+              if 1 <= n <= 469:
+                  fix[n] = open(f, encoding='utf-8').read().strip()
+          data = json.load(open(corpus, encoding='utf-8'))
+          changed = 0
+          for ep in data['episodes']:
+              n = int(ep['number'])
+              new = fix.get(n)
+              if new and ep['text'].strip() != new:
+                  ep['text'] = new
+                  changed += 1
+          with open(corpus, 'w', encoding='utf-8') as fh:
+              json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+          print(f'chapters in zip: {len(fix)}, updated in corpus: {changed}')
+          PY
+          git rm -q saitan-fix.zip
+          git add _corpus/kahani-corpus-saitan-ka-raja.json
+          git commit -m "kahani: corrected saitan-ka-raja chapters 001-469"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then
+              break
+            fi
+            echo "push attempt $i failed, retrying in 5s"
+            sleep 5
+          done
