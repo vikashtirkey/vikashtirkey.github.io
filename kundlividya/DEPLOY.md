@@ -81,6 +81,11 @@ git push
 **WhatsApp नंबर बदलना है?** `tools/build.mjs` में सबसे ऊपर `const WA = '918797030805';`
 बदलें और `node tools/build.mjs` चलाएँ।
 
+**UPI ID या रकम बदलनी है?** `tools/build.mjs` में `UPI_ID`, `UPI_NAME`, `UPI_AMOUNT` बदलें।
+ध्यान रखें: **QR कोड की फ़ाइल (`assets/upi-qr.svg`) अलग से बनी है** और उसमें रकम भरी हुई है।
+रकम बदलने पर QR फिर बनाना पड़ेगा — तब बता दें, नया QR बना दिया जाएगा
+(या `npx qrcode -o assets/upi-qr.svg "upi://pay?pa=<ID>&pn=<नाम>&am=<रकम>&cu=INR"`)।
+
 **राशिफल की तालिका (moon-table.json) कब तक चलेगी?** 2 अप्रैल 2031 तक। उससे पहले एक बार:
 
 ```bash
