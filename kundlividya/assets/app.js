@@ -180,7 +180,7 @@ form.addEventListener('submit', (ev) => {
   track('kundli_bani', { rashi: kundli.grahas.find((g) => g.key === 'moon').signName, nak: kundli.dasha.nakName });
   const orderLink = document.getElementById('order-link');
   if (orderLink) {
-    const msg = `नमस्ते, मुझे Kundli Vidya की ₹99 वाली विस्तृत रिपोर्ट चाहिए।\n`
+    const msg = `नमस्ते, मुझे Kundli Vidya की ₹199 वाली विस्तृत रिपोर्ट चाहिए।\n`
       + `जन्म तिथि: ${kundli.input.dateISO}\n`
       + `जन्म समय: ${kundli.input.timeStr}\n`
       + `जगह: ${kundli.input.placeLabel}\n`
